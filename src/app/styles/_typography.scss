@@ -1,9 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root {
-    --primary-font: 'Baloo Thambi 2', system-ui, sans-serif;
-    --secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
+    --primary-font: 'Inter', sans-serif;
+    --primary-font: "Inter", sans-serif;
+    --secondary-font: 'Baloo Thambi 2', system-ui, sans-serif;
+    --third-font: 'Aeonik-Variable', system-ui, sans-serif;
+
+    --title-font: "Oswald", sans-serif;
 }
 
 $primary-font: 'Baloo Thambi 2', system-ui, sans-serif;
 $secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
+
+@mixin text-style($family: var(--primary-font), $size, $color: var(--color-text)) {
+    font-family: $family;
+    font-size: $size;
+    color: $color;
+}

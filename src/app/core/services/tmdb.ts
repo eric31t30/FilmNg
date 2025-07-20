@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { forkJoin, Observable, switchMap, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -12,9 +12,29 @@ export class TmdbService {
 
   constructor(private http: HttpClient) {}
 
-  getPopularMovies(type: string, page: number = 1): Observable<any> {
-    const url = `${this.baseUrl}/movie/${type}?api_key=${this.apiKey}&language=es-SPANISH&page=${page}`;
-    
-    return this.http.get(url);
+  getPopularMovies(page: number = 1,  requiredFields: string[] = []) {
+    const url = `${this.baseUrl}/movie/popular?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+
+    return this.http.get<any>(url).pipe(
+      map((data) => {
+        const movies = data.results;
+        return requiredFields.length
+        ? movies.filter((m: any) =>
+            requiredFields.every((field) => m[field])
+          )
+        : movies;
+      }),
+      switchMap((movies) => {
+        const requests = movies.map((movie: any) =>
+          this.getMoviesDetails(movie.id)
+        );
+        return forkJoin(requests);
+      })
+    );
+  }
+
+  getMoviesDetails(id: number) {
+    const url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=es-ES`;
+    return this.http.get<any>(url);
   }
 }
