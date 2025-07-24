@@ -4,6 +4,7 @@ import { inject } from '@angular/core';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
 
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -13,24 +14,39 @@ import { CommonModule } from '@angular/common';
 })
 export class Home implements OnInit{
 
-  bannerMovie = signal<any>(null);
-  moviesDetails = signal<any[]>([]);
-
+  moviesDataBanner = signal<any[]>([]);
+  pass = signal<boolean>(false);
 
   tmdb = inject(TmdbService)
+  
 
   ngOnInit(): void {
+
+    console.log(this.moviesDataBanner().length);
+    
+
+    function shuffleArray(array: any[]) {
+      for (let i = array.length - 1; i > 0; i--) {
+      
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
      
-    this.tmdb.getPopularMovies(undefined,['backdrop_path']).subscribe((data:any) => {
+    this.tmdb.getMoviesList('now_playing', undefined,['backdrop_path']).subscribe((data:any) => {
 
-      const movies = data.filter((m: any) => m.poster_path);
-      const randomIndex = Math.floor(Math.random() * movies.length);
-      this.bannerMovie.set(movies[randomIndex]);
+      const movies = data.filter((m: any) => m.backdrop_path);
 
-      this.moviesDetails.set(data);
+      shuffleArray(movies);
+
+      this.moviesDataBanner.set(movies);
+      if (this.moviesDataBanner().length > 0) {
+        this.pass.set(true);
+      }
       
-      console.log(this.bannerMovie());
-      
+      console.log(this.moviesDataBanner().length);
+      console.log(this.moviesDataBanner());
       console.log('Detalles completos:', data);
       console.log(data.map((m: any) => m.title));
       console.log(data.map((m: any) => m.video));

@@ -12,8 +12,8 @@ export class TmdbService {
 
   constructor(private http: HttpClient) {}
 
-  getPopularMovies(page: number = 1,  requiredFields: string[] = []) {
-    const url = `${this.baseUrl}/movie/popular?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+  getMoviesList(list: string, page: number = 1,  requiredFields: string[] = []) {
+    const url = `${this.baseUrl}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       map((data) => {
