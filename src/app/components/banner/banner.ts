@@ -1,7 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input} from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, Input} from '@angular/core';
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { MatIconModule } from '@angular/material/icon';
+
+import { register } from 'swiper/element/bundle';
+import Swiper from 'swiper';
+
+register();
+
 
 
 @Component({
@@ -9,12 +15,33 @@ import { MatIconModule } from '@angular/material/icon';
   standalone: true,
   imports: [CommonModule, RuntimeFormatPipe, MatIconModule],
   templateUrl: './banner.html',
-  styleUrls: ['./banner.scss']
+  styleUrls: ['./banner.scss'],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class Banner{
+export class Banner {
 
-  @Input() bannerMovie!: any;
+  swiperInstance: Swiper | undefined;
+  @Input() moviesDataBanner:any[] = [];
 
+  currentIndex: number = 0;
+  isFading = false;
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  onSwiperRealIndexChange(event: any) {
+    this.isFading = true;
+    this.cdr.detectChanges();
+    
+    setTimeout(() => {
+      this.currentIndex = event.detail[0].realIndex;
+      this.cdr.detectChanges();
+    
+    
+      this.isFading = false;
+      this.cdr.detectChanges();
+    
+    }, 600);
+  }
 }
 
 
