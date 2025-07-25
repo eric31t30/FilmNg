@@ -3,12 +3,13 @@ import { Banner } from '../../components/banner/banner';
 import { inject } from '@angular/core';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
+import { MovieList } from '../../components/movie-list/movie-list';
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [ Banner, CommonModule],
+  imports: [CommonModule, Banner, MovieList],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
