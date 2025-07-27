@@ -18,14 +18,13 @@ export class Home implements OnInit{
   moviesDataBanner = signal<any[]>([]);
   pass = signal<boolean>(false);
 
+  popularMovies = signal<any[]>([]);
+  
   tmdb = inject(TmdbService)
   
 
   ngOnInit(): void {
-
-    console.log(this.moviesDataBanner().length);
     
-
     function shuffleArray(array: any[]) {
       for (let i = array.length - 1; i > 0; i--) {
       
@@ -46,11 +45,13 @@ export class Home implements OnInit{
         this.pass.set(true);
       }
       
-      console.log(this.moviesDataBanner().length);
-      console.log(this.moviesDataBanner());
       console.log('Detalles completos:', data);
       console.log(data.map((m: any) => m.title));
-      console.log(data.map((m: any) => m.video));
+    });
+
+    this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']).subscribe((data:any) => {
+      this.popularMovies.set(data);
+      console.log('Detalles completos:', data);
     });
   }
 }

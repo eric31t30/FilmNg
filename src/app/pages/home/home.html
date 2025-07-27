@@ -1,9 +1,10 @@
 
 <app-banner #banner *ngIf="pass()" [moviesDataBanner]="moviesDataBanner()"></app-banner>
 
-<section>
+<section class="movie-catalog">
 
-    <app-movie-list></app-movie-list>
+    <app-movie-list category="Populares" [popularMovies]="popularMovies()"></app-movie-list>
+
 
 </section>
 

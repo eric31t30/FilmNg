@@ -1,11 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
+
+import { MatIcon } from '@angular/material/icon';
+
 
 @Component({
   selector: 'app-movie-list',
-  imports: [],
+  imports: [RuntimeFormatPipe, MatIcon, CommonModule],
   templateUrl: './movie-list.html',
-  styleUrl: './movie-list.scss'
+  styleUrl: './movie-list.scss',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class MovieList {
+
+  @Input() category:string = ''
+  @Input() popularMovies:any[] = []
 
 }
