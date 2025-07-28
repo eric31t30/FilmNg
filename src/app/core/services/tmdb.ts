@@ -33,8 +33,12 @@ export class TmdbService {
     );
   }
 
-  getMoviesDetails(id: number) {
-    const url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=es-ES`;
+  getMoviesDetails(id: number, appendToResponse?: string) {
+    let url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=es-ES`;
+    
+    if (appendToResponse) {
+      url += `&append_to_response=${appendToResponse}`;
+    }
     return this.http.get<any>(url);
   }
 }

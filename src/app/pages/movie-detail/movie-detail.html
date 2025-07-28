@@ -1,1 +1,46 @@
-<p>movie-detail works!</p>
+<section class="movie-detail">
+
+    @if (movie()) {
+        <div class="movie-detail__container">
+            <div class="movie-detail__hero">
+                <img
+                    class="movie-detail__banner"
+                    [src]="movie().backdrop_path ? 'https://image.tmdb.org/t/p/w1280' + movie().backdrop_path : 'assets/placeholder.jpg'"
+                    [alt]="movie().title || 'Póster de la película'"
+                />
+                <div class="movie-detail__gradient"></div>
+            </div>
+
+            <article class="movie-detail__information">
+                <header class="movie-detail__header">
+                    
+                    <img
+                        class="movie-detail__poster"
+                        [src]="movie().poster_path ? 'https://image.tmdb.org/t/p/w500' + movie().poster_path : 'assets/placeholder.jpg'"
+                        [alt]="movie().title || 'Póster de la película'"
+                    />
+                    
+                    <div class="movie-detail__info">
+                        <h1 class="movie-detail__title">{{ movie().title || 'Título no disponible' }}</h1>
+                        <div class="movie-detail__date">{{movie().release_date.split('-')[0]}} • {{movie().runtime | runtimeFormat}}</div>
+                        <p class="movie-detail__rating">
+                            <span>{{ movie().vote_average.toFixed(1) }}%</span>
+                        </p>
+                    </div>
+                
+                </header>
+                <div class="movie-detail__overview-container">
+                    <div class="movie-detail__genres">
+                        @for(genre of movie().genres; track genre.id){
+                            <span class="movie-detail__genre">
+                                {{ genre.name }}
+                            </span>
+                        }
+                    </div>
+                    <p class="movie-detail__overview">{{ movie().overview }}</p>
+                </div>
+            </article>
+        </div>
+    }
+
+</section>

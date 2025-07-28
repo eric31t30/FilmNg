@@ -15,7 +15,7 @@
         >
         @for (movie of popularMovies.slice(0, 10); track $index){
             <swiper-slide class="movie-list__card">
-                <div class="movie-list__poster">
+                <div class="movie-list__poster" [routerLink]="['/movie', movie.id]">
                     <img
                     class="movie-list__image"
                     [src]="movie.poster_path ? 'https://image.tmdb.org/t/p/w342' + movie.poster_path : 'assets/placeholder.jpg'"
