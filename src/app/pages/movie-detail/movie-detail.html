@@ -37,7 +37,41 @@
                             </span>
                         }
                     </div>
-                    <p class="movie-detail__overview">{{ movie().overview }}</p>
+
+                    <div class="movie-detail__sipnosis-container">
+                        <h2 class="movie-detail__sipnosis-title">Sinopsis</h2>
+                        <p class="movie-detail__sipnosis">{{ movie().overview }}</p>
+                    </div>
+                </div>
+                <div class="movie-detail__video">
+
+                    <h2 class="movie-detail__trailer-title">Trailer</h2>
+
+                    <div class="movie-detail__trailer-container">
+                        @if(movieTrailer()){
+                            <youtube-player
+                                class="movie-detail__trailer"
+                                [videoId]="movieTrailer()"
+                                [height]="null"
+                                [width]="null"
+                                [autoplay]="true"
+                                [suggestedQuality]="'hd1080'"
+                                [playerVars]="{
+                                  controls: 1,
+                                  rel: 0,
+                                  modestbranding: 1
+                                }">
+                                
+                            </youtube-player>
+                            <div class="movie-detail__trailer-placeholder"></div>
+                        }@else{
+                            <div class="movie-detail__no-trailer">
+                                <img src="/icons/sad.svg" alt="no-trailer" loading="lazy">
+                                <p>No hay trailer disponible</p>
+                            </div>
+                        }
+                    </div>
+                    
                 </div>
             </article>
         </div>
