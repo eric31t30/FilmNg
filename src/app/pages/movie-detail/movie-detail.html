@@ -12,6 +12,7 @@
             </div>
 
             <article class="movie-detail__information">
+                
                 <header class="movie-detail__header">
                     
                     <img
@@ -29,6 +30,7 @@
                     </div>
                 
                 </header>
+                
                 <div class="movie-detail__overview-container">
                     <div class="movie-detail__genres">
                         @for(genre of movie().genres; track genre.id){
@@ -38,11 +40,12 @@
                         }
                     </div>
 
-                    <div class="movie-detail__sipnosis-container">
-                        <h2 class="movie-detail__sipnosis-title">Sinopsis</h2>
-                        <p class="movie-detail__sipnosis">{{ movie().overview }}</p>
+                    <div class="movie-detail__sinopsis-container">
+                        <h2 class="movie-detail__sinopsis-title">Sinopsis</h2>
+                        <p class="movie-detail__sinopsis">{{ movie().overview }}</p>
                     </div>
                 </div>
+
                 <div class="movie-detail__video">
 
                     <h2 class="movie-detail__trailer-title">Trailer</h2>
@@ -71,10 +74,52 @@
                             </div>
                         }
                     </div>
-                    
                 </div>
+
+                <div class="movie-detail__cast">
+                    <h2 class="movie-detail__cast-title">Elenco</h2>
+
+                    <swiper-container class="movie-detail__cast-container"
+                        slides-per-view="auto"
+                        space-between="20"
+                    >
+                        @for (actor of movieCast(); track $index) {
+                            
+                            <swiper-slide>
+                                <img
+                                    class="movie-detail__actor-image"
+                                    src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholder.jpg'}}"
+                                    alt=""
+                                >
+
+                                <div class="movie-detail__actor-text">
+                                    <p class="movie-detail__actor-character">{{ actor.character }}</p>
+                                    <p class="movie-detail__actor-name">{{ actor.name }}</p>
+                                </div>
+                            </swiper-slide>
+
+                        }
+                    </swiper-container>
+                </div>
+
             </article>
         </div>
     }
 
 </section>
+
+
+<!-- @for (actor of movieCast(); track $index) {
+                            
+                            <swiper-slide>
+                                <div class="movie-detail__actor-card">
+                                    <img
+                                    class="movie-detail__actor-image"
+                                    src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholder.jpg'}}"
+                                    alt="">
+                                    <p class="movie-detail__actor-character">{{ actor.character }}</p>
+                                    <p class="movie-detail__actor-name">{{ actor.name }}</p>
+                                
+                                </div>
+                            </swiper-slide>
+                        } -->

@@ -35,6 +35,10 @@
         z-index: var(--z-index-1);
     }
 
+    &__container{
+        width: 100%;
+    }
+
     &__information{
         @include flexbox(
             $align: start
@@ -135,7 +139,7 @@
         border-radius: 5px;
     }
 
-    &__sipnosis-container{
+    &__sinopsis-container{
         @include flexbox(
             $align: start
         );
@@ -143,13 +147,13 @@
         gap: 20px;
     }
 
-    &__sipnosis-title{
+    &__sinopsis-title{
         @include text-style(
             $size: calc(var(--font-size-medium))
         );
     }
 
-    &__sipnosis{
+    &__sinopsis{
         @include text-style(
             $size: calc(var(--font-size-regular) + .1rem),
             $color: rgba(255, 255, 255, .8)
@@ -203,5 +207,77 @@
             );
         }
     }
+
+    &__cast {
+        @include flexbox(
+            $align: start
+        );
+
+        position: relative;
+        width: 100%;
+        z-index: var(--z-index-2);
+        gap: 30px;
+
+    }
+
+    &__cast-title {
+        @include text-style($size: calc(var(--font-size-medium)));
+    }
+
+    &__cast-container {
+        position: relative;
+        width: 100%;
+        z-index: var(--z-index-3);
+
+        swiper-slide {
+            @include flexbox(
+                $justify: space-evenly,
+                $align: center
+            );
+
+            position: relative;
+            width: 200px;
+            height: 300px;
+            background-color: rgb(18, 34, 56, .5);
+            padding: 20px 20px;
+            flex-shrink: 0;
+            overflow: hidden;
+            z-index: var(--z-index-4);
+            gap: 20px;
+            border-radius: 20px;
+        }
+    }
+
+    &__actor-image {
+        width: 90%;
+        height: 60%;
+        border-radius: 20px;
+        object-fit: cover;
+    }
+
+    &__actor-text{
+        @include flexbox(
+            $align: start
+        );
+
+        height: 40%;
+        gap: 20px;
+    }
+
+    &__actor-character {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .3rem),
+            $color: rgb(75, 201, 230)
+        );
+    }
+
+    &__actor-name {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem)
+        );
+
+        opacity: .8;
+    }
+
 
 }

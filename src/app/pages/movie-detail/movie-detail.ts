@@ -23,12 +23,21 @@ export class MovieDetail implements OnInit{
   movieId!: string;
   movie = signal<any | null>(null);
   movieTrailer = signal<any | null>(null);
+  movieCast = signal<any | null>(null);
+  popularMovies = signal<any[]>([]);
 
   ngOnInit(): void {
     this.movieId = this.route.snapshot.paramMap.get('id')!;
+
+    this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']).subscribe((data:any) => {
+      this.popularMovies.set(data.slice(0, 10));
+      console.log('Detalles completos:', data);
+    });
     
-    this.tmdb.getMoviesDetails(parseInt(this.movieId), 'videos').subscribe((data) => {
+    this.tmdb.getMoviesDetails(parseInt(this.movieId), 'videos,credits').subscribe((data) => {
+      
       this.movie.set(data);
+      
       let trailer = data.videos.results.find((video: any) => 
         video.site === 'YouTube' &&
         video.type === 'Trailer' &&
@@ -47,8 +56,15 @@ export class MovieDetail implements OnInit{
         this.movieTrailer.set(null);
       }
 
+      let cast = data.credits.cast
+        .filter((cast: any) => cast.known_for_department === 'Acting' && cast.profile_path && cast.character)
+        .sort((a: any, b: any) => a.order - b.order)
+        .slice(0, 10);
+
+      this.movieCast.set(cast);
+
+      console.log(this.movieCast());
       console.log(this.movieTrailer());
-      
       console.log(this.movie());
     });
     
