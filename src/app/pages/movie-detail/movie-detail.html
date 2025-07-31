@@ -43,6 +43,8 @@
                     <div class="movie-detail__sinopsis-container">
                         <h2 class="movie-detail__sinopsis-title">Sinopsis</h2>
                         <p class="movie-detail__sinopsis">{{ movie().overview }}</p>
+                        <p class="movie-detail__director" *ngIf="movieDirector()">Director: <span>{{ movieDirector().name  }}</span></p>
+                        <p class="movie-detail__writer" *ngIf="movieWriter()">Escritor: <span>{{ movieWriter().name  }}</span></p>
                     </div>
                 </div>
 
@@ -51,7 +53,7 @@
                     <h2 class="movie-detail__trailer-title">Trailer</h2>
 
                     <div class="movie-detail__trailer-container">
-                        @if(movieTrailer()){
+                        @if(movieTrailer() !== null){
                             <youtube-player
                                 class="movie-detail__trailer"
                                 [videoId]="movieTrailer()"
@@ -102,24 +104,110 @@
                     </swiper-container>
                 </div>
 
+                <div class="movie-detail__details">
+                    <h2 class="movie-detail__details-title">Detalles</h2>
+
+                    <div class="movie-detail__details-container">
+                        
+                        <div class="movie-detail__details-info">
+                            <div class="movie-detail__sub-title">
+                                 <mat-icon class="movie-detail__details-icon">date_range</mat-icon>
+                                <h3>Información General</h3>
+                            </div>
+                            
+                            <div class="movie-detail__details-separator">
+                                <p>Fecha de lanzamiento:</p> <p>{{ movie().release_date }}</p>
+                            </div>
+                            
+                            <div class="movie-detail__details-separator">
+                                <p>Duración: </p><p>{{ movie().runtime | runtimeFormat }}</p>
+                            </div>
+                            
+                            <div class="movie-detail__details-separator">
+                                <p>Idioma original: </p><p>{{ originalLanguage() }}</p>
+                            </div>
+                            
+                            <div class="movie-detail__details-separator" *ngIf="movie().homepage">
+                                <P>Sitio web:</P><a href="{{ movie().homepage }}" target="_blank">{{ movie().title}}</a>
+                            </div>
+                        </div>
+
+                        <div class="movie-detail__details-finances">
+                            <div class="movie-detail__sub-title">
+                                <mat-icon class="movie-detail__details-icon">attach_money</mat-icon>
+                                <h3>Información financiera</h3>
+                            </div>
+                            
+                           @if(movie().budget){
+                              <div class="movie-detail__details-separator">
+                                  <p>Presupuesto:</p><p>{{ movie().budget | currency:'USD' }}</p>
+                              </div>
+                            } @else {
+                              <div class="movie-detail__details-separator">
+                                  <p>Presupuesto:</p><p>No hay datos</p>
+                              </div>
+                            }
+
+                            @if(movie().revenue){
+                                <div class="movie-detail__details-separator">
+                                   <p>Recaudación</p><p>{{ movie().revenue| currency:'USD' }}</p>
+                                </div>
+                            } @else {
+                                <div class="movie-detail__details-separator">
+                                    <p>Recaudación</p><p>No hay datos</p>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="movie-detail__details-rating">
+                            <div class="movie-detail__sub-title">
+                                <mat-icon class="movie-detail__details-icon">star</mat-icon>
+                                <h3>Calificación</h3>
+                            </div>
+
+                            <div class="movie-detail__rating-container">
+                                 <p>{{ movie().vote_average.toFixed(1) }}</p>
+                                 <span> de 10</span>
+                            </div>
+                            <p>Total de votos: <span>{{ movie().vote_count }}</span></p>
+                            <div class="movie-detail__rating-bar">
+                                <span [ngStyle]="{'width': movie().vote_average * 10 + '%'}"></span>
+                            </div>
+                        </div>
+
+                        <div class="movie-detail__details-production">
+                            <div class="movie-detail__sub-title">
+                                <mat-icon class="movie-detail__details-icon">business</mat-icon>
+                                <h3>Productoras</h3>
+                            </div>
+
+                            @for (company of movie().production_companies.slice(0, 3); track $index) {
+                                <p>{{ company.name }}</p>
+                            }
+                        </div>
+                        
+                    </div>
+                </div>
+
             </article>
         </div>
     }
 
 </section>
 
+ <!-- <div class="movie-detail__companies-separator">
+                                        <p>{{ company.name }}</p>
+                                        @if (company.logo_path) {
+                                            <img
+                                            [src]="'https://image.tmdb.org/t/p/w185' + company.logo_path"
+                                            [alt]="company.name || 'Logo de la productora'"
+                                            />
+                                        }@else {
+                                            <img [ngStyle]="{'width': '30px', 'height': '30px', 'filter': 'invert(100%)'}"
+                                            class="movie-detail__company-logo"
+                                            src="no-image.svg"
+                                            [alt]="company.name || 'Logo de la productora'"
+                                            />
+                                        }
 
-<!-- @for (actor of movieCast(); track $index) {
-                            
-                            <swiper-slide>
-                                <div class="movie-detail__actor-card">
-                                    <img
-                                    class="movie-detail__actor-image"
-                                    src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholder.jpg'}}"
-                                    alt="">
-                                    <p class="movie-detail__actor-character">{{ actor.character }}</p>
-                                    <p class="movie-detail__actor-name">{{ actor.name }}</p>
-                                
-                                </div>
-                            </swiper-slide>
-                        } -->
+                                    </div> -->

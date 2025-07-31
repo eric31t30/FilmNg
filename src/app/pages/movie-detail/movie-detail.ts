@@ -5,12 +5,13 @@ import { CommonModule } from '@angular/common';
 
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { YouTubePlayer } from '@angular/youtube-player';
+import { MatIcon } from '@angular/material/icon';
 
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, RuntimeFormatPipe, YouTubePlayer],
+  imports: [CommonModule, RuntimeFormatPipe, YouTubePlayer, MatIcon],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -24,15 +25,13 @@ export class MovieDetail implements OnInit{
   movie = signal<any | null>(null);
   movieTrailer = signal<any | null>(null);
   movieCast = signal<any | null>(null);
-  popularMovies = signal<any[]>([]);
+  movieDirector = signal<any | null>(null);
+  movieWriter = signal<any | null>(null);
+
+  originalLanguage = signal<string | any>('');
 
   ngOnInit(): void {
     this.movieId = this.route.snapshot.paramMap.get('id')!;
-
-    this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']).subscribe((data:any) => {
-      this.popularMovies.set(data.slice(0, 10));
-      console.log('Detalles completos:', data);
-    });
     
     this.tmdb.getMoviesDetails(parseInt(this.movieId), 'videos,credits').subscribe((data) => {
       
@@ -63,9 +62,23 @@ export class MovieDetail implements OnInit{
 
       this.movieCast.set(cast);
 
+      
+      let director = data.credits.crew.find((person: any) => person.job === 'Director');
+      let writer = data.credits.crew.find((person: any) => person.job === 'Writer');
+
+      this.movieDirector.set(director);
+      this.movieWriter.set(writer);
+
+      let displayNames = new Intl.DisplayNames(['en'], { type: 'language' });
+      const code = data.original_language ?? 'en';
+      this.originalLanguage.set(displayNames.of(code) ?? code);
+
+      
+      console.log(this.movieDirector());
       console.log(this.movieCast());
       console.log(this.movieTrailer());
       console.log(this.movie());
+      console.log(this.originalLanguage());
     });
     
   }

@@ -147,12 +147,6 @@
         gap: 20px;
     }
 
-    &__sinopsis-title{
-        @include text-style(
-            $size: calc(var(--font-size-medium))
-        );
-    }
-
     &__sinopsis{
         @include text-style(
             $size: calc(var(--font-size-regular) + .1rem),
@@ -161,6 +155,29 @@
 
         font-weight: 300;
         line-height: 22px;
+    }
+
+    &__sinopsis-title,
+    &__trailer-title,
+    &__cast-title,
+    &__details-title {
+        @include text-style($size: calc(var(--font-size-medium)));
+    }
+
+    &__director, &__writer{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+        );
+
+        font-weight: 500;
+        opacity: .9;
+
+        span{
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgb(75, 201, 230)
+            );
+        }
     }
 
     &__video{
@@ -180,12 +197,6 @@
         border-radius: 15px;
         overflow: hidden;
         aspect-ratio: 16 / 9;
-    }
-
-    &__trailer-title{
-        @include text-style(
-            $size: calc(var(--font-size-medium))
-        );
     }
 
     &__no-trailer{
@@ -218,10 +229,6 @@
         z-index: var(--z-index-2);
         gap: 30px;
 
-    }
-
-    &__cast-title {
-        @include text-style($size: calc(var(--font-size-medium)));
     }
 
     &__cast-container {
@@ -279,5 +286,153 @@
         opacity: .8;
     }
 
+    &__details{
+        @include flexbox(
+            $align: start
+        );
+        
+        width: 100%;
+        gap: 30px;
+    }
+
+    &__details-container{
+        
+        @include flexbox(
+
+        );
+
+        width: 100%;
+        gap: 30px;
+    
+        p{
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem)
+            );
+        }
+    }
+
+    &__details-info,
+    &__details-finances,
+    &__details-rating,
+    &__details-production{
+        
+        @include flexbox(
+            $justify: space-evenly,
+            $align: start
+        );
+
+        width: 100%;
+        height: 250px;
+        gap: 15px;
+        border: 2px solid rgba(255, 255, 255, .3);
+        background: #0a1627;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    &__sub-title{
+        @include flexbox(
+            $align: start,
+            $direction: row
+        );
+        
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .4rem)
+        );
+
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    &__details-icon{
+        
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .7rem)
+        );
+
+        position: relative;
+        top: -4px;
+    }
+
+    &__details-info{
+        mat-icon{
+            color: rgb(75, 201, 230);
+        }
+
+        a{
+            color: rgb(75, 201, 230);
+        }
+    }
+
+    &__details-separator {
+        @include flexbox($justify: space-between,
+            $align: start,
+            $direction: row
+        );
+        
+        width: 100%;
+    }
+
+    &__details-finances{
+        mat-icon {
+            color: rgb(30, 213, 67);
+        }
+    }
+
+    &__details-rating{
+
+        @include flexbox(
+            $justify: space-evenly,
+            $align: center
+        );
+
+        mat-icon {
+            color: rgb(237, 221, 45);
+        }
+    }
+
+    &__rating-container{
+        @include flexbox();
+        
+        gap: 10px;
+
+        p{
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .4rem),
+                $color: rgb(237, 221, 45),
+            );
+
+            font-weight: 700;
+        }
+
+        span{
+            @include text-style(
+                $size: calc(var(--font-size-regular))
+            );
+        }
+    }
+
+    &__rating-bar{
+        @include flexbox(
+            $align: start
+        );
+
+        width: 80%;
+        border-radius: 10px;
+        background: #555b62;;
+
+        span{
+            background-color: rgb(237, 221, 45);
+            height: 5px;
+            border-radius: 10px;
+        }
+    }
+
+    &__details-production{
+
+        mat-icon {
+            color: rgb(230, 145, 75);
+        }
+    }
 
 }
