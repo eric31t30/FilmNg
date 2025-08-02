@@ -2,6 +2,7 @@
 @use '../../styles/icons' as *;
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
 
 .movie-detail{
     @include flexbox();
@@ -134,7 +135,7 @@
             $size: calc(var(--font-size-regular) + .1rem)
         );
         
-        background: #122238;
+        background: var(--bg-contrast);
         padding: 3px 10px;
         border-radius: 5px;
     }
@@ -160,8 +161,9 @@
     &__sinopsis-title,
     &__trailer-title,
     &__cast-title,
-    &__details-title {
-        @include text-style($size: calc(var(--font-size-medium)));
+    &__details-title,
+    &__watch-title {
+        @include text-style($size: calc(var(--font-size-medium) + .2rem));
     }
 
     &__director, &__writer{
@@ -325,7 +327,7 @@
         height: 250px;
         gap: 15px;
         border: 2px solid rgba(255, 255, 255, .3);
-        background: #0a1627;
+        background: var(--bg-contrast);
         border-radius: 10px;
         padding: 20px;
     }
@@ -433,6 +435,84 @@
         mat-icon {
             color: rgb(230, 145, 75);
         }
+    }
+
+    &__watch{
+        @include flexbox(
+            $align: start
+        );
+        
+        width: 100%;
+        gap: 30px;
+    }
+    
+    &__watch-tab{
+        
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+        
+        width: 100%;
+        gap: 20px;
+
+    }
+
+    &__watch-tab-option {
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .4rem),
+            $color: rgba(255, 255, 255, .3)
+        );
+        
+        font-weight: 500;
+        background: rgba(18, 34, 56, .6);
+        padding: 10px 15px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    
+        &--active {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .4rem),
+                $color: rgb(75, 201, 230)
+            );
+            background: #1b2e45;
+        }
+    }
+
+    &__watch-provider{
+
+        @include flexbox(
+            $justify: flex-start,
+            $align: center,
+            $direction: row
+        );
+        
+        width: 100%;
+        gap: 20px;
+
+        background-color: var(--bg-contrast);
+        border-radius: 5px;
+        padding: 20px;
+
+        img {
+            width: 50px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 2px;
+        }
+
+        p{
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem)
+            );
+
+            font-weight: 300;
+        }
+    }
+
+    &__watch-tab-option--white{
+        background-color: #14243c;
     }
 
 }

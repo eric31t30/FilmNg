@@ -41,4 +41,10 @@ export class TmdbService {
     }
     return this.http.get<any>(url);
   }
+
+  getWatchMovies(id: number) {
+    let url = `https://api.themoviedb.org/3/movie/${id}/watch/providers?api_key=${this.apiKey}`;
+
+    return this.http.get<any>(url);
+  }
 }

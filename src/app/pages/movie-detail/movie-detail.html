@@ -189,25 +189,142 @@
                     </div>
                 </div>
 
+                <div class="movie-detail__watch" *ngIf="watchProviders()[tabType]">
+
+                    <h2 class="movie-detail__watch-title">Ver ahora</h2>
+
+                    <div class="movie-detail__watch-tab">
+
+                        @for(option of tabOptions; track $index) {
+                            <p 
+                                class="movie-detail__watch-tab-option" 
+                                [ngClass]="{'movie-detail__watch-tab-option--active': tabType === option}"
+                                (click)="tabType = option">
+                                @if (option == 'flatrate') {
+                                    Streaming
+                                }@else if (option == 'buy') {
+                                    Comprar
+                                }@else if (option == 'rent') {
+                                    Alquilar
+                                }
+                            </p>
+                        }
+                    </div>
+
+                    @if(watchProviders()[tabType]) {
+                        @for (provider of watchProviders()[tabType]; track $index) {
+                            <div 
+                            class="movie-detail__watch-provider"
+                            [ngClass]="{'movie-detail__watch-tab-option--white': $index % 2 !== 0}"
+                            >
+                                <img 
+                                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                                [alt]="provider.provider_name || 'Logo de la productora'"
+                                (error)="handleImageError($event)"
+                                />
+                                <p>{{ provider.provider_name }}</p>
+                            </div>
+                        }
+                    }
+                    
+                </div>
+
             </article>
         </div>
     }
 
 </section>
 
- <!-- <div class="movie-detail__companies-separator">
-                                        <p>{{ company.name }}</p>
-                                        @if (company.logo_path) {
-                                            <img
-                                            [src]="'https://image.tmdb.org/t/p/w185' + company.logo_path"
-                                            [alt]="company.name || 'Logo de la productora'"
-                                            />
-                                        }@else {
-                                            <img [ngStyle]="{'width': '30px', 'height': '30px', 'filter': 'invert(100%)'}"
-                                            class="movie-detail__company-logo"
-                                            src="no-image.svg"
-                                            [alt]="company.name || 'Logo de la productora'"
-                                            />
-                                        }
+ <!-- <div class="movie-detail__watch-container" *ngIf="watchProviders()?.flatrate">
+        <h3>En streaming</
+        @for (provider of watchProviders().flatrate; track $index) {
+            <div class="movie-detail__watch-provider">
+                <img 
+                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                [alt]="provider.provider_name || 'Logo de la productora'"
+                (error)="handleImageError($event)"
+                />
+                <p>{{ provider.provider_name }}</p>
+            </div>
+        }
+    </div>
 
-                                    </div> -->
+    <div class="movie-detail__watch-container" *ngIf="watchProviders()?.buy">
+        <h3>Comprar</
+        @for (provider of watchProviders().buy; track $index) {
+            <div class="movie-detail__watch-provider">
+                <img 
+                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                [alt]="provider.provider_name || 'Logo de la productora'"
+                />
+                <p>{{ provider.provider_name }}</p>
+            </div>
+        }
+    </d
+    <div class="movie-detail__watch-container" *ngIf="watchProviders()?.rent">
+        <h3>Alquilar</
+        @for (provider of watchProviders().rent; track $index) {
+            <div class="movie-detail__watch-provider">
+                <img 
+                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                [alt]="provider.provider_name || 'Logo de la productora'"
+                />
+                <p>{{ provider.provider_name }}</p>
+            </div>
+        }
+    </div> -->
+
+
+<!-- <mat-tab-group class="movie-detail__watch" *ngIf="watchProviders()" animationDuration="0ms">
+
+        <h2 class="movie-detail__watch-title">Ver ahora</h2>
+        
+        <mat-tab class="movie-detail__watch-container" *ngIf="watchProviders()?.flatrate" [ngStyle]="{'width': '100%'}">
+            <ng-template mat-tab-label>
+                <h3 class="movie-detail__watch-type">Streaming</h3>
+            </ng-template>
+            
+            @for (provider of watchProviders().flatrate; track $index) {
+                <div class="movie-detail__watch-provider">
+                    <img 
+                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                    [alt]="provider.provider_name || 'Logo de la productora'"
+                    (error)="handleImageError($event)"
+                    />
+                    <p>{{ provider.provider_name }}</p>
+                </div>
+            }
+        </mat-ta
+        <mat-tab class="movie-detail__watch-container" *ngIf="watchProviders()?.buy">
+            <ng-template mat-tab-label>
+                <h3 class="movie-detail__watch-type">Comprar</h3>
+            </ng-template>
+            
+            @for (provider of watchProviders().buy; track $index) {
+                <div class="movie-detail__watch-provider">
+                    <img 
+                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                    [alt]="provider.provider_name || 'Logo de la productora'"
+                    />
+                    <p>{{ provider.provider_name }}</p>
+                </div>
+            }
+        </mat-tab>
+    
+        <mat-tab class="movie-detail__watch-container" *ngIf="watchProviders()?.rent">
+            <ng-template mat-tab-label>
+                <h3 class="movie-detail__watch-type">Alquilar</h3>
+            </ng-template>
+            
+            @for (provider of watchProviders().rent; track $index) {
+                <div class="movie-detail__watch-provider">
+                    <img 
+                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                    [alt]="provider.provider_name || 'Logo de la productora'"
+                    />
+                    <p>{{ provider.provider_name }}</p>
+                </div>
+            }
+        </mat-tab>
+    
+    </mat-tab-group> -->

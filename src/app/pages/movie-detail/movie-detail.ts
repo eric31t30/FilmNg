@@ -7,7 +7,6 @@ import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
 
-
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
@@ -29,6 +28,11 @@ export class MovieDetail implements OnInit{
   movieWriter = signal<any | null>(null);
 
   originalLanguage = signal<string | any>('');
+  watchProviders = signal<any | null>(null);
+
+  
+  tabOptions: string[] = [];
+  tabType: string = '';
 
   ngOnInit(): void {
     this.movieId = this.route.snapshot.paramMap.get('id')!;
@@ -73,13 +77,43 @@ export class MovieDetail implements OnInit{
       const code = data.original_language ?? 'en';
       this.originalLanguage.set(displayNames.of(code) ?? code);
 
-      
       console.log(this.movieDirector());
       console.log(this.movieCast());
       console.log(this.movieTrailer());
       console.log(this.movie());
       console.log(this.originalLanguage());
     });
-    
+
+    this.tmdb.getWatchMovies(parseInt(this.movieId)).subscribe((data) => {
+      const region = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]?.toUpperCase();
+      const country = data.results[region] ? region : 'US';
+      const result = data.results[country];
+
+      const providers: Record<string, any> = {};
+
+      if (result?.flatrate) {
+        providers['flatrate'] = result.flatrate;
+      }
+      if (result?.rent) {
+        providers['rent'] = result.rent;
+      }
+      if (result?.buy) {
+        providers['buy'] = result.buy;
+      }
+
+      this.watchProviders.set(providers);
+
+      this.tabOptions = Object.keys(this.watchProviders());
+      
+      this.tabType = Object.keys(providers)[0];
+      
+      console.log(this.watchProviders());
+      console.log(country);
+    });
+  }
+
+  handleImageError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    img.src = 'no-image.svg';
   }
 }
