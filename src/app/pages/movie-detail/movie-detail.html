@@ -189,7 +189,7 @@
                     </div>
                 </div>
 
-                <div class="movie-detail__watch" *ngIf="watchProviders()[tabType]">
+                <div class="movie-detail__watch" *ngIf="watchProviders() == {}">
 
                     <h2 class="movie-detail__watch-title">Ver ahora</h2>
 
@@ -227,6 +227,9 @@
                         }
                     }
                     
+                </div>
+                <div class="movie-detail__similar">
+                    <app-movie-list category="Similares" [movieList]="similarMovies() ?? []"></app-movie-list>
                 </div>
 
             </article>

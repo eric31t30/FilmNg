@@ -13,7 +13,7 @@
             autoplay-delay="10000"
             autoplay-disable-on-interaction="false"
         >
-        @for (movie of popularMovies.slice(0, 10); track $index){
+        @for (movie of movieList.slice(0, 10); track $index){
             <swiper-slide class="movie-list__card">
                 <div class="movie-list__poster" [routerLink]="['/movie', movie.id]">
                     <img

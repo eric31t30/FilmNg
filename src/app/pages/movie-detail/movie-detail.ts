@@ -2,6 +2,9 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, signal } from '@angu
 import { ActivatedRoute } from '@angular/router';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
+
+import { MovieList } from '../../components/movie-list/movie-list';
 
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { YouTubePlayer } from '@angular/youtube-player';
@@ -10,7 +13,7 @@ import { MatIcon } from '@angular/material/icon';
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, RuntimeFormatPipe, YouTubePlayer, MatIcon],
+  imports: [CommonModule,MovieList , RuntimeFormatPipe, YouTubePlayer, MatIcon],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -19,6 +22,7 @@ export class MovieDetail implements OnInit{
 
   route = inject(ActivatedRoute)
   tmdb = inject(TmdbService)
+  scroller = inject(ViewportScroller);
 
   movieId!: string;
   movie = signal<any | null>(null);
@@ -26,21 +30,22 @@ export class MovieDetail implements OnInit{
   movieCast = signal<any | null>(null);
   movieDirector = signal<any | null>(null);
   movieWriter = signal<any | null>(null);
+  similarMovies = signal<any | null>(null);
 
   originalLanguage = signal<string | any>('');
   watchProviders = signal<any | null>(null);
 
-  
   tabOptions: string[] = [];
   tabType: string = '';
 
-  ngOnInit(): void {
-    this.movieId = this.route.snapshot.paramMap.get('id')!;
-    
-    this.tmdb.getMoviesDetails(parseInt(this.movieId), 'videos,credits').subscribe((data) => {
-      
+  requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
+
+  loadMovie(id: number): void {
+    this.movieId = id.toString();
+
+    this.tmdb.getMoviesDetails(id, 'videos,credits').subscribe((data) => {
       this.movie.set(data);
-      
+
       let trailer = data.videos.results.find((video: any) => 
         video.site === 'YouTube' &&
         video.type === 'Trailer' &&
@@ -53,62 +58,60 @@ export class MovieDetail implements OnInit{
         );
       }
 
-      if (trailer) {
-        this.movieTrailer.set(trailer.key);
-      }else{
-        this.movieTrailer.set(null);
-      }
+      this.movieTrailer.set(trailer ? trailer.key : null);
 
-      let cast = data.credits.cast
+      const cast = data.credits.cast
         .filter((cast: any) => cast.known_for_department === 'Acting' && cast.profile_path && cast.character)
         .sort((a: any, b: any) => a.order - b.order)
         .slice(0, 10);
 
       this.movieCast.set(cast);
 
-      
-      let director = data.credits.crew.find((person: any) => person.job === 'Director');
-      let writer = data.credits.crew.find((person: any) => person.job === 'Writer');
+      const director = data.credits.crew.find((p: any) => p.job === 'Director');
+      const writer = data.credits.crew.find((p: any) => p.job === 'Writer');
 
       this.movieDirector.set(director);
       this.movieWriter.set(writer);
 
-      let displayNames = new Intl.DisplayNames(['en'], { type: 'language' });
+      const displayNames = new Intl.DisplayNames(['en'], { type: 'language' });
       const code = data.original_language ?? 'en';
       this.originalLanguage.set(displayNames.of(code) ?? code);
 
-      console.log(this.movieDirector());
-      console.log(this.movieCast());
-      console.log(this.movieTrailer());
       console.log(this.movie());
-      console.log(this.originalLanguage());
     });
 
-    this.tmdb.getWatchMovies(parseInt(this.movieId)).subscribe((data) => {
+    this.tmdb.getWatchMovies(id).subscribe((data) => {
       const region = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]?.toUpperCase();
       const country = data.results[region] ? region : 'US';
       const result = data.results[country];
 
       const providers: Record<string, any> = {};
 
-      if (result?.flatrate) {
-        providers['flatrate'] = result.flatrate;
-      }
-      if (result?.rent) {
-        providers['rent'] = result.rent;
-      }
-      if (result?.buy) {
-        providers['buy'] = result.buy;
-      }
+      if (result?.flatrate) providers['flatrate'] = result.flatrate;
+      if (result?.rent) providers['rent'] = result.rent;
+      if (result?.buy) providers['buy'] = result.buy;
 
       this.watchProviders.set(providers);
-
-      this.tabOptions = Object.keys(this.watchProviders());
-      
-      this.tabType = Object.keys(providers)[0];
-      
+      this.tabOptions = Object.keys(providers);
+      this.tabType = this.tabOptions[0];
       console.log(this.watchProviders());
-      console.log(country);
+    });
+
+    this.tmdb.getSimilarMovies(id, 1, this.requiredFields).subscribe((data) => {
+      this.similarMovies.set(data);
+      console.log(data);
+    });
+
+    this.scroller.scrollToPosition([0, 0]);
+  }
+
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe((params) => {
+      const id = params.get('id');
+      if (id) {
+        this.loadMovie(+id);
+      }
     });
   }
 

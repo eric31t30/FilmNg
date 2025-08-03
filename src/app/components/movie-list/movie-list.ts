@@ -16,6 +16,6 @@ import { MatIcon } from '@angular/material/icon';
 export class MovieList {
 
   @Input() category:string = ''
-  @Input() popularMovies:any[] = []
+  @Input() movieList:any[] = []
 
 }
