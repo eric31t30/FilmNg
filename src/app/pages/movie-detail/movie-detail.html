@@ -15,11 +15,18 @@
                 
                 <header class="movie-detail__header">
                     
-                    <img
-                        class="movie-detail__poster"
-                        [src]="movie().poster_path ? 'https://image.tmdb.org/t/p/w500' + movie().poster_path : 'assets/placeholder.jpg'"
-                        [alt]="movie().title || 'Póster de la película'"
-                    />
+                    @if (movie().backdrop_pat) {
+                        <img
+                            class="movie-detail__poster"
+                            [src]="'https://image.tmdb.org/t/p/w500' + movie().poster_path"
+                            [alt]="movie().title || 'Póster de la película'"
+                        />
+                    }@else {
+                        <app-placeholder
+                            message="Póster no disponible"
+                            icon="/icons/sad.svg"
+                        />
+                    }
                     
                     <div class="movie-detail__info">
                         <h1 class="movie-detail__title">{{ movie().title || 'Título no disponible' }}</h1>

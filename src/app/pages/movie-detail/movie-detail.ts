@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { ViewportScroller } from '@angular/common';
 
 import { MovieList } from '../../components/movie-list/movie-list';
+import { Placeholder } from '../../shared/placeholder/placeholder';
 
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { YouTubePlayer } from '@angular/youtube-player';
@@ -13,7 +14,7 @@ import { MatIcon } from '@angular/material/icon';
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule,MovieList , RuntimeFormatPipe, YouTubePlayer, MatIcon],
+  imports: [CommonModule, MovieList, Placeholder , RuntimeFormatPipe, YouTubePlayer, MatIcon],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
