@@ -189,7 +189,7 @@
                     </div>
                 </div>
 
-                <div class="movie-detail__watch" *ngIf="watchProviders() == {}">
+                <div class="movie-detail__watch" *ngIf="!isEmptyObject(watchProviders())">
 
                     <h2 class="movie-detail__watch-title">Ver ahora</h2>
 
@@ -211,7 +211,7 @@
                         }
                     </div>
 
-                    @if(watchProviders()[tabType]) {
+                    @if(watchProviders()?.[tabType]?.length > 0) {
                         @for (provider of watchProviders()[tabType]; track $index) {
                             <div 
                             class="movie-detail__watch-provider"
@@ -228,8 +228,13 @@
                     }
                     
                 </div>
+                
                 <div class="movie-detail__similar">
-                    <app-movie-list category="Similares" [movieList]="similarMovies() ?? []"></app-movie-list>
+                    <app-movie-list category="Similares" [movieList]="similarMovies() ?? []" [autoPlay]="false"></app-movie-list>
+                </div>
+                
+                <div class="movie-detail__recommendations">
+                    <app-movie-list category="recomendaciones" [movieList]="recommendedMovies() ?? []" [autoPlay]="false"></app-movie-list>
                 </div>
 
             </article>

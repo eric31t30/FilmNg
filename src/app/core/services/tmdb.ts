@@ -47,8 +47,8 @@ export class TmdbService {
     return this.http.get<any>(url);
   }
 
-  getSimilarMovies(id: number, page: number = 1, requiredFields: (string | number)[] = []){
-     const url = `https://api.themoviedb.org/3/movie/${id}/similar?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+  getMoviesByRelationType(id: number, type: "similar" | "recommendations", page: number = 1, requiredFields: (string | number)[] = []){
+     const url = `https://api.themoviedb.org/3/movie/${id}/${type}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       map((data) => data.results),

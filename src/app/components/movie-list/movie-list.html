@@ -5,13 +5,8 @@
     <div class="movie-list__container">
     
         <swiper-container class="movie-list__swiper"
-            effect="slide"
-            speed="800"
-            loop="false"
             slides-per-view="auto"
             space-between="20"
-            autoplay-delay="10000"
-            autoplay-disable-on-interaction="false"
         >
         @for (movie of movieList.slice(0, 10); track $index){
             <swiper-slide class="movie-list__card">

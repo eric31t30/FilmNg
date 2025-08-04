@@ -17,5 +17,6 @@ export class MovieList {
 
   @Input() category:string = ''
   @Input() movieList:any[] = []
+  @Input() autoPlay:boolean = true;
 
 }
