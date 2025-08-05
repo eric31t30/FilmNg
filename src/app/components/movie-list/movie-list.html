@@ -1,4 +1,4 @@
-<section class="movie-list">
+<section class="movie-list" *ngIf="movieList">
     
     <h1 class="movie-list__category">{{category}}</h1>
 
@@ -24,7 +24,7 @@
                     <p class="movie-list__rating"><mat-icon class="movie-list__icon">star</mat-icon> {{ movie.vote_average.toFixed(1) }}</p>
                 </div>
 
-                <div class="movie-list__genres">
+                <div class="movie-list__genres" *ngIf="movie.genres?.length">
                     @for (genre of movie.genres.slice(0, 2); track genre.id){
                         <span class="movie-list__genre">
                             {{ genre.name }}<ng-container *ngIf="$index === 0 && movie.genres.length > 1"> • </ng-container>
