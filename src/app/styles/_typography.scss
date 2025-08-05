@@ -3,7 +3,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root {
-    --primary-font: 'Inter', sans-serif;
     --primary-font: "Inter", sans-serif;
     --secondary-font: 'Baloo Thambi 2', system-ui, sans-serif;
     --third-font: 'Aeonik-Variable', system-ui, sans-serif;
@@ -18,4 +17,12 @@ $secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
     font-family: $family;
     font-size: $size;
     color: $color;
+}
+
+@mixin gradient-text($from: var(--primary-color), $to: var(--secondary-color), $height: 1) {
+    background: linear-gradient(to right, $from, $to);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: $height;
 }

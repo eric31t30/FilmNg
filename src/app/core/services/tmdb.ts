@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { forkJoin, Observable, switchMap, map } from 'rxjs';
+import { forkJoin, switchMap, map, of  } from 'rxjs';
+
+import { catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -16,25 +18,62 @@ export class TmdbService {
     const url = `${this.baseUrl}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
-      map((data) => {
-        const movies = data.results;
-        return requiredFields.length
-        ? movies.filter((m: any) =>
-            requiredFields.every((field) => m[field])
-          )
-        : movies;
+      catchError((err) => {
+      console.warn(`❌ Error en getMoviesList(${list}):`, err);
+      return of({ results: [] });
       }),
+      map((data) => data.results),
       switchMap((movies) => {
         const requests = movies.map((movie: any) =>
           this.getMoviesDetails(movie.id)
         );
         return forkJoin(requests);
+      }),
+      map((detailedMovies: any) => {
+        if (requiredFields.length === 0) return detailedMovies;
+        return detailedMovies.filter((movie: any) =>
+          requiredFields.every((field) => movie[field] !== undefined && movie[field] !== null)
+        );
       })
     );
   }
 
-  getMoviesDetails(id: number) {
-    const url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=es-ES`;
+  getMoviesDetails(id: number, appendToResponse?: string) {
+    let url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=es-ES`;
+    
+    if (appendToResponse) {
+      url += `&append_to_response=${appendToResponse}`;
+    }
     return this.http.get<any>(url);
+  }
+
+  getWatchMovies(id: number) {
+    let url = `https://api.themoviedb.org/3/movie/${id}/watch/providers?api_key=${this.apiKey}`;
+
+    return this.http.get<any>(url);
+  }
+
+  getMoviesByRelationType(id: number, type: "similar" | "recommendations", page: number = 1, requiredFields: (string | number)[] = []){
+    const url = `https://api.themoviedb.org/3/movie/${id}/${type}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error obteniendo ${type} para id ${id}:`, err);
+        return of({ results: [] });
+      }),
+      map((data) => data.results),
+      switchMap((movies) => {
+        const requests = movies.map((movie: any) =>
+          this.getMoviesDetails(movie.id)
+        );
+        return forkJoin(requests);
+      }),
+      map((detailedMovies: any) => {
+        if (requiredFields.length === 0) return detailedMovies;
+        return detailedMovies.filter((movie: any) =>
+          requiredFields.every((field) => movie[field] !== undefined && movie[field] !== null)
+        );
+      })
+    );
   }
 }

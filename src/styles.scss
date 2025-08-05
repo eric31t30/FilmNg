@@ -1,5 +1,6 @@
 @use './app/styles/global';
 @use '@angular/material' as mat;
+@use './app/styles/player' as player;
 
 html {
   @include mat.theme((
