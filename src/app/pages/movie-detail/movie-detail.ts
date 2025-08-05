@@ -66,6 +66,8 @@ export class MovieDetail implements OnInit{
         .slice(0, 10);
 
       this.movieCast.set(cast);
+      console.log(this.movieCast());
+      
 
       const director = data.credits.crew.find((p: any) => p.job === 'Director');
       const writer = data.credits.crew.find((p: any) => p.job === 'Writer');
@@ -123,8 +125,15 @@ export class MovieDetail implements OnInit{
     });
   }
 
-  isEmptyObject(obj: object): boolean {
-    return obj && Object.keys(obj).length === 0;
+  hasValidWatchProviders(): boolean {
+    const providers = this.watchProviders();
+    if (!providers) return false;
+
+    return Object.values(providers).some((arr) => Array.isArray(arr) && arr.length > 0);
+  }
+
+  hasItems<T>(arr: T[] | undefined | null): boolean {
+    return Array.isArray(arr) && arr.length > 0;
   }
 
   handleImageError(event: Event) {

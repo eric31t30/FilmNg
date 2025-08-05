@@ -6,9 +6,10 @@
                 @if (movie().backdrop_path) {
                     <img
                         class="movie-detail__banner"
-                        [src]="movie().backdrop_path ? 'https://image.tmdb.org/t/p/w1280' + movie().backdrop_path : 'assets/placeholder.jpg'"
+                        [src]="'https://image.tmdb.org/t/p/w1280' + movie().backdrop_path"
                         [alt]="movie().title || 'Póster de la película'"
                     />
+                    <div class="movie-detail__gradient"></div>
                 }@else {
                     <app-placeholder
                         type="backdrop"
@@ -16,58 +17,77 @@
                         icon="/icons/sad.svg"
                     />
                 }
-                <div class="movie-detail__gradient"></div>
             </div>
 
             <article class="movie-detail__information">
                 
                 <header class="movie-detail__header">
-                    
-                    @if (movie().poster_path) {
-                        <img
+    
+                    <div class="movie-detail__poster-wrapper">
+                        @if (movie().poster_path) {
+                          <img
                             class="movie-detail__poster"
                             [src]="'https://image.tmdb.org/t/p/w500' + movie().poster_path"
                             [alt]="movie().title || 'Póster de la película'"
-                        />
-                    }@else {
-                        <app-placeholder
+                          />
+                        } @else {
+                          <app-placeholder
                             message="Póster no disponible"
                             icon="/icons/sad.svg"
-                        />
-                    }
-                    
+                          />
+                        }
+                    </div>
+                
                     <div class="movie-detail__info">
-                        <h1 class="movie-detail__title">{{ movie().title || 'Título no disponible' }}</h1>
-                        <div class="movie-detail__date">{{movie().release_date.split('-')[0]}} • {{movie().runtime | runtimeFormat}}</div>
-                        <p class="movie-detail__rating">
-                            <span>{{ movie().vote_average.toFixed(1) }}%</span>
-                        </p>
+                      <h1 class="movie-detail__title">
+                        {{ movie().title || 'Título no disponible' }}
+                      </h1>
+                    
+                      <p class="movie-detail__date">
+                        {{ movie().release_date.split('-')[0] }} • {{ movie().runtime | runtimeFormat }}
+                      </p>
+                    
+                      <p class="movie-detail__rating" *ngIf="movie().vote_average">
+                        <span>{{ movie().vote_average.toFixed(1) }}%</span>
+                      </p>
                     </div>
                 
                 </header>
                 
-                <div class="movie-detail__overview-container">
-                    <div class="movie-detail__genres">
-                        @for(genre of movie().genres; track genre.id){
-                            <span class="movie-detail__genre">
-                                {{ genre.name }}
-                            </span>
+                <section class="movie-detail__overview-section">
+
+                    <ul class="movie-detail__genres" *ngIf="hasItems(movie()?.genres)">
+                        @for (genre of movie().genres; track genre.id) {
+                            <li class="movie-detail__genre">{{ genre.name }}</li>
                         }
-                    </div>
-
+                    </ul>
+              
                     <div class="movie-detail__sinopsis-container">
-                        <h2 class="movie-detail__sinopsis-title">Sinopsis</h2>
-                        <p class="movie-detail__sinopsis">{{ movie().overview }}</p>
-                        <p class="movie-detail__director" *ngIf="movieDirector()">Director: <span>{{ movieDirector().name  }}</span></p>
-                        <p class="movie-detail__writer" *ngIf="movieWriter()">Escritor: <span>{{ movieWriter().name  }}</span></p>
+                        <h2 class="movie-detail__sinopsis-title">Sinopsis</h2>  
+                        @if (movie().overview) {
+                            <p class="movie-detail__sinopsis">
+                                {{ movie().overview }}
+                            </p>
+                        }@else {
+                            <p class="movie-detail__no-sinopsis">No hay Sinopsis</p>
+                        }
+                      
+                        <p class="movie-detail__director" *ngIf="movieDirector()">
+                            Director: <span>{{ movieDirector().name }}</span>
+                        </p>
+                      
+                        <p class="movie-detail__writer" *ngIf="movieWriter()">
+                            Escritor: <span>{{ movieWriter().name }}</span>
+                        </p>
                     </div>
-                </div>
+              
+                </section>
 
-                <div class="movie-detail__video">
+                <div class="movie-detail__trailer-section">
 
                     <h2 class="movie-detail__trailer-title">Trailer</h2>
 
-                    <div class="movie-detail__trailer-container">
+                    <div class="movie-detail__trailer-wrapper">
                         @if(movieTrailer() !== null){
                             <youtube-player
                                 class="movie-detail__trailer"
@@ -85,7 +105,7 @@
                             </youtube-player>
                             <div class="movie-detail__trailer-placeholder"></div>
                         }@else{
-                            <div class="movie-detail__no-trailer">
+                            <div class="movie-detail__trailer-empty">
                                 <img src="/icons/sad.svg" alt="no-trailer" loading="lazy">
                                 <p>No hay trailer disponible</p>
                             </div>
@@ -93,7 +113,7 @@
                     </div>
                 </div>
 
-                <div class="movie-detail__cast">
+                <div class="movie-detail__cast" *ngIf="hasItems(movieCast())">
                     <h2 class="movie-detail__cast-title">Elenco</h2>
 
                     <swiper-container class="movie-detail__cast-container"
@@ -102,11 +122,11 @@
                     >
                         @for (actor of movieCast(); track $index) {
                             
-                            <swiper-slide>
+                            <swiper-slide class="movie-detail__cast-slide">
                                 <img
                                     class="movie-detail__actor-image"
-                                    src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholder.jpg'}}"
-                                    alt=""
+                                    src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholders/person.webp'}}"
+                                    alt="Foto de {{ actor.name }}"
                                 >
 
                                 <div class="movie-detail__actor-text">
@@ -131,7 +151,7 @@
                             </div>
                             
                             <div class="movie-detail__details-separator">
-                                <p>Fecha de lanzamiento:</p> <p>{{ movie().release_date }}</p>
+                                <p>Fecha de lanzamiento:</p> <p>{{ movie().release_date | date:'longDate' }}</p>
                             </div>
                             
                             <div class="movie-detail__details-separator">
@@ -143,7 +163,7 @@
                             </div>
                             
                             <div class="movie-detail__details-separator" *ngIf="movie().homepage">
-                                <P>Sitio web:</P><a href="{{ movie().homepage }}" target="_blank">{{ movie().title}}</a>
+                                <P>Sitio web:</P><a href="{{ movie().homepage }}" target="_blank" rel="noopener noreferrer">{{ movie().title}}</a>
                             </div>
                         </div>
 
@@ -165,7 +185,7 @@
 
                             @if(movie().revenue){
                                 <div class="movie-detail__details-separator">
-                                   <p>Recaudación</p><p>{{ movie().revenue| currency:'USD' }}</p>
+                                   <p>Recaudación</p><p>{{ movie().revenue | currency:'USD' }}</p>
                                 </div>
                             } @else {
                                 <div class="movie-detail__details-separator">
@@ -180,14 +200,19 @@
                                 <h3>Calificación</h3>
                             </div>
 
-                            <div class="movie-detail__rating-container">
-                                 <p>{{ movie().vote_average.toFixed(1) }}</p>
-                                 <span> de 10</span>
-                            </div>
-                            <p>Total de votos: <span>{{ movie().vote_count }}</span></p>
-                            <div class="movie-detail__rating-bar">
-                                <span [ngStyle]="{'width': movie().vote_average * 10 + '%'}"></span>
-                            </div>
+                            @if (movie().vote_average) {
+                                <div class="movie-detail__rating-container">
+                                    <p>{{ movie().vote_average.toFixed(1) }}</p>
+                                    <span> de 10</span>
+                                </div>
+                                <p>Total de votos: <span>{{ movie().vote_count }}</span></p>
+                                <div class="movie-detail__rating-bar">
+                                    <span [ngStyle]="{'width': movie().vote_average * 10 + '%'}"></span>
+                                </div>
+                            }@else {
+                                <p>Sin calificación</p>
+                            }
+                            
                         </div>
 
                         <div class="movie-detail__details-production">
@@ -196,15 +221,20 @@
                                 <h3>Productoras</h3>
                             </div>
 
-                            @for (company of movie().production_companies.slice(0, 3); track $index) {
-                                <p>{{ company.name }}</p>
+                            @if(hasItems(movie()?.production_companies)){
+                                @for (company of movie().production_companies.slice(0, 3); track $index) {
+                                    <p>{{ company.name }}</p>
+                                }
+                            }@else {
+                                <p>No hay información disponible.</p>
                             }
+
                         </div>
                         
                     </div>
                 </div>
 
-                <div class="movie-detail__watch" *ngIf="!isEmptyObject(watchProviders())">
+                <div class="movie-detail__watch" *ngIf="hasValidWatchProviders()">
 
                     <h2 class="movie-detail__watch-title">Ver ahora</h2>
 
@@ -226,7 +256,7 @@
                         }
                     </div>
 
-                    @if(watchProviders()?.[tabType]?.length > 0) {
+                    @if(hasItems(watchProviders()?.[tabType])) {
                         @for (provider of watchProviders()[tabType]; track $index) {
                             <div 
                             class="movie-detail__watch-provider"
@@ -257,97 +287,3 @@
     }
 
 </section>
-
- <!-- <div class="movie-detail__watch-container" *ngIf="watchProviders()?.flatrate">
-        <h3>En streaming</
-        @for (provider of watchProviders().flatrate; track $index) {
-            <div class="movie-detail__watch-provider">
-                <img 
-                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                [alt]="provider.provider_name || 'Logo de la productora'"
-                (error)="handleImageError($event)"
-                />
-                <p>{{ provider.provider_name }}</p>
-            </div>
-        }
-    </div>
-
-    <div class="movie-detail__watch-container" *ngIf="watchProviders()?.buy">
-        <h3>Comprar</
-        @for (provider of watchProviders().buy; track $index) {
-            <div class="movie-detail__watch-provider">
-                <img 
-                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                [alt]="provider.provider_name || 'Logo de la productora'"
-                />
-                <p>{{ provider.provider_name }}</p>
-            </div>
-        }
-    </d
-    <div class="movie-detail__watch-container" *ngIf="watchProviders()?.rent">
-        <h3>Alquilar</
-        @for (provider of watchProviders().rent; track $index) {
-            <div class="movie-detail__watch-provider">
-                <img 
-                [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                [alt]="provider.provider_name || 'Logo de la productora'"
-                />
-                <p>{{ provider.provider_name }}</p>
-            </div>
-        }
-    </div> -->
-
-
-<!-- <mat-tab-group class="movie-detail__watch" *ngIf="watchProviders()" animationDuration="0ms">
-
-        <h2 class="movie-detail__watch-title">Ver ahora</h2>
-        
-        <mat-tab class="movie-detail__watch-container" *ngIf="watchProviders()?.flatrate" [ngStyle]="{'width': '100%'}">
-            <ng-template mat-tab-label>
-                <h3 class="movie-detail__watch-type">Streaming</h3>
-            </ng-template>
-            
-            @for (provider of watchProviders().flatrate; track $index) {
-                <div class="movie-detail__watch-provider">
-                    <img 
-                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                    [alt]="provider.provider_name || 'Logo de la productora'"
-                    (error)="handleImageError($event)"
-                    />
-                    <p>{{ provider.provider_name }}</p>
-                </div>
-            }
-        </mat-ta
-        <mat-tab class="movie-detail__watch-container" *ngIf="watchProviders()?.buy">
-            <ng-template mat-tab-label>
-                <h3 class="movie-detail__watch-type">Comprar</h3>
-            </ng-template>
-            
-            @for (provider of watchProviders().buy; track $index) {
-                <div class="movie-detail__watch-provider">
-                    <img 
-                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                    [alt]="provider.provider_name || 'Logo de la productora'"
-                    />
-                    <p>{{ provider.provider_name }}</p>
-                </div>
-            }
-        </mat-tab>
-    
-        <mat-tab class="movie-detail__watch-container" *ngIf="watchProviders()?.rent">
-            <ng-template mat-tab-label>
-                <h3 class="movie-detail__watch-type">Alquilar</h3>
-            </ng-template>
-            
-            @for (provider of watchProviders().rent; track $index) {
-                <div class="movie-detail__watch-provider">
-                    <img 
-                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                    [alt]="provider.provider_name || 'Logo de la productora'"
-                    />
-                    <p>{{ provider.provider_name }}</p>
-                </div>
-            }
-        </mat-tab>
-    
-    </mat-tab-group> -->

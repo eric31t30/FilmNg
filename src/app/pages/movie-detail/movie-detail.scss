@@ -111,7 +111,7 @@
         
     }
 
-    &__overview-container{
+    &__overview-section{
         @include flexbox();
         gap: 40px;
         width: 100%;
@@ -128,6 +128,7 @@
         flex-wrap: wrap;
         width: 100%;
         gap: 10px;
+        list-style: none;
     }
 
     &__genre{
@@ -148,7 +149,7 @@
         gap: 20px;
     }
 
-    &__sinopsis{
+    &__sinopsis, &__no-sinopsis{
         @include text-style(
             $size: calc(var(--font-size-regular) + .1rem),
             $color: rgba(255, 255, 255, .8)
@@ -182,7 +183,7 @@
         }
     }
 
-    &__video{
+    &__trailer-section{
         @include flexbox(
             $align: start
         );
@@ -193,7 +194,7 @@
         z-index: var(--z-index-3);
     }
 
-    &__trailer-container{
+    &__trailer-wrapper{
         position: relative;
         width: 100%;
         border-radius: 15px;
@@ -201,7 +202,7 @@
         aspect-ratio: 16 / 9;
     }
 
-    &__no-trailer{
+    &__trailer-empty{
         @include flexbox();
         
         gap: 30px;
@@ -237,24 +238,24 @@
         position: relative;
         width: 100%;
         z-index: var(--z-index-3);
+    }
 
-        swiper-slide {
-            @include flexbox(
-                $justify: space-evenly,
-                $align: center
-            );
+    &__cast-slide{
+        @include flexbox(
+            $justify: space-evenly,
+            $align: center
+        );
 
-            position: relative;
-            width: 200px;
-            height: 300px;
-            background-color: rgb(18, 34, 56, .5);
-            padding: 20px 20px;
-            flex-shrink: 0;
-            overflow: hidden;
-            z-index: var(--z-index-4);
-            gap: 20px;
-            border-radius: 20px;
-        }
+        position: relative;
+        width: 200px;
+        height: 300px;
+        background-color: rgb(18, 34, 56, .5);
+        padding: 20px 20px;
+        flex-shrink: 0;
+        overflow: hidden;
+        z-index: var(--z-index-4);
+        gap: 20px;
+        border-radius: 20px;
     }
 
     &__actor-image {

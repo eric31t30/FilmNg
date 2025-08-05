@@ -4,6 +4,8 @@
     <p>{{message}}</p>
     <img [src]="icon" alt="imagen de placeholder">
 
-    <div></div>
+    <div  [ngClass]="type + '__deco'"></div>
+
+    <div [ngClass]="type + '__gradient'"></div>
 
 </div>
