@@ -60,3 +60,15 @@ For more information on using the Angular CLI, including detailed command refere
 
 "poster_sizes": ["w92", "w154", "w185", "w342", "w500", "w780", "original"],
 "backdrop_sizes": ["w300", "w780", "w1280", "original"],
+
+| Dato TMDB             | Propiedad típica    | Ejemplo                           |
+| --------------------- | ------------------- | --------------------------------- |
+| Título original       | `original_title`    | *Dune: Part Two*                  |
+| Descripción           | `overview`          | "Paul Atreides unites..."         |
+| Fecha de estreno      | `release_date`      | 2024-03-01                        |
+| Duración              | `runtime`           | 165 minutos                       |
+| Idioma original       | `original_language` | `en` (puedes mapearlo a "Inglés") |
+| Géneros               | `genres[]`          | Acción, Aventura, Ciencia ficción |
+| Calificación promedio | `vote_average`      | ⭐ 8.4                            |
+| Total de votos        | `vote_count`        | (2345 votos)                      |
+| Estado                | `status`            | Released / Post Production        |

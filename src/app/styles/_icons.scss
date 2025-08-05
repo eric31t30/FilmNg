@@ -1,5 +1,6 @@
-@mixin icon-size($size) {
+@mixin icon-size($size, $color: var(--color-text)) {
     width: $size;
     height: $size;
     font-size: $size;
+    color: $color;
 }

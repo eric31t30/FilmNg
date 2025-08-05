@@ -18,3 +18,11 @@ $secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
     font-size: $size;
     color: $color;
 }
+
+@mixin gradient-text($from: var(--primary-color), $to: var(--secondary-color), $height: 1) {
+    background: linear-gradient(to right, $from, $to);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: $height;
+}
