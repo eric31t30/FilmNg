@@ -59,6 +59,8 @@
         position: relative;
         border-radius: 10px;
         overflow: hidden;
+        height: 300px;
+
         
         &:hover .movie-list__image {
             transform: scale(1.1);
@@ -67,7 +69,8 @@
 
     &__image{
         width: 185px;
-        object-fit: contain;
+        height: 100%;
+        object-fit: cover;
         border-radius: 10px;
         transition: all .5s ease;
     }

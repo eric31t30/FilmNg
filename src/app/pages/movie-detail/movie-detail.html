@@ -274,11 +274,11 @@
                     
                 </div>
                 
-                <div class="movie-detail__similar">
+                <div class="movie-detail__similar" *ngIf="hasItems(similarMovies())">
                     <app-movie-list category="Similares" [movieList]="similarMovies() ?? []" [autoPlay]="false"></app-movie-list>
                 </div>
                 
-                <div class="movie-detail__recommendations">
+                <div class="movie-detail__recommendations" *ngIf="hasItems(recommendedMovies())">
                     <app-movie-list category="recomendaciones" [movieList]="recommendedMovies() ?? []" [autoPlay]="false"></app-movie-list>
                 </div>
 

@@ -15,6 +15,7 @@
                     class="movie-list__image"
                     [src]="movie.poster_path ? 'https://image.tmdb.org/t/p/w342' + movie.poster_path : 'assets/placeholder.jpg'"
                     [alt]="movie.title || 'Póster de la película'"
+                    loading="lazy"
                     />
                 </div>
                 <div class="movie-list__info">
