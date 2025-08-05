@@ -8,16 +8,19 @@
     @include flexbox();
 
     position: relative;
+    background: rgb(42, 28, 71);
+    overflow: hidden;
+    z-index: var(--z-index-1);
+}
+
+.poster{
+    
     width: 185px;
     height: 275px;
     border-radius: 10px;
     gap: 30px;
-    background: rgb(29, 20, 48);
-    overflow: hidden;
-    z-index: var(--z-index-3);
-
     
-    h1{
+    h1 {
         @include text-style(
             $family: var(--secondary-font),
             $size: calc(var(--font-size-big) - .2rem)
@@ -25,21 +28,64 @@
         @include gradient-text();
         z-index: var(--z-index-3);
     }
-
-    p{
-        @include text-style(
-            $size: var(--font-size-regular),
+    
+    p {
+        @include text-style($size: var(--font-size-regular),
         );
         z-index: var(--z-index-3);
     }
 
-    img{
+    img {
         width: 50px;
         height: 50px;
         z-index: var(--z-index-3);
     }
 
-    div{
+    div {
+        position: absolute;
+        right: -80px;
+        bottom: -80px;
+        border-radius: 50%;
+        width: 160px;
+        height: 160px;
+        background: var(--primary-color);
+        filter: blur(50px);
+        z-index: var(--z-index-1);
+    }
+}
+
+.backdrop{
+
+    @include flexbox(
+        $justify: flex-start,
+    );
+
+    width: 100vw;
+    height: 450px;
+    gap: 30px;
+    padding-top: 80px;
+
+    h1 {
+        @include text-style(
+            $family: var(--secondary-font),
+            $size: calc(var(--font-size-big) + .4rem)
+        );
+        @include gradient-text();
+        z-index: var(--z-index-2);
+    }
+
+    p {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+        z-index: var(--z-index-2);
+    }
+
+    img {
+        display: none;
+    }
+
+    div {
         position: absolute;
         right: -80px;
         bottom: -80px;

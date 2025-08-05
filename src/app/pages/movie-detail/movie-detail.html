@@ -3,11 +3,19 @@
     @if (movie()) {
         <div class="movie-detail__container">
             <div class="movie-detail__hero">
-                <img
-                    class="movie-detail__banner"
-                    [src]="movie().backdrop_path ? 'https://image.tmdb.org/t/p/w1280' + movie().backdrop_path : 'assets/placeholder.jpg'"
-                    [alt]="movie().title || 'Póster de la película'"
-                />
+                @if (movie().backdrop_path) {
+                    <img
+                        class="movie-detail__banner"
+                        [src]="movie().backdrop_path ? 'https://image.tmdb.org/t/p/w1280' + movie().backdrop_path : 'assets/placeholder.jpg'"
+                        [alt]="movie().title || 'Póster de la película'"
+                    />
+                }@else {
+                    <app-placeholder
+                        type="backdrop"
+                        message="Póster no disponible"
+                        icon="/icons/sad.svg"
+                    />
+                }
                 <div class="movie-detail__gradient"></div>
             </div>
 
@@ -15,7 +23,7 @@
                 
                 <header class="movie-detail__header">
                     
-                    @if (movie().backdrop_pat) {
+                    @if (movie().poster_path) {
                         <img
                             class="movie-detail__poster"
                             [src]="'https://image.tmdb.org/t/p/w500' + movie().poster_path"
