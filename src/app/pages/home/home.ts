@@ -4,12 +4,13 @@ import { inject } from '@angular/core';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
 import { MovieList } from '../../components/movie-list/movie-list';
+import { MovieShowcase } from '../../components/movie-showcase/movie-showcase';
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MovieList],
+  imports: [CommonModule, Banner, MovieList, MovieShowcase],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
