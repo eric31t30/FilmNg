@@ -149,7 +149,7 @@
             field-sizing: border-box;
         }
 
-        .banner__icon--further{
+        .banner__icon-further{
             @include icon-size(
                 $size: calc(var(--font-size-regular) + .6rem)
             );
