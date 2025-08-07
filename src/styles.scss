@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+@use './app/styles/global';
+@use '@angular/material' as mat;
+@use './app/styles/player' as player;
+@use '../src/app/styles/z-index' as *;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  color-scheme: light;
+
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
+
+
+*, body{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: var(--color-background);
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+swiper-container::part(pagination) {
+  bottom: 20px;
+}
+
+swiper-container::part(bullet),
+swiper-container::part(bullet-active) {
+  width: 15px;
+  height: 4px;
+  background-color: #ccc;
+  border-radius: 10px;
+  margin: 0 6px;
+  transition: all .5s ease;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+swiper-container::part(bullet-active) {
+  width: 25px;
+  background-color: rgb(250, 250, 250);
+}

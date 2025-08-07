@@ -1,0 +1,39 @@
+$breakpoints: (
+    xs: 399px,
+    sm: 400px,
+    md: 700px,
+    lg: 1024px,
+    xl: 1280px,
+    xxl: 1920px
+);
+
+@mixin respond($breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+:root {
+    --font-size-small: 0.8rem;
+    --font-size-regular: 1rem;
+    --font-size-medium: 1.5rem;
+    --font-size-big: 2.8rem;
+}
+
+@include respond(md) {
+    :root {
+        --font-size-small: 0.9rem;
+        --font-size-regular: 1.125rem;
+        --font-size-medium: 1.75rem;
+        --font-size-big: 2.25rem;
+    }
+}
+
+@include respond(lg) {
+    :root {
+        --font-size-small: 1rem;
+        --font-size-regular: 1.3rem;
+        --font-size-medium: 2rem;
+        --font-size-big: 3.2rem;
+    }
+}

@@ -1,0 +1,14 @@
+@use '../../styles/flexbox' as *;
+
+:host {
+    display: block;
+    background-color: var(--color-background);
+    color: var(--text-light);
+}
+
+.movie-catalog{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px 20px;
+}
