@@ -3,8 +3,11 @@
 
 <section class="movie-catalog">
 
-    <app-movie-list category="Populares" [movieList]="popularMovies()" [autoPlay]="true"></app-movie-list>
+    <app-movie-list category="Esta Semana" [movieList]="thisWeek()" ></app-movie-list>
+    <app-movie-list category="Populares" [movieList]="popularMovies()"></app-movie-list>
+    <app-movie-list category="Proximos Estrenos" [movieList]="upcomingMovies()"></app-movie-list>
 
+    <app-movie-showcase [movieList]="popularMovies()"></app-movie-showcase>
 
 </section>
 

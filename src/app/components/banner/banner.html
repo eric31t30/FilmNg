@@ -1,4 +1,4 @@
-<section class="banner" aria-label="Película destacada">
+<main class="banner" aria-label="Película destacada">
   
   <swiper-container class="banner__swiper swiper-no-swiping"
     effect="slide"
@@ -12,8 +12,8 @@
     (swiperrealindexchange)="onSwiperRealIndexChange($event)"
   >
   
-    @for (movie of moviesDataBanner; track $index) {
-      <swiper-slide class="banner__swiper--section">
+    @for (movie of moviesDataBanner; track movie.id) {
+      <swiper-slide class="banner__swiper-section">
         <div class="banner__background">
           <img
             class="banner__image"
@@ -35,99 +35,34 @@
   
     <section class="banner__ratings" aria-label="Valoraciones"  [class.is-fading]="isFading">
 
-      <span class="banner__year" aria-label="Calificación promedio">
+      <div class="banner__year" aria-label="Calificación promedio">
         <p>{{ moviesDataBanner[currentIndex]?.release_date.split('-')[0] }}</p>
-      </span>
+      </div>
       <p class="banner__separator">|</p>
-      <span class="banner__rating" aria-label="Calificación promedio">
-        <mat-icon class="banner__icon banner__icon--star">star</mat-icon> <p>{{ moviesDataBanner[currentIndex]?.vote_average.toFixed(1) }} / 10</p>
-      </span>
+      <div class="banner__rating" aria-label="Calificación promedio">
+        <mat-icon class="banner__icon banner__icon-star">star</mat-icon> <p>{{ moviesDataBanner[currentIndex]?.vote_average.toFixed(1) }} / 10</p>
+      </div>
       <p class="banner__separator">|</p>
       @if (moviesDataBanner[currentIndex]?.runtime) {
-        <span class="banner__runtime" aria-label="Duración">
+        <div class="banner__runtime" aria-label="Duración">
           <mat-icon class="banner__icon">access_time</mat-icon> <p>{{ moviesDataBanner[currentIndex]?.runtime | runtimeFormat }}</p>
-        </span>
+        </div>
       }
     </section>
   
     <div class="banner__genres" aria-label="Géneros"  [class.is-fading]="isFading">
       @for (genre of moviesDataBanner[currentIndex]?.genres.slice(0, 3); track genre.id) {
-        <span class="banner__genre">{{ genre.name }}</span>
+        <p class="banner__genre">{{ genre.name }}</p>
       }
     </div>
   
-    <button class="banner__button" aria-label="Ver más información">
-      <p class="banner__button--text">Ver más</p>  <mat-icon class="banner__icon--further">play_arrow</mat-icon>
+    <button class="banner__button" aria-label="Ver más información" [routerLink]="['/movie', moviesDataBanner[currentIndex]?.id]">
+      <p class="banner__button-text">Ver más</p>  <mat-icon class="banner__icon-further">play_arrow</mat-icon>
     </button>
           
   </article>
 
-  <div class="banner__deco banner__deco--1"></div>
-  <div class="banner__deco banner__deco--2"></div>
+  <div class="banner__deco banner__deco-1"></div>
+  <div class="banner__deco banner__deco-2"></div>
 
-</section>
-
-
-
-
-
-<!-- <section class="banner" aria-label="Película destacada">
-  
-  <div class="banner__background">
-    <img
-      class="banner__image"
-      [src]="bannerMovie.poster_path ? 'https://image.tmdb.org/t/p/w1280' + bannerMovie.backdrop_path : 'assets/placeholder.jpg'"
-      [alt]="bannerMovie.title || 'Póster de la película'"
-    />
-    <div class="banner__gradient"></div>
-  </div>
-
-  <article class="banner__information">
-    
-    <header>
-      <h1 class="banner__title">{{ bannerMovie.title || 'Título no disponible' }}</h1>
-    </header>
-
-    <section class="banner__ratings" aria-label="Valoraciones">
-      
-      <span class="banner__rating" aria-label="Calificación promedio">
-        <mat-icon class="banner__icon banner__icon--star">star</mat-icon> <p>{{ bannerMovie.vote_average.toFixed(1) }} / 10</p>
-      </span>
-      
-      @if (bannerMovie.runtime) {
-        <span class="banner__runtime" aria-label="Duración">
-          <mat-icon class="banner__icon">access_time</mat-icon> <p>{{ bannerMovie.runtime | runtimeFormat }}</p>
-        </span>
-      }
-      
-    </section>
-
-    <div class="banner__genres" aria-label="Géneros">
-      @for (genre of bannerMovie.genres; track genre.id) {
-        <span class="banner__genre">{{ genre.name }}</span>
-      }
-    </div>
-
-    <button class="banner__button" aria-label="Ver más información">
-      <p class="banner__button--text">Ver más</p>  <mat-icon class="banner__icon--further">play_arrow</mat-icon>
-    </button>
-
-  </article>
-
-  <div class="banner__deco banner__deco--1"></div>
-  <div class="banner__deco banner__deco--2"></div>
-
-  <swiper-container class="banner__swiper" 
-    slides-per-view="1"
-    loop="true"
-    autoplay-delay="5000"
-    autoplay-disable-on-interaction="false"
-    speed="800"
-    effect="fade"
-  >
-  <swiper-slide class="banner__swiper--section banner__swiper--section--1">Slide 1</swiper-slide>
-  <swiper-slide class="banner__swiper--section banner__swiper--section--2">Slide 2</swiper-slide>
-  <swiper-slide class="banner__swiper--section banner__swiper--section--3">Slide 3</swiper-slide>
-  </swiper-container>
-
-</section> -->
+</main>

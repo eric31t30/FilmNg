@@ -14,8 +14,14 @@ export class TmdbService {
 
   constructor(private http: HttpClient) {}
 
-  getMoviesList(list: string, page: number = 1,  requiredFields: string[] = []) {
-    const url = `${this.baseUrl}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+  getMoviesList(
+    list: string, 
+    page: number = 1,  
+    requiredFields: string[] = [],
+    useTrending: boolean = false
+  ) {
+    const trending = useTrending ? `/trending` : ``;
+    const url = `${this.baseUrl}${trending}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
@@ -37,6 +43,8 @@ export class TmdbService {
       })
     );
   }
+
+  //para usar el trending el usetrending deber ser true y list deber ser week o day 
 
   getMoviesDetails(id: number, appendToResponse?: string) {
     let url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=es-ES`;

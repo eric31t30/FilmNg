@@ -149,7 +149,7 @@
             field-sizing: border-box;
         }
 
-        .banner__icon--further{
+        .banner__icon-further{
             @include icon-size(
                 $size: calc(var(--font-size-regular) + .6rem)
             );
@@ -167,12 +167,12 @@
         opacity: .3;
         pointer-events: none;
 
-        &--1{
+        &-1{
             bottom: 0;
             right: 0;
         }
 
-        &--2{
+        &-2{
             bottom: -100px;
             left: 0;
         }

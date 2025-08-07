@@ -4,12 +4,13 @@ import { inject } from '@angular/core';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
 import { MovieList } from '../../components/movie-list/movie-list';
+import { MovieShowcase } from '../../components/movie-showcase/movie-showcase';
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MovieList],
+  imports: [CommonModule, Banner, MovieList, MovieShowcase],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -19,6 +20,8 @@ export class Home implements OnInit{
   pass = signal<boolean>(false);
 
   popularMovies = signal<any[]>([]);
+  upcomingMovies = signal<any[]>([]);
+  thisWeek = signal<any[]>([]);
   
   tmdb = inject(TmdbService)
   
@@ -34,7 +37,7 @@ export class Home implements OnInit{
       return array;
     }
      
-    this.tmdb.getMoviesList('now_playing', undefined,['backdrop_path']).subscribe((data:any) => {
+    this.tmdb.getMoviesList('popular', undefined,['backdrop_path']).subscribe((data:any) => {
 
       const movies = data.filter((m: any) => m.backdrop_path);
 
@@ -51,6 +54,14 @@ export class Home implements OnInit{
 
     this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']).subscribe((data:any) => {
       this.popularMovies.set(data);
+      console.log('Detalles completos:', data);
+    });
+
+    this.tmdb.getMoviesList('upcoming', undefined, ['title', 'poster_path']).subscribe((data:any) => {
+      this.upcomingMovies.set(data);
+    });
+    this.tmdb.getMoviesList('week', undefined, ['title', 'poster_path'], true).subscribe((data:any) => {
+      this.thisWeek.set(data);
       console.log('Detalles completos:', data);
     });
   }
