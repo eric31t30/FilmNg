@@ -1,5 +1,86 @@
-<section>
+@if (movieList.length > 0) {
+    <section class="showcase">
 
-    hola
+        <swiper-container class="showcase__swiper "
+            loop="false"
+            pagination="true"
+            pagination-clickable="true"
+            autoplay-delay="10000"
+            autoplay-disable-on-interaction="false"
+            effect="slide"
+            resistance-ratio="0"
+        >
+    
+            @for (movie of movieList.slice(0, 10); track movie.id) {
+                <swiper-slide class="showcase__wrapper">
+                    <div class="showcase__backdrop">
+                       @if (movie.backdrop_path) {
+                            <img
+                                class="showcase__backdrop-image"
+                                [src]="'https://image.tmdb.org/t/p/w1280' + movie.backdrop_path"
+                                [alt]="movie.title || 'Póster de la película'"
+                            />
+                        }@else {
+                            <app-placeholder
+                                type="backdrop"
+                                message="Póster no disponible"
+                                icon="/icons/sad.svg"
+                            />
+                        }
+                        <div class="showcase__gradient"></div>
+                    </div>
+                
+                    <div class="showcase__title-wrapper">
+                        <h2>
+                            {{ movie.title }}
+                        </h2>
+                        @if(movie.tagline){
+                            <p>
+                                "{{ movie.tagline }}"
+                            </p>
+                        }
+                    </div>
 
-</section>
+                    <div class="showcase__info">
+                        <div class="showcase__poster">
+                            @if (movie.poster_path) {
+                                <img
+                                    [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+                                    [alt]="movie.title || 'Póster de la película'"
+                                />
+                            }@else {
+                                <app-placeholder
+                                    type="poster"
+                                    message="Póster no disponible"
+                                    icon="/icons/sad.svg"
+                                />
+                            }
+                        </div>
+
+                        <div class="showcase__text">
+                            <h2 class="showcase__title">
+                                {{ movie.title }}
+                            </h2>
+                            @if (movie.vote_average !== null && movie.vote_average !== undefined) {
+                                <p class="showcase__rate">
+                                    {{ movie.vote_average.toFixed(1) }}
+                                </p>
+                            }
+                            @if(movie.overview){
+                                <p class="showcase__overview">
+                                    {{ movie.overview | truncate:150 }}
+                                </p>
+                            }
+                        </div>
+
+                        <button class="showcase__button" [routerLink]="['/movie', movie.id]">
+                            <mat-icon class="showcase__icon-details">info</mat-icon>
+                            <p>Mas informacion</p>
+                        </button>
+                    </div>
+                </swiper-slide>
+            }
+        </swiper-container>
+
+    </section>
+}
