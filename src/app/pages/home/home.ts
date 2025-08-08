@@ -60,6 +60,7 @@ export class Home implements OnInit{
     this.tmdb.getMoviesList('upcoming', undefined, ['title', 'poster_path']).subscribe((data:any) => {
       this.upcomingMovies.set(data);
     });
+    
     this.tmdb.getMoviesList('week', undefined, ['title', 'poster_path'], true).subscribe((data:any) => {
       this.thisWeek.set(data);
       console.log('Detalles completos:', data);
