@@ -1,0 +1,33 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
+
+.header{
+
+    position: fixed;
+    width: 100%;
+    z-index: var(--z-index-5);
+
+    &__container{
+        @include flexbox(
+            $align: start
+        );
+
+        width: 100%;
+        background: rgba(0, 0, 0, .5);
+        backdrop-filter: blur(5px);
+        padding: 5px 20px;
+    }
+
+    &__logo-container {
+        @include flexbox();
+    }
+
+    &__logo{
+        width: 90px;
+        height: auto;
+        cursor: pointer;
+        
+    }
+}
