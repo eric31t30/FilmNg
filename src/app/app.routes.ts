@@ -12,5 +12,9 @@ export const routes: Routes = [
         resolve: {
             movieData: MovieResolver
         }
+    },
+    {
+        path: 'projecto',
+        loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     }
 ];
