@@ -1,5 +1,51 @@
-<section class="top">
+@if(details){
 
-    hola
+    <section class="top">
 
-</section>
+        <swiper-container #swiper class="top__swiper"
+            slides-per-view="auto"
+            space-between="50"
+            resistance-ratio="0"
+        >   
+
+        @for(element of details.slice(0, 10); track $index){
+            <swiper-slide class="top__card" [routerLink]="['/movie', element.id]">
+
+                <div class="top__num">
+                    @if ($index == 9) {
+                        <div class="top__num-top top__num-ten">
+                            <p>1</p><p class="top__ten">0</p>
+                        </div>
+
+                    }@else {
+                        <p class="top__num-top">
+                            {{ $index + 1}}
+                        </p>
+                    }
+                </div>
+
+                <div class="top__wrapper">
+                    <div class="top__poster">
+                        @if (element.poster_path) {
+                            <img
+                                [src]="'https://image.tmdb.org/t/p/w500' + element.poster_path"
+                                [alt]="element.title || 'Póster de la película'"
+                            />
+                        }@else {
+                            <app-placeholder
+                                type="poster"
+                                message="Póster no disponible"
+                                icon="/icons/sad.svg"
+                            />
+                        }
+                    </div>
+                </div>
+            </swiper-slide>
+        }
+    
+            
+        </swiper-container>
+
+    </section>
+
+}

@@ -1,0 +1,99 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
+
+
+.top{
+    
+    position: relative;
+    width: 100%;
+
+    &__swiper{
+        width: 100%;
+    }
+
+    &__card{
+        @include flexbox(
+            $direction: row,
+        );
+
+        position: relative;
+        width: auto;
+        height: 300px;
+
+        //hover
+        &:hover{
+
+            .top__poster img{
+                transform: scale(1.08)
+            }
+
+            .top__num{
+                text-shadow: 0px 0px 40px rgba(255, 255, 255, .2);
+            }
+            
+        }
+    }
+
+    &__num{
+
+        @include flexbox();
+
+        position: relative;
+        left: 10px;
+        width: 50px;
+        z-index: var(--z-index-2);
+    }
+
+    &__num-top{
+        @include text-style(
+            $family: var(--third-font),
+            $size: 10rem,
+        );
+
+        position: relative;
+        top: 50px;
+        font-weight: 600;
+        line-height: .9;
+        color: transparent;
+        -webkit-text-stroke: 2px white;
+        transition: all .3s ease;
+    }
+
+    &__num-ten{
+        @include flexbox(
+            $direction: row
+        );
+
+        left: 0px;
+        gap: 0px;
+
+        span{
+            display: block;
+        }
+    }
+
+    &__ten{
+        position: relative;
+        left: -25px;
+    }
+
+
+    &__poster{
+
+        position: relative;
+        height: 300px;
+        border-radius: 10px;
+        overflow: hidden;
+        z-index: var(--z-index-3);
+       
+        img{
+            width: 200px;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all .5s ease;
+        }
+    }
+}
