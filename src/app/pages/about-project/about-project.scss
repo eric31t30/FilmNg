@@ -1,0 +1,90 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
+
+.about-project{
+
+    position: relative;
+    width: 100%;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    background-color: var(--color-background);
+
+    &__container{
+        @include flexbox();
+
+        gap: 40px;
+        padding: 0px 20px;
+    }
+
+    &__title{
+        @include flexbox();
+
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    &__logo, &__logo-reverse{
+        width: 200px;
+        height: auto;
+    }
+
+    &__logo {
+        filter: drop-shadow(0px 0px 30px cyan);
+    }
+
+    &__logo-reverse{
+        position: absolute;
+        left: 0px;
+        bottom: -50px;
+        transform: scaleY(-1);
+        opacity: .1;
+    }
+
+    &__description{
+        @include text-style(
+            $size: var(--font-size-regular)
+        );
+    }
+
+    &__section{
+        @include flexbox(
+            $align: start
+        );
+        width: 100%;
+        gap: 20px;
+    }
+
+    &__subtitle{
+        @include text-style(
+            $size: var(--font-size-medium),
+            $color: var(--primary-color)
+        );
+    }
+
+    &__list{
+        @include flexbox(
+            $align: start
+        );
+        @include text-style(
+            $size: var(--font-size-regular)
+        );
+
+        gap: 20px;
+
+        &-item{
+            @include text-style(
+                $size: var(--font-size-regular)
+            );
+
+            list-style: none;
+        }
+    }
+
+    &__api{
+        @include text-style(
+            $size: var(--font-size-regular)
+        );
+    }
+}
