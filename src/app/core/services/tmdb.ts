@@ -84,4 +84,43 @@ export class TmdbService {
       })
     );
   }
+
+  getMoviesBySearch(search: string, page: number = 1) {
+    const url = `${this.baseUrl}/search/movie?api_key=${this.apiKey}&language=es-ES&query=${encodeURIComponent(search)}&page=${page}`;
+    
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error en getMoviesBySearch:`, err);
+        return of({ results: [], total_pages: 0, total_results: 0 });
+      }),
+      map((data) => ({
+        results: data.results,
+        total_pages: data.total_pages,
+        total_results: data.total_results
+      }))
+    );
+  }
+
+  // getMoviesBySearch(
+  //   list: string, 
+  //   page: number = 1,  
+  //   search: string = "",
+  // ) {
+
+  //   const url = `${this.baseUrl}/search/movie?api_key=${this.apiKey}&language=es-ES&query=${search}&page=${page}`
+
+  //   return this.http.get<any>(url).pipe(
+  //     catchError((err) => {
+  //     console.warn(`❌ Error en getMoviesList(${list}):`, err);
+  //     return of({ results: [] });
+  //     }),
+  //     map((data) => data.results),
+  //     switchMap((movies) => {
+  //       const requests = movies.map((movie: any) =>
+  //         this.getMoviesDetails(movie.id)
+  //       );
+  //       return forkJoin(requests);
+  //     }),
+  //   );
+  // }
 }

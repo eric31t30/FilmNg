@@ -16,5 +16,13 @@ export const routes: Routes = [
     {
         path: 'projecto',
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
+    },
+    {
+        path: 'busqueda',
+        loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
+    },
+    {
+        path: 'busqueda/page/:page',
+        loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
     }
 ];

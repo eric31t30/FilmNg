@@ -1,5 +1,52 @@
-<section class="list">
+@if(list.length > 0){
+    <section class="list">
 
-    hola
+        <div class="list__container">
+            @for (item of list; track $index) {
+                <div class="list__card" [routerLink]="['/movie', item.id]">
+                    @if(item.poster_path){
+                        <img 
+                        class="list__poster"
+                        [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path" 
+                        [alt]="item.title || 'Póster de la película'"
+                        >
+                    }@else {
+                        <app-placeholder 
+                        type="poster"
+                        message="Póster no disponible"
+                        icon="/icons/sad.svg"
+                        />
+                    }
+                    <p class="list__title">{{item.title}}</p>
+                </div>
+            }
+        </div>
 
-</section>
+        <div class="list__pagination">
+            <button class="list__pagination-first" (click)="changePage(1)" [disabled]="currentPage === 1">
+               <<
+            </button>
+            @for (item of [2, 1]; track $index) {
+                @if (currentPage - item >= 1) {
+                    <button class="list__pagination-button" (click)="changePage(currentPage - item)">
+                    {{ currentPage - item }}
+                    </button>
+                }
+            }
+            <span class="list__current-page list__pagination-button">{{ currentPage }}</span>
+
+            @for (item of [1, 2]; track $index) {
+                @if ( currentPage + item <= totalPages) {
+                    <button class="list__pagination-button" (click)="changePage(currentPage + item)">
+                    {{ currentPage + item }}
+                    </button>
+                }
+            }
+            
+            <button class="list__pagination-last" (click)="changePage(totalPages)" [disabled]="currentPage === totalPages">
+               >>
+            </button>
+         </div>
+
+    </section>
+}

@@ -82,7 +82,7 @@ export class MovieDetail implements OnInit{
       console.log(this.movie());
     });
 
-    this.tmdb.getWatchMovies(id).subscribe((data) => {
+    this.tmdb.getWatchMovies(id).subscribe((data) => {      
       const region = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]?.toUpperCase();
       const country = data.results[region] ? region : 'US';
       const result = data.results[country];
