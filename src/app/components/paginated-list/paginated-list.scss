@@ -3,6 +3,8 @@
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
 
+$img-height: 275px;
+
 .list{
 
     position: relative;
@@ -17,15 +19,38 @@
     }
 
     &__card{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
         width: 100%;
-        height: 350px;
+        height: 380px;
+
+        &:hover{
+            .list__poster{
+                transform: scale(1.07);
+            }
+        }
+    }
+
+    &__poster-container{
+        width: 100%;
+        height: $img-height;
+        overflow: hidden;
+        border-radius: 10px;
     }
 
     &__poster{
         width: 100%;
-        height: 275px;
+        height: 100%;
         object-fit: cover;
         border-radius: 10px;
+        transition: all .5s ease;
+    }
+
+    &__placeholder{
+        display: block;
+        width: 100% !important;
+        height: $img-height !important;
     }
 
     &__title{
@@ -36,11 +61,12 @@
 
     &__pagination{
         @include flexbox(
+            $align: end,
             $direction: row,
         );
 
         width: 100%;
-        gap: 20px;
+        gap: 10px;
         margin-top: 60px;
     }
 
@@ -56,7 +82,10 @@
         border: none;
         width: 35px;
         height: 35px;
-        border-radius: 10px;
+        border-radius: 50%;
+
+        border: 2px solid var(--secondary-color);
+
     }
 
     &__pagination-button{
@@ -74,8 +103,12 @@
     }
 
     &__current-page{
-        
         background: var(--secondary-color);
+    }
 
+    &__ellipsis{
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
     }
 }

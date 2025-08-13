@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./placeholder.scss'],
 })
 export class Placeholder {
-  @Input() type:'poster' | 'backdrop' = 'poster';
+  @Input() type: string = 'poster';
   @Input() message: string = '';
   @Input() icon: string = '';
 }

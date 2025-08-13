@@ -28,16 +28,13 @@ export class Header implements OnInit{
       distinctUntilChanged(),
       filter((value: any) => value.length > 2)
     )
-    .subscribe(value => {
-      console.log('Buscando:', value);
-    });
     
   }
 
   onSearch(){
     const query = this.searchControl.value?.trim();
     if(query){
-      this.router.navigate(['/busqueda'], { queryParams: { query } });
+      this.router.navigate(['/busqueda'], { queryParams: { q: query } });
     }
     
   }

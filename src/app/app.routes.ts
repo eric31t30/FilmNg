@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { MovieResolver } from './core/movie.resolver';
+import { SearchResultsResolver } from './core/search.result.resolver';
 
 export const routes: Routes = [
     {
@@ -18,11 +19,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
     {
-        path: 'busqueda',
-        loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
-    },
-    {
         path: 'busqueda/page/:page',
         loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
+        resolve: { moviesData: SearchResultsResolver },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+      path: 'busqueda',
+      redirectTo: 'busqueda/page/1',
+      pathMatch: 'full'
     }
 ];

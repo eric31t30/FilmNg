@@ -5,48 +5,49 @@
             @for (item of list; track $index) {
                 <div class="list__card" [routerLink]="['/movie', item.id]">
                     @if(item.poster_path){
-                        <img 
-                        class="list__poster"
-                        [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path" 
-                        [alt]="item.title || 'Póster de la película'"
-                        >
+                        <div class="list__poster-container">
+                            <img 
+                            class="list__poster"
+                            [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path" 
+                            [alt]="item.title || 'Póster de la película'"
+                            >
+                        </div>
                     }@else {
                         <app-placeholder 
+                        class="list__placeholder"
                         type="poster"
                         message="Póster no disponible"
                         icon="/icons/sad.svg"
                         />
                     }
-                    <p class="list__title">{{item.title}}</p>
+                    <p class="list__title">{{item.title | truncate: 50}}</p>
                 </div>
             }
         </div>
 
         <div class="list__pagination">
-            <button class="list__pagination-first" (click)="changePage(1)" [disabled]="currentPage === 1">
-               <<
+            <button class="list__pagination-first" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+              <
             </button>
-            @for (item of [2, 1]; track $index) {
-                @if (currentPage - item >= 1) {
-                    <button class="list__pagination-button" (click)="changePage(currentPage - item)">
-                    {{ currentPage - item }}
+          
+            @for (p of pagesToShow; track $index) {
+                @if (p !== '...') {
+                    <button 
+                        class="list__pagination-button"
+                        (click)="changePage(p)" 
+                        [class.list__current-page]="p === currentPage"
+                    >
+                      {{ p }}
                     </button>
+                } @else {
+                    <span class="list__ellipsis">...</span>
                 }
             }
-            <span class="list__current-page list__pagination-button">{{ currentPage }}</span>
-
-            @for (item of [1, 2]; track $index) {
-                @if ( currentPage + item <= totalPages) {
-                    <button class="list__pagination-button" (click)="changePage(currentPage + item)">
-                    {{ currentPage + item }}
-                    </button>
-                }
-            }
-            
-            <button class="list__pagination-last" (click)="changePage(totalPages)" [disabled]="currentPage === totalPages">
-               >>
+          
+            <button class="list__pagination-last" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+              >
             </button>
-         </div>
+        </div>
 
     </section>
 }

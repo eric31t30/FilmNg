@@ -6,7 +6,9 @@
 .placeholder{
 
     @include flexbox();
-
+    
+    width: 100%;
+    height: 100%;
     position: relative;
     background: rgb(42, 28, 71);
     overflow: hidden;
@@ -15,8 +17,8 @@
 
 .poster{
     
-    width: 185px;
-    height: 275px;
+    width: 100%;
+    height: 100%;
     border-radius: 10px;
     gap: 30px;
     

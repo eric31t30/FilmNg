@@ -27,42 +27,18 @@ export class SearchResults implements OnInit{
   
   ngOnInit(): void {
 
-    this.route.paramMap.subscribe(params => {
-      const page = Number(params.get('page')) || 1;
-      const search = this.route.snapshot.queryParamMap.get('query') || '';
-      this.search = search;
-      this.getMovies(page);
-    });
-
-    this.route.queryParamMap.subscribe(params => {
-      const search = params.get('query') || '';
-      if (search !== this.search) {
-        this.search = search;
-        const page = Number(this.route.snapshot.paramMap.get('page')) || 1;
-        this.getMovies(page);
-      }
-    });
-  }
-
-  getMovies(page: number = 1) {
-    this.currentPage = page;
-    this.loading.set(true);
-    
-    this.tmdb.getMoviesBySearch(this.search, page).subscribe((res: any) => {
-        setTimeout(() => {
-          this.list.set(res.results);
-          this.totalPages = res.total_pages;
-          this.loading.set(false);
-        }, 500); 
+    this.route.data.subscribe((data) => {
+      const res = data['moviesData'];
+      console.log(data);
+      
+      this.list.set(res.results);
+      this.totalPages = res.total_pages;
+      this.currentPage = Number(this.route.snapshot.paramMap.get('page')) || 1;
+      this.search = this.route.snapshot.queryParamMap.get('q') || '';
     });
   }
 
   onPageChange(page: number) {
-    this.getMovies(page);
-    
-    setTimeout(() => {
-      this.router.navigate(['/busqueda/page', page], { queryParams: {  query: this.search }});
-    }, 500);
-    
+    this.router.navigate(['/busqueda/page', page], { queryParams: { q: this.search } });
   }
 }
