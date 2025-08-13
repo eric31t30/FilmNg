@@ -1,0 +1,60 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Placeholder } from '../../shared/placeholder/placeholder';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { TruncatePipe } from '../../core/pipes/truncate-pipe';
+
+@Component({
+  selector: 'app-paginated-list',
+  imports: [Placeholder, RouterModule, CommonModule, TruncatePipe],
+  templateUrl: './paginated-list.html',
+  styleUrl: './paginated-list.scss'
+})
+export class PaginatedList{
+
+
+  @Input() list: any;
+  @Input() currentPage = 1;
+  @Input() totalPages = 0;
+  @Output() pageChange = new EventEmitter<number>();
+
+  changePage(page: number | string) {
+    if (typeof page !== 'number') return;
+    
+    if (page >= 1 && page <= this.totalPages) {
+      this.pageChange.emit(page);
+    }
+  }
+
+  get pagesToShow(): (number | string)[] {
+    const pages: (number | string)[] = [];
+
+    if (this.totalPages <= 6) {
+
+      for (let i = 1; i <= this.totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      pages.push(1);
+
+      if (this.currentPage > 3) {
+        pages.push('...');
+      }
+
+      const start = Math.max(2, this.currentPage - 1);
+      const end = Math.min(this.totalPages - 1, this.currentPage + 1);
+      for (let i = start; i <= end; i++) {
+        pages.push(i); // i = 8 entonces start = 7 y end = 9 se hace push de [7,8,9] por el for
+      }
+
+      if (this.currentPage < this.totalPages - 2) {
+        pages.push('...');
+      }
+
+      pages.push(this.totalPages);
+    }
+    
+    return pages;
+  }
+
+}

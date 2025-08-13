@@ -1,11 +1,44 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TmdbService } from '../../core/services/tmdb';
+
+import { PaginatedList } from '../../components/paginated-list/paginated-list';
+import { ViewportScroller } from '@angular/common';
 
 @Component({
   selector: 'app-search-results',
-  imports: [],
+  imports: [PaginatedList],
   templateUrl: './search-results.html',
   styleUrl: './search-results.scss'
 })
-export class SearchResults {
+export class SearchResults implements OnInit{
 
+  route = inject(ActivatedRoute)
+  router = inject(Router);
+  tmdb = inject(TmdbService)
+  scroller = inject(ViewportScroller)
+
+  list = signal<any[]>([])
+  search: string = "";
+  currentPage: number = 0;
+  totalPages: number = 0;
+
+  loading = signal(false);
+  
+  ngOnInit(): void {
+
+    this.route.data.subscribe((data) => {
+      const res = data['moviesData'];
+      console.log(data);
+      
+      this.list.set(res.results);
+      this.totalPages = res.total_pages;
+      this.currentPage = Number(this.route.snapshot.paramMap.get('page')) || 1;
+      this.search = this.route.snapshot.queryParamMap.get('q') || '';
+    });
+  }
+
+  onPageChange(page: number) {
+    this.router.navigate(['/busqueda/page', page], { queryParams: { q: this.search } });
+  }
 }

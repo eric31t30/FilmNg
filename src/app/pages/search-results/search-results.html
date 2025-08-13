@@ -1,5 +1,25 @@
 <section class="results">
 
-    hola
+
+
+    <div class="results__container">
+        <h2 class="results__title">Resultados de busqueda para: "<span class="results__search">{{search}}</span>"</h2>
+    </div>
+
+    @if(list().length > 0){
+        <app-paginated-list 
+        [list]="list()"
+        [currentPage]="currentPage"
+        [totalPages]="totalPages"
+        (pageChange)="onPageChange($event)">
+        </app-paginated-list>
+    }@else{
+        <div class="results__skeleton-container">
+            @for (item of [1, 2, 3, 4, 5, 6]; track $index) {
+                <div class="results__skeleton"></div>
+            }
+        </div>
+    }
+
 
 </section>
