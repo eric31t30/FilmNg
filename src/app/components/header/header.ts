@@ -1,14 +1,16 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, filter, switchMap } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 
+import { TmdbService } from '../../core/services/tmdb';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterModule, MatIcon, ReactiveFormsModule],
+  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
@@ -17,8 +19,11 @@ export class Header implements OnInit{
 
   searchControl = new FormControl('');
   openBar: boolean = false;
+  openNavBar: boolean = false;
+  genres = signal<any[]>([])
 
   constructor(private router: Router) {}
+  tmdb = inject(TmdbService)
 
   ngOnInit(): void {
     
@@ -28,6 +33,13 @@ export class Header implements OnInit{
       distinctUntilChanged(),
       filter((value: any) => value.length > 2)
     )
+
+    this.tmdb.getgenresList().subscribe((data:any)=>{
+      this.genres.set(data.genres)    
+
+      console.log(this.genres());
+      
+    })
     
   }
 
@@ -35,18 +47,8 @@ export class Header implements OnInit{
     const query = this.searchControl.value?.trim();
     if(query){
       this.router.navigate(['/busqueda'], { queryParams: { q: query } });
+      this.openNavBar = false;
     }
     
   }
-
-  activeBar(event: MouseEvent){
-    event.stopPropagation(); // Evita que el click se propague al documento
-    this.openBar = true;
-  }
-
-  @HostListener('document:click', ['$event'])
-  clickFuera(event: MouseEvent) {
-    this.openBar = false;
-  }
-
 }

@@ -1,4 +1,27 @@
 @use '../../styles/typography' as *;
+@use '../../styles/typography' as *;
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+
+
+.genre{
+    
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+
+    &__title {
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .2rem),
+        );
+    }
+    
+    &__search {
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .2rem),
+            $color: var(--primary-color)
+        );
+    }
+}

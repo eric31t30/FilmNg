@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { TmdbService } from '../../core/services/tmdb';
+import { PaginatedList } from '../../components/paginated-list/paginated-list';
 
 @Component({
   selector: 'app-genre-search',
@@ -7,5 +9,5 @@ import { Component } from '@angular/core';
   styleUrl: './genre-search.scss'
 })
 export class GenreSearch {
-
+  
 }
