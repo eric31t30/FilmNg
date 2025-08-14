@@ -28,5 +28,9 @@ export const routes: Routes = [
       path: 'busqueda',
       redirectTo: 'busqueda/page/1',
       pathMatch: 'full'
-    }
+    },
+    {
+        path: 'genres/:genre',
+        loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
+    },
 ];
