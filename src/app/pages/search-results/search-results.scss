@@ -1,0 +1,44 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
+
+.results{
+
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+
+    &__title{
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .2rem),
+        );
+    }
+
+    &__search{
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .2rem),
+            $color: var(--primary-color)
+        );
+    }
+
+    &__skeleton-container{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        gap: 20px;
+        flex-wrap: wrap;
+        width: 100%;
+        margin-top: 50px;
+    }
+
+    &__skeleton{
+        width: 170px;
+        height: 275px;
+        background: rgb(36, 27, 55);
+        border-radius: 10px;
+    }
+}

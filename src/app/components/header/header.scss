@@ -2,6 +2,7 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+@use '../../styles/icons' as *;
 
 .header{
 
@@ -11,10 +12,13 @@
 
     &__container{
         @include flexbox(
-            $align: start
+            $justify: space-between,
+            $align: start,
+            $direction: row
         );
 
         width: 100%;
+        height: 44px;
         background: rgba(0, 0, 0, .5);
         backdrop-filter: blur(5px);
         padding: 5px 20px;
@@ -27,7 +31,36 @@
     &__logo{
         width: 90px;
         height: auto;
-        cursor: pointer;
-        
+        cursor: pointer;    
+    }
+
+    &__search{
+        @include flexbox(
+            $direction: row
+        );
+
+        height: 100%;
+        background: rgba(0, 0, 0, .1);
+        backdrop-filter: blur(1px);
+    }
+
+    &__search-icon{
+        @include icon-size(
+            $size: 2rem,
+        )
+    }
+
+    &__search-input{
+        @include text-style(
+            $size: var(--font-size-regular)
+        );
+
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid rgba(255, 255, 255, .2);
+
+        &:focus{
+            outline: none;
+        }
     }
 }
