@@ -3,9 +3,9 @@
 
         <div class="list__container">
             @for (item of list; track $index) {
-                <div class="list__card" [routerLink]="['/movie', item.id]">
+                <div class="list__card">
                     @if(item.poster_path){
-                        <div class="list__poster-container">
+                        <div class="list__poster-container" [routerLink]="['/movie', item.id]">
                             <img 
                             class="list__poster"
                             [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path" 
@@ -20,16 +20,12 @@
                         icon="/icons/sad.svg"
                         />
                     }
-                    <p class="list__title">{{item.title | truncate: 50}}</p>
+                    <p class="list__title" [routerLink]="['/movie', item.id]">{{item.title | truncate: 50}}</p>
                 </div>
             }
         </div>
 
-        <div class="list__pagination">
-            <button class="list__pagination-first" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
-              <
-            </button>
-          
+        <div class="list__pagination">         
             @for (p of pagesToShow; track $index) {
                 @if (p !== '...') {
                     <button 
@@ -43,10 +39,12 @@
                     <span class="list__ellipsis">...</span>
                 }
             }
-          
-            <button class="list__pagination-last" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
-              >
-            </button>
+        </div>
+        <div class="list__go-to">
+            <div class="list__go-container">
+                <mat-icon class="list__go-icon">search</mat-icon> 
+                <input type="number" [value]="currentPage" min="1" [max]="totalPages" (change)="changePage($any($event.target).value)">
+            </div>
         </div>
 
     </section>

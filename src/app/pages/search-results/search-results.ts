@@ -30,8 +30,11 @@ export class SearchResults implements OnInit{
     this.route.data.subscribe((data) => {
       const res = data['moviesData'];
       console.log(data);
+
+      const elements = res.results.sort((a:any, b:any) => b.popularity - a.popularity);
       
-      this.list.set(res.results);
+      this.list.set(elements);
+      
       this.totalPages = res.total_pages;
       this.currentPage = Number(this.route.snapshot.paramMap.get('page')) || 1;
       this.search = this.route.snapshot.queryParamMap.get('q') || '';
