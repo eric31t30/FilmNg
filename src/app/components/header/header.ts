@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -37,6 +37,16 @@ export class Header implements OnInit{
       this.router.navigate(['/busqueda'], { queryParams: { q: query } });
     }
     
+  }
+
+  activeBar(event: MouseEvent){
+    event.stopPropagation(); // Evita que el click se propague al documento
+    this.openBar = true;
+  }
+
+  @HostListener('document:click', ['$event'])
+  clickFuera(event: MouseEvent) {
+    this.openBar = false;
   }
 
 }

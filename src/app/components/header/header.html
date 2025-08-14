@@ -14,8 +14,10 @@
             </svg>
         </div>
 
-        <div class="header__search">
-            <mat-icon class="header__search-icon">search</mat-icon>
+        <div class="header__search" [class.header__search-active]="openBar" (click)="activeBar($event)">
+            <div class="header__icon-container">
+                <mat-icon class="header__search-icon" [class.header__icon-active]="openBar">search</mat-icon>
+            </div>
 
             <input
                 class="header__search-input"
@@ -23,6 +25,7 @@
                 [formControl]="searchControl"
                 placeholder="Buscar películas..."
                 (keyup.enter)="onSearch()"
+                [class.header__input-active]="openBar"
             />
 
         </div>
