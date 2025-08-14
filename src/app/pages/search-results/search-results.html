@@ -4,20 +4,26 @@
         <h2 class="results__title">Resultados de busqueda para: "<span class="results__search">{{search}}</span>"</h2>
     </div>
 
-    @if(list().length > 0){
-        <app-paginated-list 
-        [list]="list()"
-        [currentPage]="currentPage"
-        [totalPages]="totalPages"
-        (pageChange)="onPageChange($event)">
-        </app-paginated-list>
-    }@else{
+    @if(loading()){
         <div class="results__skeleton-container">
             @for (item of [1, 2, 3, 4, 5, 6]; track $index) {
                 <div class="results__skeleton"></div>
             }
         </div>
+    }@else if(list().length > 0){
+        <app-paginated-list 
+            [list]="list()"
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            (pageChange)="onPageChange($event)">
+        </app-paginated-list>
+        
+    }@else{
+        <div class="results__none">
+            <p class="results__none-text">No tenemos películas que coincidan con tu búsqueda.</p>
+            <img class="results__none-icon" src="icons/sad.svg" alt="">
+            <p class="results__none-text results__none-text--cyan">¡prueba otra búsqueda!</p>
+        </div>
     }
-
 
 </section>

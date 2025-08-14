@@ -28,6 +28,7 @@ export class SearchResults implements OnInit{
   ngOnInit(): void {
 
     this.route.data.subscribe((data) => {
+      this.loading.set(true)
       const res = data['moviesData'];
       console.log(data);
 
@@ -38,6 +39,7 @@ export class SearchResults implements OnInit{
       this.totalPages = res.total_pages;
       this.currentPage = Number(this.route.snapshot.paramMap.get('page')) || 1;
       this.search = this.route.snapshot.queryParamMap.get('q') || '';
+      this.loading.set(false)
     });
   }
 
