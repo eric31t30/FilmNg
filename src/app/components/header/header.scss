@@ -2,6 +2,7 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+@use '../../styles/icons' as *;
 
 .header{
 
@@ -11,10 +12,13 @@
 
     &__container{
         @include flexbox(
-            $align: start
+            $justify: space-between,
+            $align: start,
+            $direction: row
         );
 
         width: 100%;
+        height: 44px;
         background: rgba(0, 0, 0, .5);
         backdrop-filter: blur(5px);
         padding: 5px 20px;
@@ -27,7 +31,79 @@
     &__logo{
         width: 90px;
         height: auto;
+        cursor: pointer;    
+    }
+
+    &__search{
+        @include flexbox(
+            $direction: row
+        );
+
+        height: 100%;
+        border-radius: 20px;
+        backdrop-filter: blur(1px);
+        transition: all 1s ease;
+        overflow: hidden;
+    }
+
+    &__search-active{
+        background: rgba(255, 255, 255, .2);
+        border-radius: 20px;
+        padding-right: 20px;
+        gap: 10px
+    }
+
+    &__icon-container{
+        @include flexbox();
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(1px);
+        padding: 5px 10px;
+        border-radius: 20px;
         cursor: pointer;
-        
+    }
+
+    &__search-icon{
+        @include icon-size(
+            $size: 1.8rem,
+        );
+        transition: all 1s ease;
+    }
+
+    &__icon-active{
+        color: var(--primary-color)
+    }
+
+    &__search-input{
+        @include text-style(
+            $size: var(--font-size-regular),
+            $color: rgba(255, 255, 255, 0)
+        );
+
+        width: 0px;
+        height: 100%;
+        padding: 5px 0px;
+        background: transparent;
+        border: none;
+        transition: all 1s ease;
+
+        &:focus{
+            outline: none;
+        }
+
+        &::placeholder{
+            opacity: 0;
+            transition: all 1s ease;
+        }
+    }
+
+    &__input-active{
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+
+        width: 100px;
+        &::placeholder {
+            opacity: 1;
+        }
     }
 }
