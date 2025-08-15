@@ -31,7 +31,7 @@ export const routes: Routes = [
       pathMatch: 'full'
     },
     {
-        path: 'genres/:genre',
+        path: 'genres/:genreId',
         loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
         resolve: { genreData: GenreSearch },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'

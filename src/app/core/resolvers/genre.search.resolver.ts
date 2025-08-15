@@ -1,28 +1,29 @@
 import { Injectable } from '@angular/core';
 import { Resolve, ActivatedRouteSnapshot } from '@angular/router';
 import { TmdbService } from '../services/tmdb';
-import { switchMap, map } from 'rxjs/operators';
-import { throwError } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class GenreSearch implements Resolve<any> {
   constructor(private tmdb: TmdbService) {}
 
-   resolve(route: ActivatedRouteSnapshot) {
-    const genreName = (route.paramMap.get('genre') || '').toLowerCase();
+  resolve(route: ActivatedRouteSnapshot) {
+    const genreId = Number(route.paramMap.get('genreId'));
     const page = Number(route.queryParamMap.get('page')) || 1;
 
-    return this.tmdb.getgenresList().pipe(
-      map(data => {
-        console.log(data);
-        
-        const genre = data.genres.find((g: any) =>
-            g.name.toLowerCase() === genreName,
-        );      
-        if (!genre) return throwError(() => 'Género no encontrado');
-        return genre.id;
-      }),
-      switchMap(genreId => this.tmdb.getgenre(genreId, page))
+    if (!genreId) {
+      return of({ results: [], total_pages: 0, page: 1 });
+    }
+
+    return this.tmdb.getgenre(genreId, page).pipe(
+      map(res => ({
+        ...res,
+        total_pages: Math.min(res.total_pages, 500)
+      })),
+      catchError(err => {
+        console.error('[Resolver] Error en getgenre:', err);
+        return of({ results: [], total_pages: 0, page: 1 });
+      })
     );
   }
 }
