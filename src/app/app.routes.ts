@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MovieResolver } from './core/movie.resolver';
 import { SearchResultsResolver } from './core/search.result.resolver';
+import { GenreSearch } from './core/resolvers/genre.search.resolver';
 
 export const routes: Routes = [
     {
@@ -32,5 +33,7 @@ export const routes: Routes = [
     {
         path: 'genres/:genre',
         loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
+        resolve: { genreData: GenreSearch },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
 ];

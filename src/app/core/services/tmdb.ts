@@ -103,10 +103,13 @@ export class TmdbService {
 
   getgenresList(){
     const url = `${this.baseUrl}/genre/movie/list?api_key=${this.apiKey}&language=es-ES`;
-
     return this.http.get<any>(url)
   }
 
+  getgenre(id: number, page: number = 1){
+    const url = `${this.baseUrl}/discover/movie?api_key=${this.apiKey}&language=es-ES&with_genres=${id}&page=${page}`;
+    return this.http.get<any>(url)
+  }
 
 }
 
