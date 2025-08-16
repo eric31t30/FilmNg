@@ -4,10 +4,11 @@ import { TmdbService } from '../../core/services/tmdb';
 
 import { PaginatedList } from '../../components/paginated-list/paginated-list';
 import { ViewportScroller } from '@angular/common';
+import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
 
 @Component({
   selector: 'app-search-results',
-  imports: [PaginatedList],
+  imports: [PaginatedList, SkeletonList],
   templateUrl: './search-results.html',
   styleUrl: './search-results.scss'
 })

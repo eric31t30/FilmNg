@@ -5,9 +5,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 
+import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
+
 @Component({
   selector: 'app-genre-search',
-  imports: [PaginatedList, MatIcon, RouterModule],
+  imports: [PaginatedList, MatIcon, RouterModule, SkeletonList],
   templateUrl: './genre-search.html',
   styleUrl: './genre-search.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
