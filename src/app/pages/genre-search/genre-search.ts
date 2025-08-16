@@ -30,7 +30,7 @@ export class GenreSearch implements OnInit {
 
   genreIds: number[] = [];
   selectedGenres: any[] = [];
-  genreName = '';
+  genreName = signal('');
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -56,11 +56,20 @@ export class GenreSearch implements OnInit {
       this.genresList.set(data.genres);
       this.updateSelectedGenres();
     });
+
+    console.log(this.selectedGenres);
+    
   }
 
   updateSelectedGenres() {
     this.selectedGenres = this.genresList().filter(g => this.genreIds.includes(g.id));
-    this.genreName = this.selectedGenres.map(g => g.name).join(', ');
+    if (this.selectedGenres.length > 0) {
+      this.genreName.set(this.selectedGenres.map(g => g.name).join(', '));
+    } else {
+      this.genreName.set("desconocido")
+    }
+
+    console.log(this.genreName);
   }
 
   onPageChange(page: number) {

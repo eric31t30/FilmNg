@@ -58,7 +58,7 @@
 
                     <ul class="movie-detail__genres" *ngIf="hasItems(movie()?.genres)">
                         @for (genre of movie().genres; track genre.id) {
-                            <li class="movie-detail__genre">{{ genre.name }}</li>
+                            <li class="movie-detail__genre" [routerLink]="['/generos', genre.id]">{{ genre.name }}</li>
                         }
                     </ul>
               
