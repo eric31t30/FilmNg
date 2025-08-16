@@ -56,7 +56,7 @@
         <span class="nav__separator"></span>
         <div class="nav__genres">
             @for (genre of genres(); track $index) {
-                <a [routerLink]="['genres', genre.id]" (click)="openNavBar = !openNavBar">{{genre.name}}</a>
+                <a [routerLink]="['generos', genre.id]" (click)="openNavBar = !openNavBar">{{genre.name}}</a>
             }
         </div>
     </div>

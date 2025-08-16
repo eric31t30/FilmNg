@@ -1,7 +1,26 @@
 <section class="genre">
 
     <div class="genre__container">
-        <h2 class="genre__title">peliculas de: "<span class="genre__search">accion</span>"</h2>
+        <h2 class="genre__title">peliculas de: "<span class="genre__search">{{genreName}}</span>"</h2>
+    </div>
+
+
+    <div class="genre__list-container">
+        <div class="genre__list-text" (click)="openGenres = !openGenres">
+            <h2>Generos</h2>
+            <mat-icon class="genre__list-icon" [class.genre__list-icon--active]="openGenres">arrow_right</mat-icon>
+        </div>
+
+        <div class="genre__list" [class.genre__list-active]="openGenres">
+          @for (item of genresList(); track $index) {
+            <a 
+              [class.genre__list-selected]="isSelected(item.id)"
+              (click)="toggleGenre(item)"
+            >
+              {{item.name}}
+            </a>
+          }
+        </div>
     </div>
 
 

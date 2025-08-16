@@ -8,14 +8,15 @@ export class GenreSearch implements Resolve<any> {
   constructor(private tmdb: TmdbService) {}
 
   resolve(route: ActivatedRouteSnapshot) {
-    const genreId = Number(route.paramMap.get('genreId'));
+    const genreId = route.paramMap.get('genreId')|| '';
+    const genreGroup = genreId.split(',').map(id => Number(id));
     const page = Number(route.queryParamMap.get('page')) || 1;
 
     if (!genreId) {
       return of({ results: [], total_pages: 0, page: 1 });
     }
 
-    return this.tmdb.getgenre(genreId, page).pipe(
+    return this.tmdb.getgenre(genreGroup , page).pipe(
       map(res => ({
         ...res,
         total_pages: Math.min(res.total_pages, 500)
