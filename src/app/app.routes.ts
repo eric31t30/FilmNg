@@ -36,4 +36,8 @@ export const routes: Routes = [
         resolve: { genreData: GenreSearch },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
+    {
+        path: 'actor/:id',
+        loadComponent: () => import('./pages/actor-details/actor-details').then(m => m.ActorDetails),
+    },
 ];
