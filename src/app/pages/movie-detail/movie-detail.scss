@@ -139,6 +139,12 @@
         background: var(--bg-contrast);
         padding: 3px 10px;
         border-radius: 5px;
+        cursor: pointer;
+        transition: all .3s ease;
+
+        &:hover{
+            background: var(--secondary-color);
+        }   
     }
 
     &__sinopsis-container{
