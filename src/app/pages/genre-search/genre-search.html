@@ -1,0 +1,45 @@
+<section class="genre">
+
+    <div class="genre__container">
+        <h2 class="genre__title">peliculas de: "<span class="genre__search">{{genreName}}</span>"</h2>
+    </div>
+
+    @if(list().length !== 0){
+        <div class="genre__list-container">
+            <div class="genre__list-text" (click)="openGenres = !openGenres">
+                <h2>Generos</h2>
+                <mat-icon class="genre__list-icon" [class.genre__list-icon--active]="openGenres">arrow_right</mat-icon>
+            </div>
+
+            <div class="genre__list" [class.genre__list-active]="openGenres">
+              @for (item of genresList(); track $index) {
+                <a 
+                  [class.genre__list-selected]="isSelected(item.id)"
+                  (click)="toggleGenre(item)"
+                >
+                  {{item.name}}
+                </a>
+              }
+            </div>
+        </div>
+    }
+
+
+    @if(loading()){
+        <app-skeleton-list [count]="6"></app-skeleton-list>
+    }@else if(list().length > 0){
+        <app-paginated-list 
+            [list]="list()"
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            (pageChange)="onPageChange($event)">
+        </app-paginated-list>
+    }@else{
+        <div class="genre__none">
+            <p class="genre__none-text">No tenemos películas que coincidan con tu búsqueda.</p>
+            <img class="genre__none-icon" src="icons/sad.svg" alt="">
+            <p class="genre__none-text genre__none-text--cyan">¡prueba otra búsqueda!</p>
+        </div>
+    }
+
+</section>

@@ -101,7 +101,23 @@ export class TmdbService {
     );
   }
 
-  // getMoviesBySearch(
+  getgenresList(){
+    const url = `${this.baseUrl}/genre/movie/list?api_key=${this.apiKey}&language=es-ES`;
+    return this.http.get<any>(url)
+  }
+
+  getgenre(ids: number[], page: number = 1){
+    const genreParam = ids.join(',');
+    const url = `${this.baseUrl}/discover/movie?api_key=${this.apiKey}&language=es-ES&with_genres=${genreParam}&page=${page}`;
+    return this.http.get<any>(url)
+  }
+
+}
+
+
+
+
+// getMoviesBySearch(
   //   list: string, 
   //   page: number = 1,  
   //   search: string = "",
@@ -123,4 +139,3 @@ export class TmdbService {
   //     }),
   //   );
   // }
-}

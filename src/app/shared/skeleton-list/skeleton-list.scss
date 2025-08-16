@@ -1,0 +1,21 @@
+@use '../../styles/flexbox' as *;
+
+
+.skeleton{
+    @include flexbox(
+        $justify: space-between,
+        $direction: row
+    );
+    
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 50px;
+
+    &__results {
+        width: 170px;
+        height: 275px;
+        background: rgb(36, 27, 55);
+        border-radius: 10px;
+    }
+}

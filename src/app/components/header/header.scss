@@ -50,7 +50,7 @@
         background: rgba(255, 255, 255, .2);
         border-radius: 20px;
         padding-right: 20px;
-        gap: 10px
+        gap: 10px;
     }
 
     &__icon-container{
@@ -104,6 +104,159 @@
         width: 100px;
         &::placeholder {
             opacity: 1;
+        }
+    }
+
+    &__bar-button{
+        @include flexbox();
+        
+        height: 100%;
+    }
+
+    &__bar-icon{
+        @include icon-size(
+            $size: 1.8rem,
+        );
+        line-height: 1;
+    }
+}
+
+.nav{
+    @include flexbox(
+        $justify: flex-start,
+        $align: start
+    );
+
+    position: fixed;
+    right: 0px;
+    top: 0px;
+    width: 80%;
+    height: 100vh;
+    gap: 40px;
+    padding: 100px 30px;
+    padding-left: 40px;
+    padding-top: 50px;
+    background: rgba(0, 0, 0, .9);
+    backdrop-filter: blur(20px);
+    transition: all 1s ease;
+    transform: translateX(100%);
+    z-index: var(--z-index-5);
+
+    &__nav-active {
+        transform: translateX(0%);
+    }
+
+    &__close-icon {
+        @include icon-size($size: 2.2rem,
+        );
+
+        position: absolute;
+        right: 30px;
+        top: 20px;
+    }
+
+    &__separator {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: rgba(255, 255, 255, .2);
+    }
+
+    h2{
+        @include text-style(
+            $size: var(--font-size-medium),
+            $color: var(--primary-color)
+        );
+
+        font-weight: 300;
+    }
+
+    &__logo-container{
+        @include flexbox();
+
+        width: 100%;
+    }
+
+    &__logo{
+        width: 150px;
+        height: auto;
+    }
+
+    &__search {
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        width: 100%;
+        gap: 5px;
+        border-radius: 20px;
+        padding: 5px 20px;
+        border: 2px solid rgba(14, 236, 244, .5);
+    }
+    
+    &__icon-container {
+        @include flexbox();
+    }
+    
+    &__search-icon {
+        @include icon-size($size: 1.8rem,
+        );
+        transition: all 1s ease;
+    }
+    
+    &__search-input {
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+        
+        width: 80%;
+        padding: 5px 0px;
+        background: transparent;
+        border: none;
+        transition: all 1s ease;
+
+        &:focus {
+            outline: none;
+        }
+    }
+    
+
+    &__genres-container{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start
+        );
+
+        gap: 10px;
+        width: 100%;
+    }
+
+    &__genres{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px 0px;
+
+        a{
+            @include text-style(
+                $size: var(--font-size-regular),
+                $color: rgba(255, 255, 255, .6),
+            );
+
+            transition: all 1s ease;
+            text-decoration: none;
+            cursor: pointer;
+
+            &:hover{
+                @include text-style(
+                    $size: var(--font-size-regular),
+                    $color: var(--primary-color),
+                );
+            }
         }
     }
 }

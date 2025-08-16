@@ -28,7 +28,7 @@ export class PaginatedList{
     if (!pageNumber || pageNumber < 1 || pageNumber > this.totalPages) return;
 
     this.pageChange.emit(pageNumber);
-
+    
   }
 
   get pagesToShow(): (number | string)[] {
