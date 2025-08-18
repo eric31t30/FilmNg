@@ -2,7 +2,176 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+@use '../../styles/icons' as *;
+
+$img-height: 180px;
 
 .actor{
     
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+    padding-top: 120px;
+
+    &__decoration{
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: auto;
+        z-index: var(--z-index-1);
+        filter: drop-shadow(0px 0px 10px white) blur(2px);
+    }
+
+    &__info{
+        @include flexbox();
+
+        width: 100%;
+        gap: 30px;
+        z-index: var(--z-index-3);
+    }
+
+    &__profile{
+        width: $img-height;
+        height: auto;
+        border-radius: 10px;
+        z-index: var(--z-index-3);
+    }
+
+    &__placeholder{
+        width: $img-height;
+        height: 250px;
+        border-radius: 10px;
+        z-index: var(--z-index-3);
+    }
+
+    &__text{
+        @include flexbox();
+        
+        width: 100%;
+        gap: 70px;
+    }
+    
+
+    &__name{
+        @include text-style(
+            $size: calc(var(--font-size-big) - .6rem)
+        );
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+
+    &__age{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .3rem)
+        );
+
+        text-align: center;
+        line-height: 1;
+    }
+
+    &__personal-info{
+        @include flexbox(
+            $align: start,
+        );
+        
+        width: 100%;
+        gap: 30px;
+
+        h2{
+            @include text-style(
+                $size: calc(var(--font-size-medium)),
+            );
+
+            font-weight: 500;
+        }
+    }
+
+    &__info-title{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+            $direction: row
+        );
+
+        gap: 7px;
+        width: 100%;
+    }
+
+    &__info-icon{
+        @include icon-size(
+            $size: var(--font-size-medium),
+        );
+
+        transform: translateY(-2px);
+    }
+
+    &__personal-info-container{
+        @include flexbox(
+            $align: start
+        );
+
+        width: 100%;
+        gap: 20px;
+    }
+
+    &__detail{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row,
+        );
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .3rem),
+        );
+
+        width: 100%;
+        line-height: 1;
+        border: 2px solid rgba(60, 66, 185, .6);
+        padding: 10px 10px;
+        border-radius: 5px;
+        background-color: rgba(60, 66, 185, .05);
+        
+        span{
+            
+            font-weight: 400;
+        }
+    }
+
+    &__biography{
+
+        @include flexbox(
+            $justify: flex-start,
+            $align: start
+        );
+
+        gap: 20px;
+
+        h2{
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .2rem),
+            );
+        }
+
+        p{
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+            );
+
+            font-weight: 300;
+            line-height: 1.2;
+        }
+        
+    }
+
+    &__biography-further{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: var(--primary-color)
+        );
+
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
 }

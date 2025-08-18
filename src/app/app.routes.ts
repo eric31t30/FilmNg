@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { MovieResolver } from './core/movie.resolver';
 import { SearchResultsResolver } from './core/search.result.resolver';
 import { GenreSearch } from './core/resolvers/genre.search.resolver';
+import { ActorSearch } from './core/resolvers/actor.search.resolver';
 
 export const routes: Routes = [
     {
@@ -39,5 +40,7 @@ export const routes: Routes = [
     {
         path: 'actor/:id',
         loadComponent: () => import('./pages/actor-details/actor-details').then(m => m.ActorDetails),
+        resolve: { actorData: ActorSearch },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
 ];

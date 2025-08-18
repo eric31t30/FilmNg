@@ -122,7 +122,7 @@
                     >
                         @for (actor of movieCast(); track $index) {
                             
-                            <swiper-slide class="movie-detail__cast-slide">
+                            <swiper-slide class="movie-detail__cast-slide" [routerLink]="['/actor', actor.id]">
                                 <img
                                     class="movie-detail__actor-image"
                                     src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholders/person.webp'}}"

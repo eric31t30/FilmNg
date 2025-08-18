@@ -112,6 +112,11 @@ export class TmdbService {
     return this.http.get<any>(url)
   }
 
+  getActor(id: number){
+    const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=es-ES`;
+    return this.http.get<any>(url)
+  }
+
 }
 
 
