@@ -13,6 +13,7 @@ $img-height: 180px;
     background-color: var(--color-background);
     padding: 100px 20px;
     padding-top: 120px;
+    overflow: hidden;
 
     &__decoration{
         position: absolute;
@@ -67,6 +68,7 @@ $img-height: 180px;
             $size: calc(var(--font-size-regular) + .3rem)
         );
 
+        display: block;
         text-align: center;
         line-height: 1;
     }
@@ -138,6 +140,10 @@ $img-height: 180px;
         }
     }
 
+    &__birth-place{
+        text-align: end;
+    }
+
     &__biography{
 
         @include flexbox(
@@ -173,5 +179,10 @@ $img-height: 180px;
         background: transparent;
         border: none;
         cursor: pointer;
+    }
+
+    &__movies{
+        width: 100%;
+        margin-top: 40px;
     }
 }
