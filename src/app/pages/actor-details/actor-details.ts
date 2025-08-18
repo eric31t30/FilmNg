@@ -3,19 +3,23 @@ import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { TruncatePipe } from '../../core/pipes/truncate-pipe';
 
+import { MovieList } from '../../components/movie-list/movie-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-actor-details',
-  imports: [Placeholder, DatePipe, MatIcon, TruncatePipe],
+  imports: [Placeholder, DatePipe, MatIcon, MovieList],
   templateUrl: './actor-details.html',
   styleUrl: './actor-details.scss'
 })
 export class ActorDetails implements OnInit{
 
   route = inject(ActivatedRoute)
+
   actor = signal<any | null>(null);
+  actorMovies = signal<any | null>(null);
+  
   showAllBiography = false;
   actorAge: number|null = 0;
 
@@ -24,12 +28,15 @@ export class ActorDetails implements OnInit{
     this.actor.set(this.route.snapshot.data['actorData']);
 
     this.route.data.subscribe((data:any) => {
-      const res = data['actorData']
-
-      this.actor.set(res);
+      const actorInfo = data['actorData'].actor
+      const actorFilms = data['actorData'].movies
+      
+      this.actor.set(actorInfo);
+      this.actorMovies.set(actorFilms);
       console.log('Datos del actor:', this.actor());
-
-     this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
+      console.log(this.actorMovies());
+      
+      this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
 
     });
     

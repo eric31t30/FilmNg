@@ -41,6 +41,8 @@ export class Home implements OnInit{
      
     this.tmdb.getMoviesList('popular', undefined,['backdrop_path']).subscribe((data:any) => {
 
+      console.log(data);
+      
       const movies = data.filter((m: any) => m.backdrop_path);
 
       shuffleArray(movies);
