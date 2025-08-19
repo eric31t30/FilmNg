@@ -112,6 +112,44 @@ export class TmdbService {
     return this.http.get<any>(url)
   }
 
+  getActor(id: number){
+    const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=es-ES`;
+    return this.http.get<any>(url)
+  }
+
+  getActorBasicMovies(actorId: number) {
+    const url = `${this.baseUrl}/person/${actorId}/movie_credits?api_key=${this.apiKey}&language=es-ES`;
+    
+    return this.http.get<any>(url).pipe(
+      map(data => data.cast || []),
+      catchError(() => of([]))
+    );
+  }
+
+  getActorMovies(actorId: number, quantity: number){
+    const url = `${this.baseUrl}/person/${actorId}/movie_credits?api_key=${this.apiKey}&language=es-ES`;
+    
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error obteniendo películas para el actor con id ${actorId}:`, err);
+        return of({ cast: [] });
+      }),
+      map((data) =>
+        data.cast
+          .filter((m: any) => !!m.release_date)
+          .sort((a: any, b: any) =>
+            b.popularity - a.popularity
+          )
+          .slice(0, quantity)
+      ),
+      switchMap((movies: any[]) => {
+        if (!movies.length) return of([]);
+        const requests = movies.map(movie => this.getMoviesDetails(movie.id));
+        return forkJoin(requests);
+      })
+    );
+  }
+
 }
 
 
