@@ -7,12 +7,13 @@ import { CommonModule } from '@angular/common';
 import { MovieList } from '../../components/movie-list/movie-list';
 import { MovieShowcase } from '../../components/movie-showcase/movie-showcase';
 import { TopList } from '../../components/top-list/top-list';
+import { Recommendations } from '../../components/recommendations/recommendations';
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MovieList, MovieShowcase, TopList],
+  imports: [CommonModule, Banner, MovieList, MovieShowcase, TopList, Recommendations],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
