@@ -1,7 +1,8 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { TruncatePipe } from '../../core/pipes/truncate-pipe';
+import { CommonModule } from '@angular/common';
 
 import { MovieList } from '../../components/movie-list/movie-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
@@ -9,7 +10,7 @@ import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-actor-details',
-  imports: [Placeholder, DatePipe, MatIcon, MovieList],
+  imports: [Placeholder, DatePipe, MatIcon, MovieList, CommonModule, RouterModule],
   templateUrl: './actor-details.html',
   styleUrl: './actor-details.scss'
 })
@@ -23,6 +24,11 @@ export class ActorDetails implements OnInit{
   showAllBiography = false;
   actorAge: number|null = 0;
 
+  allMovies = signal<any | null>(null);
+  count:number = 1;
+  groupedMovies = signal<{ year: string; films: any[] }[]>([]);
+
+
   ngOnInit(): void {
 
     this.actor.set(this.route.snapshot.data['actorData']);
@@ -33,14 +39,20 @@ export class ActorDetails implements OnInit{
       
       this.actor.set(actorInfo);
       this.actorMovies.set(actorFilms);
-      console.log('Datos del actor:', this.actor());
-      console.log(this.actorMovies());
+      this.allMovies.set(data['actorData'].cast)    
+
+      this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
+      console.log(this.groupedMovies());
       
       this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
 
     });
     
   } 
+
+  showAllMovies(quantity: number){
+    return this.allMovies().slice(0, quantity)
+  }
 
   get cutBiography(): string {
     const bio = this.actor()?.biography || '';
@@ -70,6 +82,50 @@ export class ActorDetails implements OnInit{
       case 2 : return 'Masculino';
       case 3 : return 'No binario';
       default : return 'Desconocido'
+    }
+  }
+
+  rateClass(vote: number): string {
+    const rate = vote * 10;
+    if (rate <= 40) return 'bad';
+    if (rate <= 70) return 'medium';
+    return 'good';
+  }
+
+  private groupMoviesByYear(movies: any[]): { year: string; films: any[] }[] {
+    const grouped: { [key: string]: any[] } = {};
+
+    movies.forEach(movie => {
+      const year = movie.release_date
+        ? new Date(movie.release_date).getFullYear().toString()
+        : 'Sin fecha';
+      if (!grouped[year]) grouped[year] = [];
+      grouped[year].push(movie);
+    });
+
+    return Object.keys(grouped)
+    .sort((a, b) => Number(b) - Number(a))
+    .map(year => ({
+      year,
+      films: grouped[year]
+    }));
+  }
+
+  mapDepartment(department: string): string {
+    switch (department) {
+      case 'Acting': return 'Actor/Actriz';
+      case 'Directing': return 'Director/a';
+      case 'Writing': return 'Guionista';
+      case 'Production': return 'Producción';
+      case 'Editing': return 'Editor/a';
+      case 'Sound': return 'Sonido';
+      case 'Camera': return 'Cámara';
+      case 'Art': return 'Arte';
+      case 'Costume & Make-Up': return 'Vestuario y maquillaje';
+      case 'Crew': return 'Equipo técnico';
+      case 'Visual Effects': return 'Efectos visuales';
+      case 'Lighting': return 'Iluminación';
+      default: return department;
     }
   }
   

@@ -35,7 +35,7 @@
                     <dl class="actor__personal-info-container">
                         <div class="actor__detail">
                             <dt>Profesion </dt>
-                            <dt>{{actor().known_for_department}}</dt>
+                            <dt>{{mapDepartment(actor().known_for_department)}}</dt>
                         </div>
                         <div class="actor__detail">
                             <dt>Genero </dt>
@@ -67,8 +67,54 @@
                 </div>
             </div>
 
-            <section class="actor__movies">
-                <app-movie-list [category]="'Últimas peliculas de ' + actor()?.name"  [movieList]="actorMovies()"></app-movie-list>
+            <section class="actor__all-movies">
+                <h2>ultimas peliculas de {{actor().name}}</h2>
+                @for (group of groupedMovies().slice(0, count); track $index) {
+
+                    <h2>{{group.year}}</h2>
+
+                    @for (item of group.films; track $index) {
+                        <div class="actor__movie-container" [routerLink]="['/movie', item.id]">
+                            @if (item.poster_path) {
+                                <img
+                                    class="actor__movie-poster"
+                                    [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path"
+                                    [alt]="item.title || 'Póster de la película'"
+                                />
+                            }@else{
+                                <app-placeholder 
+                                class="actor__all-movies-placeholder"
+                                type="mini-poster"
+                                message="poster no disponible"
+                                icon="/icons/sad.svg"
+                                />
+                            }
+
+                            <div class="actor__actor-movies-info">
+                                <div class="actor__movies-title">
+                                    <h2>{{item.title}}</h2>
+                                    <span 
+                                        class="actor__movie-rating" 
+                                        [ngClass]="'actor__' + rateClass(item.vote_average)">
+                                        {{item.vote_average.toFixed(1)}}
+                                    </span>
+                                </div>
+                                <p>{{item.release_date | date:'yyyy'}}</p>
+                                <p>como: {{item.character}}</p>
+                            </div>
+                        </div>
+                    }
+                }
+
+                @if (count <= groupedMovies().length - 1) {
+                    <div class="actor__add-movies">
+                        <button (click)="count += 1">Ver mas <mat-icon>arrow_downward</mat-icon></button>
+                    </div>
+                }
+            </section>
+
+             <section class="actor__popular-movies">
+                <app-movie-list [category]="'Lo más visto de ' + actor()?.name + ' en este momento ' "  [movieList]="actorMovies()"></app-movie-list>
             </section>
         </div>
 
