@@ -19,7 +19,7 @@ export class GenreSearch implements Resolve<any> {
     return this.tmdb.getgenre(genreGroup , page).pipe(
       map(res => ({
         ...res,
-        total_pages: Math.min(res.total_pages, 500)
+        total_pages: Math.min(res.total_pages, 100)
       })),
       catchError(err => {
         console.error('[Resolver] Error en getgenre:', err);

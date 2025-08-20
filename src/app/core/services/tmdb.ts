@@ -55,6 +55,31 @@ export class TmdbService {
     return this.http.get<any>(url);
   }
 
+  
+
+  getMoviesBasicDetails(
+    list: string, 
+    page: number = 1,  
+    requiredFields: string[] = [],
+    useTrending: boolean = false
+  ) {
+    const trending = useTrending ? `/trending` : ``;
+    const url = `${this.baseUrl}${trending}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error en getMoviesList(${list}):`, err);
+        return of({ results: [] });
+      }),
+      map((detailedMovies: any) => {
+        if (requiredFields.length === 0) return detailedMovies;
+        return detailedMovies.filter((movie: any) =>
+          requiredFields.every((field) => movie[field] !== undefined && movie[field] !== null)
+        );
+      })
+    );
+  }
+
   getWatchMovies(id: number) {
     let url = `https://api.themoviedb.org/3/movie/${id}/watch/providers?api_key=${this.apiKey}`;
 

@@ -1,0 +1,101 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
+@use '../../styles/icons' as *;
+
+
+.category{
+
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+    padding-top: 120px;
+
+    &__container{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 40px;
+        width: 100%;
+    }
+
+    &__title{
+        @include text-style(
+            $size: calc(var(--font-size-medium) + .6rem)
+        );
+
+        line-height: 1;
+    }
+
+    &__categories-container{
+        @include flexbox(
+            $align: start
+        );
+
+        width: 100%;
+        gap: 20px;
+
+        h2{
+            @include text-style(
+                $size: var(--font-size-medium),
+                $color: var(--primary-color)
+            );
+        }
+    }
+
+    &__categories{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+
+        width: 100%;
+        gap: 20px;
+        flex-wrap: wrap;
+
+        a{
+            @include text-style(
+                $size: var(--font-size-regular)
+            );
+
+            line-height: 1;
+            padding: 5px 8px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all .5s ease;
+        }
+    }
+
+    &__selected{
+        background-color: var(--secondary-color)
+    }
+
+    &__none {
+        @include flexbox();
+
+        width: 100%;
+        gap: 30px;
+        margin-top: 100px;
+    }
+
+    &__none-text {
+        @include text-style($size: calc(var(--font-size-medium) - .2rem),
+        );
+
+        text-align: center;
+    }
+
+    &__none-text--cyan {
+        color: var(--primary-color)
+    }
+
+    &__none-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+}
