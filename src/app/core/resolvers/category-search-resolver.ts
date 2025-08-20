@@ -1,7 +1,7 @@
 import { ResolveFn } from '@angular/router';
 import { TmdbService } from '../services/tmdb';
 import { inject } from '@angular/core';
-import { catchError, map, of } from 'rxjs';
+import { map } from 'rxjs';
 
 export const categorySearchResolver: ResolveFn<boolean> = (route, state) => {
 

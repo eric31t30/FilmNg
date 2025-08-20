@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
-import { MovieResolver } from './core/movie.resolver';
+
 import { SearchResultsResolver } from './core/search.result.resolver';
 import { GenreSearch } from './core/resolvers/genre.search.resolver';
 import { ActorSearch } from './core/resolvers/actor.search.resolver';
 import { categorySearchResolver } from './core/resolvers/category-search-resolver';
+import { movieDetailsResolver } from './core/resolvers/movie-details-resolver';
 
 export const routes: Routes = [
     {
@@ -14,8 +15,9 @@ export const routes: Routes = [
         path: 'movie/:id',
         loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
         resolve: {
-            movieData: MovieResolver
-        }
+            movieData: movieDetailsResolver
+        },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
         path: 'peliculas/:categoria',
@@ -23,7 +25,7 @@ export const routes: Routes = [
         resolve:{
             movies: categorySearchResolver
         },
-         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
         path: 'proyecto',
