@@ -3,6 +3,7 @@ import { MovieResolver } from './core/movie.resolver';
 import { SearchResultsResolver } from './core/search.result.resolver';
 import { GenreSearch } from './core/resolvers/genre.search.resolver';
 import { ActorSearch } from './core/resolvers/actor.search.resolver';
+import { categorySearchResolver } from './core/resolvers/category-search-resolver';
 
 export const routes: Routes = [
     {
@@ -17,7 +18,15 @@ export const routes: Routes = [
         }
     },
     {
-        path: 'projecto',
+        path: 'peliculas/:categoria',
+        loadComponent: () => import('./pages/movies-category/movies-category').then(m => m.MoviesCategory),
+        resolve:{
+            movies: categorySearchResolver
+        },
+         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'proyecto',
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
     {
@@ -43,4 +52,5 @@ export const routes: Routes = [
         resolve: { actorData: ActorSearch },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
+
 ];
