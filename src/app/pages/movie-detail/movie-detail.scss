@@ -47,7 +47,7 @@
 
         width: 100%;
         position: relative;
-        top: -200px;
+        top: -100px;
         z-index: var(--z-index-4);
         padding: 0px 30px;
         gap: 50px;
@@ -308,9 +308,7 @@
 
     &__details-container{
         
-        @include flexbox(
-
-        );
+        @include flexbox();
 
         width: 100%;
         gap: 30px;
@@ -371,7 +369,10 @@
         }
 
         a{
-            color: rgb(75, 201, 230);
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgb(75, 201, 230)
+            );
         }
     }
 
@@ -382,6 +383,15 @@
         );
         
         width: 100%;
+        gap: 10px;
+
+        p{
+            text-align: start;
+        }
+    }
+
+    &__side-info{
+        text-align: end;
     }
 
     &__details-finances{
