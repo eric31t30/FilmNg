@@ -20,11 +20,10 @@
         </div>
 
         <div class="recommendations__options">
-            <a [routerLink]="['generos', 28]">Generos</a>
-            <a>texto</a>
-            <a>texto</a>
-            <a>texto</a>
-            <a>texto</a>
+            <a [routerLink]="['/generos', 28]">Generos</a>
+            <a [routerLink]="['/peliculas', 'popular']">Populares</a>
+            <a [routerLink]="['/peliculas', 'upcoming']">Proximamente</a>
+            <a [routerLink]="['/peliculas', 'top_rated']">Mejor valoradas</a>
         </div>
     
         <img class="recommendations__decoration" src="/assets/background/spiral.svg" alt="">
