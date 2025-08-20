@@ -47,9 +47,7 @@ export class MovieDetail implements OnInit{
 
     this.tmdb.getMoviesDetails(id, 'videos,credits').subscribe((data) => {
       this.movie.set(data);
-      console.log(this.movie());
-      
-
+  
       let trailer = data.videos.results.find((video: any) => 
         video.site === 'YouTube' &&
         video.type === 'Trailer' &&
@@ -69,9 +67,7 @@ export class MovieDetail implements OnInit{
         .sort((a: any, b: any) => a.order - b.order)
         .slice(0, 10);
 
-      this.movieCast.set(cast);
-      console.log(this.movieCast());
-      
+      this.movieCast.set(cast);  
 
       const director = data.credits.crew.find((p: any) => p.job === 'Director');
       const writer = data.credits.crew.find((p: any) => p.job === 'Writer');
@@ -82,8 +78,6 @@ export class MovieDetail implements OnInit{
       const displayNames = new Intl.DisplayNames(['es'], { type: 'language' });
       const code = data.original_language ?? 'en';
       this.originalLanguage.set(displayNames.of(code) ?? code);
-
-      console.log(this.movie());
     });
 
     this.tmdb.getWatchMovies(id).subscribe((data) => {      
@@ -100,17 +94,14 @@ export class MovieDetail implements OnInit{
       this.watchProviders.set(providers);
       this.tabOptions = Object.keys(providers);
       this.tabType = this.tabOptions[0];
-      console.log(this.watchProviders());
     });
 
     this.tmdb.getMoviesByRelationType(id, "similar", 1, this.requiredFields).subscribe((data) => {
       this.similarMovies.set(data);
-      console.log(data);
     });
 
     this.tmdb.getMoviesByRelationType(id, "recommendations", 1, this.requiredFields).subscribe((data) => {
       this.recommendedMovies.set(data);
-      console.log(data);
     });
 
 
@@ -121,7 +112,6 @@ export class MovieDetail implements OnInit{
   ngOnInit(): void {
     this.route.data.subscribe((data) => {
       const movie = data['movieData'];
-      console.log(data);
       
       if (movie) {
         this.loadMovie(movie.id);
