@@ -1,0 +1,42 @@
+<section class="category">
+
+    <div class="category__container">
+        <h2 class="category__title">{{categoryType(this.category)}}</h2>
+
+        <div class="category__categories-container">
+            <h2>categorias</h2>
+            <div class="category__categories">
+            @for (item of categories; track $index) {
+                <a 
+                [class.category__selected]="category == item.endpoint" 
+                [routerLink]="['/peliculas', item.endpoint]">
+                    {{item.category}}
+                </a>
+            }
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    @if(loading()){
+        <app-skeleton-list [count]="6"></app-skeleton-list>
+    }@else if(list().length > 0){
+        <app-paginated-list 
+            [list]="list()"
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            (pageChange)="onPageChange($event)">
+        </app-paginated-list>
+        
+    }@else{
+        <div class="category">
+            <p class="category__none-text">No tenemos películas que coincidan con tu búsqueda.</p>
+            <img class="category__none-icon" src="icons/sad.svg" alt="">
+            <p class="category__none-text category__none-text--cyan">¡prueba otra búsqueda!</p>
+        </div>
+    }
+
+</section>
