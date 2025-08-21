@@ -1,25 +1,51 @@
-
-<app-banner #banner *ngIf="pass()" [moviesDataBanner]="moviesDataBanner()"></app-banner>
-
-<section class="movie-catalog">
-
-    <app-movie-list class="movie-catalog__padding" category="Popular esta semana" [movieList]="thisWeek()" ></app-movie-list>
-    <app-movie-list class="movie-catalog__padding"  category="Proximos Estrenos" [movieList]="upcomingMovies()"></app-movie-list>
-
-    <app-movie-showcase class="movie-catalog__padding" [movieList]="popularMovies()"></app-movie-showcase>
-
-    <div class="top-container">
-        <div class="top-container__text">
-            <h2>Top 10 peliculas de esta semana </h2>
+@if (loading()) {
+    <div class="movie-loader">
+        <div class="movie-loader__banner">
+            <div class="movie-loader__text-container">
+                <div class="movie-loader__text"></div>
+                <div class="movie-loader__text--large"></div>
+                <div class="movie-loader__text--large"></div>
+            </div>
         </div>
-        <div class="top-container__top-list">
-            <app-top-list [details]="thisWeek()"></app-top-list>
+
+        <div class="movie-loader__slider-container">
+            @for (item of [1, 2]; track $index) {
+                <div class="movie-loader__slider">
+                    <div class="movie-loader__text--large"></div>
+                    <div class="movie-loader__slides">
+                        <div class="movie-loader__slide"></div>
+                        <div class="movie-loader__slide"></div>
+                    </div>
+                </div>
+            }
         </div>
-        <img class="top-container__background" src="/assets/background/wave.svg" alt="imagen de fondo">
     </div>
+}@else {
 
-    <app-recommendations></app-recommendations>
-</section>
+    @if (pass()) {
+        <app-banner #banner [moviesDataBanner]="moviesDataBanner()"></app-banner>
+    }
+
+    <section class="movie-catalog">
+
+        <app-movie-list class="movie-catalog__padding" category="Popular esta semana" [movieList]="thisWeek()" ></app-movie-list>
+        <app-movie-list class="movie-catalog__padding"  category="Proximos Estrenos" [movieList]="upcomingMovies()"></app-movie-list>
+
+        <app-movie-showcase class="movie-catalog__padding" [movieList]="popularMovies()"></app-movie-showcase>
+
+        <div class="top-container">
+            <div class="top-container__text">
+                <h2>Top 10 peliculas de esta semana </h2>
+            </div>
+            <div class="top-container__top-list">
+                <app-top-list [details]="thisWeek()"></app-top-list>
+            </div>
+            <img class="top-container__background" src="/assets/background/wave.svg" alt="imagen de fondo">
+        </div>
+
+        <app-recommendations></app-recommendations>
+    </section>
+}
 
 
 

@@ -8,6 +8,8 @@
     color: var(--text-light);
 }
 
+$loader-animation: loader 1s linear alternate infinite;
+
 app-movie-list,
 app-movie-showcase {
     padding: 0px 15px;
@@ -54,4 +56,94 @@ app-movie-showcase {
         pointer-events: none;
         opacity: .5;
     }
+}
+
+.movie-loader{
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background-color: rgb(8, 21, 39);
+    z-index: var(--z-index-3);
+    padding-bottom: 80px;
+
+    &__banner{
+        @include flexbox(
+            $justify: end,
+            $align: start
+        );
+        
+        width: 100%;
+        height: 500px;
+        padding-bottom: 40px;
+    }
+
+    &__text-container{
+        @include flexbox(
+            $align:start
+        );
+
+        width: 100%;
+        padding: 0px 20px;
+        gap: 10px;
+    }
+
+    &__text,
+    &__text--large{
+        background-color: rgb(14, 35, 64);
+        height: 20px;
+        width: 200px;
+        border-radius: 5px;
+        animation: $loader-animation;
+    }
+
+    &__text--large {
+        width: 300px;
+    }
+
+    &__slider-container{
+        @include flexbox();
+
+        width: 100%;
+        gap: 60px;
+    }
+
+    &__slider{
+        @include flexbox(
+            $align: flex-start
+        );
+
+        width: 100%;
+        gap: 20px;
+        padding: 0px 20px;
+    }
+
+    &__slides{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        width: 100%;
+    }
+
+    &__slide{
+        width: 160px;
+        height: 220px;
+        border-radius: 10px;
+        background-color: rgb(14, 35, 64);
+        animation: $loader-animation;
+    }
+
+    @keyframes loader {
+        0%{
+            background-color: rgb(14, 35, 64);
+        }
+
+        100%{
+            background-color: rgb(18, 43, 77);
+        }
+    }
+
 }
