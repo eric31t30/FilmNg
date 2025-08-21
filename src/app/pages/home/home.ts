@@ -8,6 +8,7 @@ import { MovieList } from '../../components/movie-list/movie-list';
 import { MovieShowcase } from '../../components/movie-showcase/movie-showcase';
 import { TopList } from '../../components/top-list/top-list';
 import { Recommendations } from '../../components/recommendations/recommendations';
+import { forkJoin } from 'rxjs';
 
 
 @Component({
@@ -19,6 +20,10 @@ import { Recommendations } from '../../components/recommendations/recommendation
 })
 export class Home implements OnInit{
 
+  tmdb = inject(TmdbService)
+
+  loading = signal(true);
+
   moviesDataBanner = signal<any[]>([]);
   pass = signal<boolean>(false);
 
@@ -26,9 +31,6 @@ export class Home implements OnInit{
   upcomingMovies = signal<any[]>([]);
   thisWeek = signal<any[]>([]);
   
-  tmdb = inject(TmdbService)
-  
-
   ngOnInit(): void {
     
     function shuffleArray(array: any[]) {
@@ -39,36 +41,32 @@ export class Home implements OnInit{
       }
       return array;
     }
-     
-    this.tmdb.getMoviesList('popular', undefined,['backdrop_path']).subscribe((data:any) => {
-
-      console.log(data);
-      
-      const movies = data.filter((m: any) => m.backdrop_path);
-
-      shuffleArray(movies);
-
-      this.moviesDataBanner.set(movies);
-      if (this.moviesDataBanner().length > 0) {
-        this.pass.set(true);
-      }
-      
-      console.log('Detalles completos:', data);
-      console.log(data.map((m: any) => m.title));
-    });
-
-    this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']).subscribe((data:any) => {
-      this.popularMovies.set(data);
-      console.log('Detalles completos:', data);
-    });
-
-    this.tmdb.getMoviesList('upcoming', undefined, ['title', 'poster_path']).subscribe((data:any) => {
-      this.upcomingMovies.set(data);
-    });
     
-    this.tmdb.getMoviesList('week', undefined, ['title', 'poster_path'], true).subscribe((data:any) => {
-      this.thisWeek.set(data);
-      console.log('Detalles completos:', data);
+     
+    forkJoin({
+      banner: this.tmdb.getMoviesList('popular', undefined, ['backdrop_path']),
+      popular: this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']),
+      upcoming: this.tmdb.getMoviesList('upcoming', undefined, ['title', 'poster_path']),
+      thisWeek: this.tmdb.getMoviesList('week', undefined, ['title', 'poster_path'], true)
+    }).subscribe({
+      next: ({ banner, popular, upcoming, thisWeek }) => {
+
+        const bannerMovies = banner.filter((m: any) => m.backdrop_path);
+        shuffleArray(bannerMovies);
+        this.moviesDataBanner.set(bannerMovies);
+        if (this.moviesDataBanner().length > 0) this.pass.set(true);
+
+        this.popularMovies.set(popular);
+        this.upcomingMovies.set(upcoming);
+        this.thisWeek.set(thisWeek);
+
+        this.loading.set(false)
+      },
+      error: (err) => {
+        console.error('Error cargando películas:', err);
+        this.loading.set(false);  
+      }
     });
+  
   }
 }
