@@ -23,13 +23,13 @@ export class MoviesCategory implements OnInit{
   totalPages: number = 0;
   category: string | null = ''
   loading = signal(false)
+  
   categories = [
     {category: 'populares', endpoint: 'popular'},
     {category: 'mejor valoradas', endpoint: 'top_rated'},
     {category: 'proximamente', endpoint: 'upcoming'},
     {category: 'en cines', endpoint: 'now_playing'}
   ]
-
 
   ngOnInit(): void {
 
@@ -40,16 +40,14 @@ export class MoviesCategory implements OnInit{
       this.list.set(res.results)
       this.totalPages = res.total_pages
       this.currentPage = Number(this.route.snapshot.queryParamMap.get('page') || 1)
-      this.category = this.route.snapshot.paramMap.get('categoria')
-      console.log(this.route);
-      console.log(res);
+      this.category = this.route.snapshot.paramMap.get('category')
 
       this.loading.set(false)
     })
   }
 
   onPageChange(page: number){
-    this.router.navigate(['peliculas', this.category], {queryParams: {page}})
+    this.router.navigate(['movies', this.category], {queryParams: {page}})
     
   }
 

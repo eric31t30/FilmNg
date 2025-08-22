@@ -20,7 +20,7 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'peliculas/:categoria',
+        path: 'movies/:category',
         loadComponent: () => import('./pages/movies-category/movies-category').then(m => m.MoviesCategory),
         resolve:{
             movies: categorySearchResolver
