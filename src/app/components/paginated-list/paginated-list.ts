@@ -42,7 +42,7 @@ export class PaginatedList{
     } else {
       pages.push(1);
 
-      if (this.currentPage > 4) {
+      if (this.currentPage > 3) {
         pages.push('...');
       }
 
@@ -52,7 +52,7 @@ export class PaginatedList{
         pages.push(i); // i = 8 entonces start = 7 y end = 9 se hace push de [7,8,9] por el for
       }
 
-      if (this.currentPage < this.totalPages - 3) {
+      if (this.currentPage < this.totalPages - 2) {
         pages.push('...');
       }
 
@@ -61,7 +61,5 @@ export class PaginatedList{
     
     return pages;
   }
-
-
 
 }

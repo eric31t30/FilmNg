@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 
-import { SearchResultsResolver } from './core/search.result.resolver';
 import { GenreSearch } from './core/resolvers/genre.search.resolver';
 import { ActorSearch } from './core/resolvers/actor.search.resolver';
 import { categorySearchResolver } from './core/resolvers/category-search-resolver';
 import { movieDetailsResolver } from './core/resolvers/movie-details-resolver';
+import { searchResultResolver } from './core/resolvers/search-result-resolver';
 
 export const routes: Routes = [
     {
@@ -32,14 +32,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
     {
-        path: 'busqueda/page/:page',
+        path: 'search/page/:page',
         loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
-        resolve: { moviesData: SearchResultsResolver },
+        resolve: { moviesData: searchResultResolver},
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-      path: 'busqueda',
-      redirectTo: 'busqueda/page/1',
+      path: 'search',
+      redirectTo: 'search/page/1',
       pathMatch: 'full'
     },
     {

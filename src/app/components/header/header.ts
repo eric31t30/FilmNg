@@ -46,9 +46,9 @@ export class Header implements OnInit{
   onSearch(){
     const query = this.searchControl.value?.trim();
     if(query){
-      this.router.navigate(['/busqueda'], { queryParams: { q: query } });
+      this.router.navigate(['/search'], { queryParams: { q: query } });
       this.openNavBar = false;
+      this.searchControl.setValue('')
     }
-    
   }
 }
