@@ -28,7 +28,7 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'proyecto',
+        path: 'project',
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
     {
