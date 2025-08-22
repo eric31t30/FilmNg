@@ -8,7 +8,7 @@
     color: var(--text-light);
 }
 
-$loader-animation: loader 1s linear alternate infinite;
+$loader-animation: loader .5s linear alternate infinite;
 
 app-movie-list,
 app-movie-showcase {
@@ -64,11 +64,11 @@ app-movie-showcase {
     display: flex;
     flex-direction: column;
     gap: 40px;
-    background-color: rgb(8, 21, 39);
+    background-color: rgb(2, 6, 12);
     z-index: var(--z-index-3);
     padding-bottom: 80px;
 
-    &__banner{
+    &__hero{
         @include flexbox(
             $justify: end,
             $align: start
@@ -91,7 +91,7 @@ app-movie-showcase {
 
     &__text,
     &__text--large{
-        background-color: rgb(14, 35, 64);
+        background-color: rgb(4, 11, 21);
         height: 20px;
         width: 200px;
         border-radius: 5px;
@@ -129,21 +129,21 @@ app-movie-showcase {
     }
 
     &__slide{
-        width: 160px;
-        height: 220px;
+        width: 170px;
+        height: 260px;
         border-radius: 10px;
-        background-color: rgb(14, 35, 64);
+        background-color: rgb(4, 11, 21);
         animation: $loader-animation;
     }
 
-    @keyframes loader {
-        0%{
-            background-color: rgb(14, 35, 64);
-        }
+}
 
-        100%{
-            background-color: rgb(18, 43, 77);
-        }
+@keyframes loader {
+    0% {
+        background-color: rgb(4, 11, 21);
     }
 
+    100% {
+        background-color: rgb(5, 15, 28);
+    }
 }
