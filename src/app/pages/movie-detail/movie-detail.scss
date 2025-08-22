@@ -75,6 +75,7 @@ $loader-animation: loader .7s linear alternate infinite;
         @include flexbox(
             $align: start
         );
+
         gap: 20px;
     }
 

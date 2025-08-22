@@ -60,6 +60,9 @@ $img-height: 275px;
             $size: calc(var(--font-size-regular) + .2rem)
         );
         cursor: pointer;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
     }
 
     &__pagination{

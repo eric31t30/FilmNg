@@ -31,8 +31,6 @@ export class SearchResults implements OnInit{
     this.route.data.subscribe((data) => {
       this.loading.set(true)
       const res = data['moviesData'];
-      console.log(data);
-
       const elements = res.results.sort((a:any, b:any) => b.popularity - a.popularity);
       
       this.list.set(elements);
@@ -45,6 +43,6 @@ export class SearchResults implements OnInit{
   }
 
   onPageChange(page: number) {
-    this.router.navigate(['/busqueda/page', page], { queryParams: { q: this.search } });
+    this.router.navigate(['/search/page', page], { queryParams: { q: this.search } });
   }
 }
