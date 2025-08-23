@@ -57,6 +57,7 @@ export class MovieDetail implements OnInit{
       recommendations: this.tmdb.getMoviesByRelationType(id, "recommendations", 1, this.requiredFields)
     }).subscribe(({ details, providers, similar, recommendations }) => {
 
+
       // Details
 
       this.movie.set(details);
@@ -110,6 +111,8 @@ export class MovieDetail implements OnInit{
       // Related movies
       this.similarMovies.set(similar);
       this.recommendedMovies.set(recommendations);
+      console.log(this.recommendedMovies());
+      
 
       this.loading.set(false);
 
@@ -122,6 +125,8 @@ export class MovieDetail implements OnInit{
     this.route.data.subscribe((data) => {
       const movie = data['movieData'];
 
+      console.log(data);
+      
       if (movie) {
         this.loadMovie(movie.id);
       }
