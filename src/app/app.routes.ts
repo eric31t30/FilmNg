@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 
-import { ActorSearch } from './core/resolvers/actor.search.resolver';
 import { categorySearchResolver } from './core/resolvers/category-search-resolver';
 import { movieDetailsResolver } from './core/resolvers/movie-details-resolver';
 import { searchResultResolver } from './core/resolvers/search-result-resolver';
 import { genreSearchResolver } from './core/resolvers/genre-search-resolver';
+import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
 
 export const routes: Routes = [
     {
@@ -51,7 +51,7 @@ export const routes: Routes = [
     {
         path: 'actor/:id',
         loadComponent: () => import('./pages/actor-details/actor-details').then(m => m.ActorDetails),
-        resolve: { actorData: ActorSearch },
+        resolve: { actorData: actorSearchResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
 
