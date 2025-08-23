@@ -290,6 +290,8 @@ $loader-animation: loader .7s linear alternate infinite;
             $size: calc(var(--font-size-regular) + .3rem),
             $color: rgb(75, 201, 230)
         );
+
+        line-height: 1;
     }
 
     &__actor-name {
@@ -298,6 +300,7 @@ $loader-animation: loader .7s linear alternate infinite;
         );
 
         opacity: .8;
+        line-height: 1;
     }
 
     &__details{

@@ -31,6 +31,7 @@ export class MovieDetail implements OnInit{
   movie = signal<any | null>(null);
   movieTrailer = signal<any | null>(null);
   movieCast = signal<any | null>(null);
+  actorCharacter: any;
   movieDirector = signal<any | null>(null);
   movieWriter = signal<any | null>(null);
   similarMovies = signal<any | null>(null);
@@ -57,6 +58,7 @@ export class MovieDetail implements OnInit{
       recommendations: this.tmdb.getMoviesByRelationType(id, "recommendations", 1, this.requiredFields)
     }).subscribe(({ details, providers, similar, recommendations }) => {
 
+
       // Details
 
       this.movie.set(details);
@@ -78,9 +80,16 @@ export class MovieDetail implements OnInit{
       const cast = details.credits.cast
         .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
         .sort((a: any, b: any) => a.order - b.order)
-        .slice(0, 10);
+        .slice(0, 10)
+        .map((c: any)=>({
+          ...c,
+          mainCharacter: c.character.split('/')[0].trim(),
+          allCharacters: c.character.split('/').length
+        }))
       this.movieCast.set(cast);
-
+      console.log(this.movieCast().allCharacters);
+      
+    
       // Crew
       const director = details.credits.crew.find((p: any) => p.job === 'Director');
       const writer = details.credits.crew.find((p: any) => p.job === 'Writer');
@@ -110,6 +119,8 @@ export class MovieDetail implements OnInit{
       // Related movies
       this.similarMovies.set(similar);
       this.recommendedMovies.set(recommendations);
+      console.log(this.recommendedMovies());
+      
 
       this.loading.set(false);
 
@@ -122,6 +133,8 @@ export class MovieDetail implements OnInit{
     this.route.data.subscribe((data) => {
       const movie = data['movieData'];
 
+      console.log(data);
+      
       if (movie) {
         this.loadMovie(movie.id);
       }

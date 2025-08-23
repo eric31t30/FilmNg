@@ -52,10 +52,13 @@ export class TmdbService {
     if (appendToResponse) {
       url += `&append_to_response=${appendToResponse}`;
     }
-    return this.http.get<any>(url);
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error en getMoviesDetails(${id}):`, err);
+        return of({});
+      })
+    );
   }
-
-  
 
   getMoviesBasicDetails(
     list: string, 
@@ -83,10 +86,20 @@ export class TmdbService {
   getWatchMovies(id: number) {
     let url = `https://api.themoviedb.org/3/movie/${id}/watch/providers?api_key=${this.apiKey}`;
 
-    return this.http.get<any>(url);
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error en getWatchMovies(${id}):`, err);
+        return of({ results: {} });
+      })
+    );
   }
 
-  getMoviesByRelationType(id: number, type: "similar" | "recommendations", page: number = 1, requiredFields: (string | number)[] = []){
+  getMoviesByRelationType(
+    id: number,
+    type: "similar" | "recommendations",
+    page: number = 1,
+    requiredFields: (string | number)[] = []
+  ) {
     const url = `https://api.themoviedb.org/3/movie/${id}/${type}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
@@ -96,6 +109,10 @@ export class TmdbService {
       }),
       map((data) => data.results),
       switchMap((movies) => {
+        if (!movies.length) {
+          return of([]);
+        }
+
         const requests = movies.map((movie: any) =>
           this.getMoviesDetails(movie.id)
         );
@@ -104,7 +121,9 @@ export class TmdbService {
       map((detailedMovies: any) => {
         if (requiredFields.length === 0) return detailedMovies;
         return detailedMovies.filter((movie: any) =>
-          requiredFields.every((field) => movie[field] !== undefined && movie[field] !== null)
+          requiredFields.every(
+            (field) => movie[field] !== undefined && movie[field] !== null
+          )
         );
       })
     );
@@ -128,18 +147,33 @@ export class TmdbService {
 
   getgenresList(){
     const url = `${this.baseUrl}/genre/movie/list?api_key=${this.apiKey}&language=es-ES`;
-    return this.http.get<any>(url)
+    return this.http.get<any>(url).pipe(
+      catchError(err => {
+        console.warn('❌ Error en getgenresList:', err);
+        return of({genres: []})
+      })
+    )
   }
 
   getgenre(ids: number[], page: number = 1){
     const genreParam = ids.join(',');
     const url = `${this.baseUrl}/discover/movie?api_key=${this.apiKey}&language=es-ES&with_genres=${genreParam}&page=${page}`;
-    return this.http.get<any>(url)
+    return this.http.get<any>(url).pipe(
+      catchError(err =>{
+        console.warn('❌ Error en getGenre:', err);
+        return of({results: []})
+      })
+    )
   }
 
   getActor(id: number){
     const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=es-ES`;
-    return this.http.get<any>(url)
+    return this.http.get<any>(url).pipe(
+      catchError(err =>{
+        console.warn(`❌ Error en getActor(${id}):`, err);
+        return of(null)
+      })
+    )
   }
 
   getActorBasicMovies(actorId: number) {
