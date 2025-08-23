@@ -28,24 +28,31 @@ export class ActorDetails implements OnInit{
   count:number = 1;
   groupedMovies = signal<{ year: string; films: any[] }[]>([]);
 
+  loading = signal(true);
+
 
   ngOnInit(): void {
+
+    this.loading.set(true);
 
     this.actor.set(this.route.snapshot.data['actorData']);
 
     this.route.data.subscribe((data:any) => {
-      const actorInfo = data['actorData'].actor
-      const actorFilms = data['actorData'].movies
-      
-      this.actor.set(actorInfo);
-      this.actorMovies.set(actorFilms);
-      this.allMovies.set(data['actorData'].cast)    
 
-      this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
-      console.log(this.groupedMovies());
-      
-      this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
+      setTimeout(() => {
+        const actorInfo = data['actorData'].actor
+        const actorFilms = data['actorData'].movies
+        
+        this.actor.set(actorInfo);
+        this.actorMovies.set(actorFilms);
+        this.allMovies.set(data['actorData'].cast)    
 
+        this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
+        
+        this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
+
+        this.loading.set(false);
+      }, 400);
     });
     
   } 

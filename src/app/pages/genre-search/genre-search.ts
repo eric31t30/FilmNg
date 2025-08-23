@@ -5,11 +5,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 
-import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
-
 @Component({
   selector: 'app-genre-search',
-  imports: [PaginatedList, MatIcon, RouterModule, SkeletonList],
+  imports: [PaginatedList, MatIcon, RouterModule],
   templateUrl: './genre-search.html',
   styleUrl: './genre-search.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -23,7 +21,6 @@ export class GenreSearch implements OnInit {
   list = signal<any[]>([]);
   currentPage = 1;
   totalPages = 0;
-  loading = signal(true);
 
   genresList = signal<any[]>([]);
   openGenres = false;
@@ -44,21 +41,16 @@ export class GenreSearch implements OnInit {
     });
 
     this.route.data.subscribe(data => {
-      this.loading.set(true);
       const res = data['genreData'];
       this.list.set(res.results);
       this.currentPage = res.page;
       this.totalPages = res.total_pages;
-      this.loading.set(false);
     });
 
     this.tmdb.getgenresList().subscribe((data: any) => {
       this.genresList.set(data.genres);
       this.updateSelectedGenres();
     });
-
-    console.log(this.selectedGenres);
-    
   }
 
   updateSelectedGenres() {
@@ -68,23 +60,24 @@ export class GenreSearch implements OnInit {
     } else {
       this.genreName.set("desconocido")
     }
-
-    console.log(this.genreName);
   }
 
   onPageChange(page: number) {
     const ids = this.selectedGenres.map(g => g.id).join(',');
-    this.router.navigate(['/generos', ids], { queryParams: { page } });
+    this.router.navigate(['/genres', ids], { queryParams: { page } });
   }
 
   toggleGenre(genre: any) {
     if (this.selectedGenres.some(g => g.id === genre.id)) {
+      if (this.selectedGenres.length === 1) return;
+
       this.selectedGenres = this.selectedGenres.filter(g => g.id !== genre.id);
     } else {
       this.selectedGenres = [...this.selectedGenres, genre];
     }
+
     const ids = this.selectedGenres.map(g => g.id).join(',');
-    this.router.navigate(['/generos', ids]);
+    this.router.navigate(['/genres', ids]);
   }
 
   isSelected(genreId: number): boolean {

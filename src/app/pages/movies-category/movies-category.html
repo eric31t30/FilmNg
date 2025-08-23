@@ -9,7 +9,7 @@
             @for (item of categories; track $index) {
                 <a 
                 [class.category__selected]="category == item.endpoint" 
-                [routerLink]="['/peliculas', item.endpoint]">
+                [routerLink]="['/movies', item.endpoint]">
                     {{item.category}}
                 </a>
             }
