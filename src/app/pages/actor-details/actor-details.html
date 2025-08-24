@@ -79,7 +79,10 @@
                     <div class="actor__biography">
                         <h2>Biografia</h2>
                         <p>
-                            @if (!showAllBiography) {
+                            @if(actor().biography.length <= 0){
+                                Biografia de no disponible
+                            }
+                            @else if (!showAllBiography) {
                                 {{ cutBiography }}
                                 <button class="actor__biography-further" (click)="showAllBiography = true">ver más</button>
                             } @else {

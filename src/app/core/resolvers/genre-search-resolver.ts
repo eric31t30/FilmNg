@@ -20,13 +20,13 @@ export const genreSearchResolver: ResolveFn<GenreData> = (route, state) => {
   if (!genreId) {
     return of({ results: [], total_pages: 0, page: 1 });
   }
-  return tmdb.getgenre(genreGroup , page).pipe(
+  return tmdb.getMediaByGenre('movie', genreGroup , page).pipe(
     map(res => ({
       ...res,
       total_pages: Math.min(res.total_pages, 100)
     })),
     catchError(err => {
-      console.error('[Resolver] Error en getgenre:', err);
+      console.error('[Resolver] Error en getMediaByGenre:', err);
       return of({ results: [], total_pages: 0, page: 1 });
     })
   );

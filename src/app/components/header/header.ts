@@ -10,12 +10,12 @@ import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-header',
+  standalone: true,
   imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
 export class Header implements OnInit{
-
 
   searchControl = new FormControl('');
   openBar: boolean = false;
@@ -33,13 +33,13 @@ export class Header implements OnInit{
       distinctUntilChanged(),
       filter((value: any) => value.length > 2)
     )
+    .subscribe(value => {
+      console.log('Buscando:', value);
+    });
 
-    this.tmdb.getgenresList().subscribe((data:any)=>{
-      this.genres.set(data.genres)    
-
-      console.log(this.genres());
-      
-    })
+    this.tmdb.getGenresList('movie').subscribe((data:any) => {
+      this.genres.set(data);
+    });
     
   }
 

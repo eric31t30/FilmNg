@@ -14,31 +14,33 @@ export class TmdbService {
 
   constructor(private http: HttpClient) {}
 
-  getMoviesList(
-    list: string, 
-    page: number = 1,  
+  getMediaList(
+    mediaType: 'movie' | 'tv',
+    list: string,
+    page: number = 1,
     requiredFields: string[] = [],
     useTrending: boolean = false
   ) {
-    const trending = useTrending ? `/trending` : ``;
-    const url = `${this.baseUrl}${trending}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+    const trending = useTrending ? `/trending/${mediaType}/${list}` : `/${mediaType}/${list}`;
+    const url = `${this.baseUrl}${trending}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
-      console.warn(`❌ Error en getMoviesList(${list}):`, err);
-      return of({ results: [] });
+        console.warn(`❌ Error en getMediaList(${list}):`, err);
+        return of({ results: [] });
       }),
-      map((data) => data.results),
-      switchMap((movies) => {
-        const requests = movies.map((movie: any) =>
-          this.getMoviesDetails(movie.id)
+      map((data) => data.results as any[]),
+      switchMap((mediaItems: any[]) => {
+        if (!mediaItems.length) return of([]);
+        const requests = mediaItems.map((item: any) =>
+          this.getMediaDetails(mediaType, item.id)
         );
         return forkJoin(requests);
       }),
-      map((detailedMovies: any) => {
-        if (requiredFields.length === 0) return detailedMovies;
-        return detailedMovies.filter((movie: any) =>
-          requiredFields.every((field) => movie[field] !== undefined && movie[field] !== null)
+      map((detailedMedia: any[]) => {
+        if (requiredFields.length === 0) return detailedMedia;
+        return detailedMedia.filter((media: any) =>
+          requiredFields.every((field) => media[field] !== undefined && media[field] !== null)
         );
       })
     );
@@ -60,179 +62,197 @@ export class TmdbService {
     );
   }
 
-  getMoviesBasicDetails(
-    list: string, 
-    page: number = 1,  
-    requiredFields: string[] = [],
-    useTrending: boolean = false
+  getMediaDetails(
+    mediaType: 'movie' | 'tv', 
+    id: number, 
+    appendToResponse?: string
   ) {
-    const trending = useTrending ? `/trending` : ``;
-    const url = `${this.baseUrl}${trending}/movie/${list}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+    let url = `${this.baseUrl}/${mediaType}/${id}?api_key=${this.apiKey}&language=es-ES`;
+
+    if (appendToResponse) {
+      url += `&append_to_response=${appendToResponse}`;
+    }
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
-        console.warn(`❌ Error en getMoviesList(${list}):`, err);
-        return of({ results: [] });
-      }),
-      map((detailedMovies: any) => {
-        if (requiredFields.length === 0) return detailedMovies;
-        return detailedMovies.filter((movie: any) =>
-          requiredFields.every((field) => movie[field] !== undefined && movie[field] !== null)
-        );
+        console.warn(`❌ Error en getMediaDetails(${mediaType}:${id}):`, err);
+        return of({});
       })
     );
   }
 
-  getWatchMovies(id: number) {
-    let url = `https://api.themoviedb.org/3/movie/${id}/watch/providers?api_key=${this.apiKey}`;
+  getMediaBasicList(
+    mediaType: 'movie' | 'tv',
+    list: string,
+    page: number = 1,
+    requiredFields: string[] = [],
+    useTrending: boolean = false
+  ) {
+    const trending = useTrending ? `/trending/${mediaType}/${list}` : `/${mediaType}/${list}`;
+    const url = `${this.baseUrl}${trending}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
-        console.warn(`❌ Error en getWatchMovies(${id}):`, err);
+        console.warn(`❌ Error en getMediaBasicList(${list}):`, err);
+        return of({ results: [], total_pages: 0, total_results: 0 });
+      }),
+      map((data) => {
+        const results = requiredFields.length === 0 
+          ? data.results 
+          : data.results.filter((media: any) =>
+              requiredFields.every((field) => media[field] !== undefined && media[field] !== null)
+            );
+
+        return {
+          results,
+          total_pages: data.total_pages,
+          total_results: data.total_results
+        };
+      })
+    );
+  }
+
+  getWatchProviders(mediaType: 'movie' | 'tv', id: number) {
+    const url = `${this.baseUrl}/${mediaType}/${id}/watch/providers?api_key=${this.apiKey}`;
+
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error en getWatchProviders(${mediaType}, ${id}):`, err);
         return of({ results: {} });
       })
     );
   }
 
-  getMoviesByRelationType(
+  getMediaByRelationType(
+    mediaType: 'movie' | 'tv',
     id: number,
-    type: "similar" | "recommendations",
+    relation: 'similar' | 'recommendations',
     page: number = 1,
-    requiredFields: (string | number)[] = []
+    requiredFields: string[] = []
   ) {
-    const url = `https://api.themoviedb.org/3/movie/${id}/${type}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
+    const url = `${this.baseUrl}/${mediaType}/${id}/${relation}?api_key=${this.apiKey}&language=es-ES&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
-        console.warn(`❌ Error obteniendo ${type} para id ${id}:`, err);
+        console.warn(`❌ Error en getMediaByRelationType(${mediaType}, ${id}, ${relation}):`, err);
         return of({ results: [] });
       }),
-      map((data) => data.results),
-      switchMap((movies) => {
-        if (!movies.length) {
-          return of([]);
-        }
+      map((data) => data.results || []),
+      switchMap((items: any[]) => {
+        if (!items.length) return of([]);
 
-        const requests = movies.map((movie: any) =>
-          this.getMoviesDetails(movie.id)
+        const requests = items.map((item) =>
+          this.getMediaDetails(mediaType, item.id)
         );
         return forkJoin(requests);
       }),
-      map((detailedMovies: any) => {
-        if (requiredFields.length === 0) return detailedMovies;
-        return detailedMovies.filter((movie: any) =>
-          requiredFields.every(
-            (field) => movie[field] !== undefined && movie[field] !== null
-          )
+      map((detailedItems: any[]) => {
+        if (!requiredFields.length) return detailedItems;
+        return detailedItems.filter((item: any) =>
+          requiredFields.every((field) => item[field] !== undefined && item[field] !== null)
         );
       })
     );
   }
 
-  getMoviesBySearch(search: string, page: number = 1) {
-    const url = `${this.baseUrl}/search/movie?api_key=${this.apiKey}&language=es-ES&query=${encodeURIComponent(search)}&page=${page}`;
-    
+  getMediaBySearch(
+    mediaType: 'movie' | 'tv',
+    query: string,
+    page: number = 1
+  ) {
+    const url = `${this.baseUrl}/search/${mediaType}?api_key=${this.apiKey}&language=es-ES&query=${encodeURIComponent(query)}&page=${page}`;
+
     return this.http.get<any>(url).pipe(
       catchError((err) => {
-        console.warn(`❌ Error en getMoviesBySearch:`, err);
+        console.warn(`❌ Error en getMediaBySearch(${mediaType}, "${query}")`, err);
         return of({ results: [], total_pages: 0, total_results: 0 });
       }),
       map((data) => ({
-        results: data.results,
-        total_pages: data.total_pages,
-        total_results: data.total_results
+        results: data.results || [],
+        total_pages: data.total_pages || 0,
+        total_results: data.total_results || 0,
       }))
     );
   }
 
-  getgenresList(){
-    const url = `${this.baseUrl}/genre/movie/list?api_key=${this.apiKey}&language=es-ES`;
+  getGenresList(mediaType: 'movie' | 'tv') {
+    const url = `${this.baseUrl}/genre/${mediaType}/list?api_key=${this.apiKey}&language=es-ES`;
     return this.http.get<any>(url).pipe(
       catchError(err => {
-        console.warn('❌ Error en getgenresList:', err);
-        return of({genres: []})
-      })
-    )
-  }
-
-  getgenre(ids: number[], page: number = 1){
-    const genreParam = ids.join(',');
-    const url = `${this.baseUrl}/discover/movie?api_key=${this.apiKey}&language=es-ES&with_genres=${genreParam}&page=${page}`;
-    return this.http.get<any>(url).pipe(
-      catchError(err =>{
-        console.warn('❌ Error en getGenre:', err);
-        return of({results: []})
-      })
-    )
-  }
-
-  getActor(id: number){
-    const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=es-ES`;
-    return this.http.get<any>(url).pipe(
-      catchError(err =>{
-        console.warn(`❌ Error en getActor(${id}):`, err);
-        return of(null)
-      })
-    )
-  }
-
-  getActorBasicMovies(actorId: number) {
-    const url = `${this.baseUrl}/person/${actorId}/movie_credits?api_key=${this.apiKey}&language=es-ES`;
-    
-    return this.http.get<any>(url).pipe(
-      map(data => data.cast || []),
-      catchError(() => of([]))
+        console.warn(`❌ Error en getGenresList(${mediaType}):`, err);
+        return of({ genres: [] });
+      }),
+      map(data => data.genres || [])
     );
   }
 
-  getActorMovies(actorId: number, quantity: number){
-    const url = `${this.baseUrl}/person/${actorId}/movie_credits?api_key=${this.apiKey}&language=es-ES`;
-    
+  getMediaByGenre(
+    mediaType: 'movie' | 'tv',
+    ids: number[],
+    page: number = 1
+  ) {
+    const genreParam = ids.join(',');
+    const url = `${this.baseUrl}/discover/${mediaType}?api_key=${this.apiKey}&language=es-ES&with_genres=${genreParam}&page=${page}`;
+
+    return this.http.get<any>(url).pipe(
+      catchError(err => {
+        console.warn(`❌ Error en getMediaByGenre(${mediaType}):`, err);
+        return of([]);
+      })
+    );
+  }
+
+  getPersonDetails(id: number) {
+    const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=es-ES`;
+
+    return this.http.get<any>(url).pipe(
+      catchError(err => {
+        console.warn(`❌ Error en getPersonDetails(${id}):`, err);
+        return of(null);
+      })
+    );
+  }
+
+  getPersonCredits(personId: number, mediaType: 'movie' | 'tv' = 'movie') {
+    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-ES`;
+
+    return this.http.get<any>(url).pipe(
+      map(data => data.cast || []),
+      catchError(err => {
+        console.warn(`❌ Error en getPersonCredits(${personId}, ${mediaType}):`, err);
+        return of([]);
+      })
+    );
+  }
+
+  getPersonTopCredits(
+    mediaType: 'movie' | 'tv' = 'movie',
+    personId: number,
+    quantity: number = 10
+  ) {
+    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-ES`;
+  
     return this.http.get<any>(url).pipe(
       catchError((err) => {
-        console.warn(`❌ Error obteniendo películas para el actor con id ${actorId}:`, err);
+        console.warn(`❌ Error obteniendo ${mediaType}_credits para persona ${personId}:`, err);
         return of({ cast: [] });
       }),
-      map((data) =>
-        data.cast
-          .filter((m: any) => !!m.release_date)
-          .sort((a: any, b: any) =>
-            b.popularity - a.popularity
-          )
-          .slice(0, quantity)
-      ),
-      switchMap((movies: any[]) => {
-        if (!movies.length) return of([]);
-        const requests = movies.map(movie => this.getMoviesDetails(movie.id));
+      map((data) => {
+        const dateField = mediaType === 'movie' ? 'release_date' : 'first_air_date';
+      
+        return (data.cast || [])
+          .filter((m: any) => !!m[dateField])
+          .sort((a: any, b: any) => b.popularity - a.popularity)
+          .slice(0, quantity);
+      }),
+      switchMap((items: any[]) => {
+        if (!items.length) return of([]);
+        const requests = items.map(item =>
+          this.getMediaDetails(mediaType, item.id)
+        );
         return forkJoin(requests);
       })
     );
   }
 
 }
-
-
-
-
-// getMoviesBySearch(
-  //   list: string, 
-  //   page: number = 1,  
-  //   search: string = "",
-  // ) {
-
-  //   const url = `${this.baseUrl}/search/movie?api_key=${this.apiKey}&language=es-ES&query=${search}&page=${page}`
-
-  //   return this.http.get<any>(url).pipe(
-  //     catchError((err) => {
-  //     console.warn(`❌ Error en getMoviesList(${list}):`, err);
-  //     return of({ results: [] });
-  //     }),
-  //     map((data) => data.results),
-  //     switchMap((movies) => {
-  //       const requests = movies.map((movie: any) =>
-  //         this.getMoviesDetails(movie.id)
-  //       );
-  //       return forkJoin(requests);
-  //     }),
-  //   );
-  // }
