@@ -148,6 +148,7 @@ $loader-animation: loader .7s linear alternate infinite;
         );
 
         gap: 20px;
+        width: 100%;
 
         h2{
             @include text-style(

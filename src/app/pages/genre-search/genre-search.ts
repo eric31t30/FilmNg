@@ -42,13 +42,14 @@ export class GenreSearch implements OnInit {
 
     this.route.data.subscribe(data => {
       const res = data['genreData'];
+      
       this.list.set(res.results);
       this.currentPage = res.page;
       this.totalPages = res.total_pages;
     });
 
-    this.tmdb.getgenresList().subscribe((data: any) => {
-      this.genresList.set(data.genres);
+    this.tmdb.getGenresList('movie').subscribe((data: any) => {
+      this.genresList.set(data);  
       this.updateSelectedGenres();
     });
   }

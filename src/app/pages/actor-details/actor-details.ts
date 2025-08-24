@@ -39,13 +39,16 @@ export class ActorDetails implements OnInit{
 
     this.route.data.subscribe((data:any) => {
 
-      setTimeout(() => {
-        const actorInfo = data['actorData'].actor
-        const actorFilms = data['actorData'].movies
+      const actorInfo = data['actorData'].actor
+      const actorFilms = data['actorData'].movies
         
+
+      setTimeout(() => {
         this.actor.set(actorInfo);
         this.actorMovies.set(actorFilms);
         this.allMovies.set(data['actorData'].cast)    
+        console.log(this.actor());
+        
 
         this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
         

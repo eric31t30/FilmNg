@@ -44,10 +44,10 @@ export class Home implements OnInit{
     
      
     forkJoin({
-      banner: this.tmdb.getMoviesList('popular', undefined, ['backdrop_path']),
-      popular: this.tmdb.getMoviesList('popular', undefined, ['title', 'poster_path']),
-      upcoming: this.tmdb.getMoviesList('upcoming', undefined, ['title', 'poster_path']),
-      thisWeek: this.tmdb.getMoviesList('week', undefined, ['title', 'poster_path'], true)
+      banner: this.tmdb.getMediaList('movie', 'popular', undefined, ['backdrop_path']),
+      popular: this.tmdb.getMediaList('movie', 'popular', undefined, ['title', 'poster_path']),
+      upcoming: this.tmdb.getMediaList('movie', 'upcoming', undefined, ['title', 'poster_path']),
+      thisWeek: this.tmdb.getMediaList('movie', 'week', undefined, ['title', 'poster_path'], true)
     }).subscribe({
       next: ({ banner, popular, upcoming, thisWeek }) => {
 

@@ -20,7 +20,7 @@ export const searchResultResolver: ResolveFn<SearchResult> = (route, state) => {
     return of({ results: [], total_pages: 0, total_results: 0 });
   }
 
-  return tmdb.getMoviesBySearch(search, page).pipe(
+  return tmdb.getMediaBySearch('movie', search, page).pipe(
     catchError((err) => {
       console.error('[Resolver] Error:', err);
       return of({ results: [], total_pages: 0, total_results: 0 });

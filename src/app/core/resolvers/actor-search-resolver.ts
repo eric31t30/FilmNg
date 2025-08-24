@@ -3,22 +3,22 @@ import { TmdbService } from '../services/tmdb';
 import { inject } from '@angular/core';
 import { forkJoin, map } from 'rxjs';
 
-interface ActorData {
+interface PersonData {
   actor: any;
   movies: any[];
   cast: any;
 }
 
-export const actorSearchResolver: ResolveFn<ActorData> = (route, state) => {
+export const actorSearchResolver: ResolveFn<PersonData> = (route, state) => {
 
   const tmdb = inject(TmdbService)
 
   const id = Number(route.paramMap.get('id'));
           
   return forkJoin({
-    actor: tmdb.getActor(id),
-    movies: tmdb.getActorMovies(id, 10),
-    cast: tmdb.getActorBasicMovies(id)
+    actor: tmdb.getPersonDetails(id),
+    movies: tmdb.getPersonTopCredits('movie', id, 10),
+    cast: tmdb.getPersonCredits(id)
   }).pipe(
     map(res=>{
       const sortedMovies = res.movies

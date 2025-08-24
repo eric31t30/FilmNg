@@ -7,5 +7,5 @@ export const movieDetailsResolver: ResolveFn<boolean> = (route, state) => {
   const tmdb = inject(TmdbService)
   const id = route.paramMap.get('id');
   
-  return tmdb.getMoviesDetails(+id!, 'videos,credits');;
+  return tmdb.getMediaDetails('movie', +id!, 'videos,credits');;
 };
