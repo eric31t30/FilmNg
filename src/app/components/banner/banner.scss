@@ -2,12 +2,16 @@
 @use '../../styles/icons' as *;
 @use '../../styles/flexbox' as *;
 
+$fade: all .3s ease;
+
 .banner{
-    position: relative;
+
     @include flexbox(
         $align: center
     );
     width: 100%;
+    position: relative;
+    margin-bottom: 100px;
 
     .banner__swiper {
         width: 100%;
@@ -24,9 +28,10 @@
     }
 
     &__image{
-        width: 200%;
-        height: 200%;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
+        filter: brightness(.8);
     }
 
     &__gradient{
@@ -34,17 +39,23 @@
         bottom: 0;
         left: 0;
         width: 100%;
-        height: 60%;
+        height: 50%;
         background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
         z-index: var(--z-index-1);
+        pointer-events: none;
     }
 
     &__information{
-        position: relative;
-        top: -100px;
         @include flexbox(
+            $justify: flex-end,
             $align: start
         );
+        
+        pointer-events: none;
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        min-height: 240px;
         padding: 0px 20px;
         gap: 20px;
         width: 100%;
@@ -56,76 +67,130 @@
         pointer-events: none;
     }
     
+    &__title-container{
+        @include flexbox(
+            $justify: center,
+            $align: start
+        );
+    }
 
     &__title{
         @include text-style(
             $family: var(--title-font),
             $size:  calc(var(--font-size-medium) + .3rem)
         );
-        line-height: 2rem;
-        transition: opacity .2s linear;
+
+        pointer-events: all;
+        line-height: 1;
+        letter-spacing: 1px;
+        transition: $fade;
     }
 
-    &__ratings{
-        @include flexbox(
-            $direction: row
-        );
-        gap: 20px;
-        transition: opacity .2s linear;
-    }
-
-    &__rating{
+    &__rating-text{
         @include text-style(
             $size: calc(var(--font-size-regular))
         );
 
+        pointer-events: all;
+        font-weight: 400;
+    }
+
+    &__ratings {
+        @include flexbox($direction: row);
+
+        gap: 10px;
+        transition: $fade;
+    }
+
+    &__rating,
+    &__runtime,
+    &__year{
+        background-color: rgba(0, 0, 0, 0.1);
+        padding: 5px 14px;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+    }
+
+    &__rating{
+        @include flexbox(
+            $direction: row
+        );
+
+        gap: 5px;
+        border: 2px solid rgba(14, 236, 244, .4);
+        transition: $fade;
+    }
+
+    &__runtime {
         @include flexbox(
             $direction: row
         );
         gap: 5px;
+        transition: $fade;
     }
-
-    &__runtime {
-        @include text-style($size: calc(var(--font-size-regular)));
-
-        @include flexbox($direction: row);
-        gap: 5px;
-    }
-
+    
     &__year{
-        @include text-style($size: calc(var(--font-size-regular)));
+        transition: $fade;
     }
 
     &__separator{
         @include text-style($size: calc(var(--font-size-regular)));
         opacity: .5;
+        transition: $fade;
     }
 
     &__icon {
-        @include icon-size($size: calc(var(--font-size-regular) + .6rem));
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .6rem)
+        );
 
         @include flexbox();
+    }
+
+    &__icon-star {
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .3rem),
+            $color: var(--primary-color)
+        );
+
     }
 
     &__genres {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        transition: opacity .2s linear;
+        transition: $fade;
     }
 
     &__genre {
-        @include text-style($size: calc(var(--font-size-regular) - 0rem));
+        @include text-style(
+            $size: var(--font-size-regular)
+        );
 
         font-weight: 400;
         letter-spacing: .1rem;
-        border: 2px solid #ffffff80;
+        border: 2px solid #ffffffc8;
+        background-color: rgba(0, 0, 0, .2);
         padding: 3px 15px;
-        border-radius: 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        pointer-events: all;
+        transition: $fade;
+
+        &:hover{
+            border: 2px solid rgba(14, 236, 244, .9);
+        }
     }
 
-
     &__information{
+
+        .banner__button-container{
+            @include flexbox(
+                $align: start
+            );
+
+            width: 100%;
+        }
         
         .banner__button{
             @include text-style(
@@ -136,17 +201,24 @@
                 $direction: row
             );
 
+            pointer-events: all;
             font-weight: 500;
             border: none;
-            background: var(--primary-gradient);
+            background: rgba(0, 0, 0, 0.1);
+            border: 2px solid white;
+            backdrop-filter: blur(100px);
             padding: 8px 20px;
             border-radius: 5px;
-            width: 100%;
+            width: 50%;
             margin-top: 15px;
             cursor: pointer;
             gap: 5px;
             transition: opacity .2s linear;
-            field-sizing: border-box;
+            transition: all 1s ease;
+
+            &:hover{
+                border: 2px solid rgba(14, 236, 244, .8);
+            }
         }
 
         .banner__icon-further{
@@ -168,14 +240,547 @@
         pointer-events: none;
 
         &-1{
-            bottom: 0;
+            bottom: -200px;
             right: 0;
         }
 
         &-2{
-            bottom: -100px;
+            bottom: -200px;
             left: 0;
         }
     }
 
+    //aparece en 768px
+
+    &__poster-container{
+        display: none;
+        overflow: hidden;
+    }
+
+}
+
+
+@media (max-width: 399px) {
+
+    .banner{
+        
+        &__title {
+            @include text-style(
+                $family: var(--title-font),
+                $size: calc(var(--font-size-regular) + .5rem)
+            );
+        }
+
+        &__rating-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem)
+            );
+
+            font-weight: 500;
+        }
+
+        &__icon-star {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) - .1rem),
+                $color: var(--primary-color)
+            );
+
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem)
+            );
+
+            padding: 2px 10px;
+            border-radius: 7px;
+        }
+
+        &__information {
+
+            .banner__button {
+                @include text-style(
+                    $size: calc(var(--font-size-regular))
+                );
+                padding: 4px 20px;
+
+                width: 40%;
+
+            }
+
+            .banner__icon-further {
+                @include icon-size($size: calc(var(--font-size-regular) + .2rem));
+            }
+        }
+    }
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+
+    .banner{
+
+        &__image {
+            width: 100%;
+            height: 100%;
+        }
+        
+        &__gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
+            z-index: var(--z-index-1);
+        }
+        
+        &__information {
+
+            padding: 0px 40px;
+            gap: 40px;
+            width: 100%;
+            z-index: var(--z-index-4);
+        }
+
+        &__title {
+            @include text-style(
+                $family: var(--title-font),
+                $size: calc(var(--font-size-big) + 1rem)
+            );
+        }
+
+        &__rating-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem)
+            );
+            
+            font-weight: 500;
+        }
+
+        &__ratings {
+            @include flexbox(
+                $direction: row
+            );
+
+            gap: 20px;
+        }
+
+        &__rating,
+        &__runtime,
+        &__year {
+            background-color: rgba(0, 0, 0, .2);
+            padding: 15px 18px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        &__rating {
+            @include flexbox(
+                $direction: row
+            );
+
+            gap: 5px;
+            padding: 8px 18px;
+            border: 4px solid rgba(14, 236, 244, .7);
+        }
+
+        &__genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem)
+            );
+            
+            padding: 9px 25px;
+            background-color: rgba(0, 0, 0, .4);
+            border: 3px solid #ffffffc8;
+            border-radius: 12px;
+            
+            &:hover {
+                border: 3px solid rgba(14, 236, 244, .9);
+            }
+        }
+
+        &__information {
+
+            .banner__button {
+                @include text-style($size: calc(var(--font-size-regular) + .4rem));
+                padding: 10px 20px;
+                gap: 5px;
+            }
+
+            .banner__icon-further {
+                transform: translateY(2px);
+            }
+        }
+    }
+}
+
+@media (min-width: 768px){
+    .banner{
+        &__image {
+            width: 200%;
+            height: 200%;
+        }
+
+        &__information {
+            min-height: 240px;
+            gap: 30px;
+        }
+
+        &__poster-container {
+            display: flex;
+            border-radius: 10px;
+        }
+
+        &__poster{
+            width: 170px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: $fade;
+            pointer-events: all;
+            cursor: pointer;
+
+            &:hover{
+                transform: scale(1.08);
+            }
+        }
+
+        &__title {
+            @include text-style(
+                $family: var(--title-font),
+                $size: calc(var(--font-size-medium) + .7rem)
+            );
+        }
+
+        &__rating-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem)
+            );
+            font-weight: 500;
+        }
+
+        &__ratings {
+            @include flexbox(
+                $direction: row
+            );
+            
+            gap: 10px;
+        }
+
+        &__rating,
+        &__runtime,
+        &__year {
+            background-color: rgba(0, 0, 0, .2);
+            padding: 10px 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        &__rating {
+            @include flexbox($direction: row);
+            gap: 5px;
+            padding: 5px 15px;
+            border: 2px solid rgba(14, 236, 244, .7);
+        }
+
+        &__genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem)
+            );
+            padding: 7px 15px;
+            background-color: rgba(0, 0, 0, .4);
+            border: 2px solid #ffffffc8;
+            border-radius: 12px;
+
+            &:hover {
+                border: 2px solid rgba(14, 236, 244, .9);
+            }
+        }
+
+        &__information {
+            .banner__button {
+                @include text-style(
+                    $size: calc(var(--font-size-regular))
+                );
+
+                width: 40%;
+                padding: 7px 20px;
+                gap: 5px;
+            }
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .banner {
+    
+        &__image {
+            width: 170%;
+            height: 170%;
+        }
+
+        &__information {
+            gap: 40px;
+        }
+
+        &__poster {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        &__title-container{
+            width: 50%;
+        }
+
+        &__title {
+            @include text-style(
+                $family: var(--title-font),
+                $size: calc(var(--font-size-big))
+            );
+        }
+
+        &__rating-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem)
+            );
+
+            font-weight: 500;
+        }
+
+        &__ratings {
+            @include flexbox($direction: row);
+
+            gap: 20px;
+        }
+
+        &__rating,
+        &__runtime,
+        &__year {
+            padding: 15px 18px;
+            border-radius: 10px;
+        }
+
+        &__rating {
+            @include flexbox($direction: row);
+
+            gap: 5px;
+            padding: 8px 18px;
+            border: 4px solid rgba(14, 236, 244, .7);
+        }
+
+        &__genres {
+            gap: 20px;
+        }
+
+        &__genre {
+            @include text-style($size: calc(var(--font-size-regular) - .2rem));
+
+            padding: 9px 20px;
+            border: 2px solid #ffffffc8;
+        }
+
+        &__information {
+
+            .banner__button {
+                @include text-style($size: calc(var(--font-size-regular) + .4rem));
+                padding: 10px 20px;
+                gap: 5px;
+
+                width: 30%;
+            }
+        }
+
+    }
+    
+}
+
+@media (min-width: 1280px) {
+    .banner {
+
+        &__image {
+            width: 100%;
+            height: 100%;
+        }
+    
+        &__information {
+            gap: 20px;
+        }
+    
+        &__poster {
+            width: 170px;
+            border-radius: 10px;
+        }
+    
+        &__title-container {
+            width: 50%;
+        }
+    
+        &__title {
+            @include text-style(
+                $family: var(--title-font),
+                $size: calc(var(--font-size-medium) + .5rem)
+            );
+        }
+    
+        &__rating-text {
+            @include text-style($size: calc(var(--font-size-regular) - .2rem));
+    
+            font-weight: 500;
+        }
+    
+        &__ratings {
+            @include flexbox($direction: row); 
+            gap: 10px;
+        }
+    
+        &__rating,
+        &__runtime,
+        &__year {
+            padding: 10px 18px;
+        }
+    
+        &__rating {
+            @include flexbox($direction: row);
+    
+            gap: 5px;
+            border: 2px solid rgba(14, 236, 244, .7);
+        }
+    
+        &__genres {
+            gap: 10px;
+        }
+    
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .3rem)
+            );
+    
+            padding: 5px 20px;
+            border: 2px solid #ffffffc8;
+        }
+    
+        &__information {
+    
+            .banner__button {
+                @include text-style($size: calc(var(--font-size-regular)));
+                padding: 5px 20px;
+    
+                width: 20%;
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .banner {
+
+        &__background {
+            width: 100%;
+            height: 100%;
+            
+        }
+  
+        &__image {
+            width: 100%;
+            height: 800px;
+            filter: brightness(.6);
+
+            object-position: center top
+        }
+
+        &__image-backdrop{
+            height: 0px;
+        }
+
+        &__gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
+            z-index: var(--z-index-1);
+        }
+
+        &__information {
+            padding: 0px 80px;
+            gap: 40px;
+        }
+
+        &__poster {
+            width: 170px;
+            border-radius: 10px;
+        }
+
+        &__title-container {
+            width: 50%;
+        }
+
+        &__title {
+            @include text-style($family: var(--title-font),
+                $size: calc(var(--font-size-medium) + .5rem));
+        }
+
+        &__rating-text {
+            @include text-style($size: calc(var(--font-size-regular) - .2rem));
+
+            font-weight: 500;
+        }
+
+        &__ratings {
+            @include flexbox($direction: row);
+            gap: 10px;
+        }
+
+        &__rating,
+        &__runtime,
+        &__year {
+            padding: 10px 18px;
+        }
+
+        &__rating {
+            @include flexbox($direction: row);
+
+            gap: 5px;
+            border: 2px solid rgba(14, 236, 244, .7);
+        }
+
+        &__genres {
+            gap: 10px;
+        }
+
+        &__genre {
+            @include text-style($size: calc(var(--font-size-regular) - .3rem));
+
+            padding: 5px 20px;
+            border: 2px solid #ffffffc8;
+        }
+
+        &__information {
+
+            .banner__button {
+                @include text-style($size: calc(var(--font-size-regular)));
+                padding: 7px 20px;
+
+                width: 12%;
+            }
+        }
+    }
 }

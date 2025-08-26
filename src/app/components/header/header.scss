@@ -489,8 +489,8 @@
         position: relative;
 
         &__bar {
-            height: 88px;
-            padding: 10px 60px;
+            height: 60px;
+            padding: 10px 50px;
             background: rgba(0, 0, 0, .6);
         }
 
@@ -500,23 +500,23 @@
 
         &__search-container {
 
-            width: 28%;
-            gap: 2px;
+            width: 20%;
+            gap: 5px;
             border-radius: 10px;
-            padding: 7px 20px;
+            padding: 3px 15px;
             border: 3px solid rgba(14, 236, 244, .6);
         }
 
         &__search-icon {
             @include icon-size(
-                $size: 2.4rem,
+                $size: 1.8rem,
             );
         }
 
 
         &__search-input {
             @include text-style(
-                $size: var(--font-size-medium),
+                $size: var(--font-size-regular),
             );
 
             width: 85%;
