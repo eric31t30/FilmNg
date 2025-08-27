@@ -1,11 +1,20 @@
 <main class="banner" aria-label="Película destacada">
 
-  <swiper-container class="banner__swiper "
-
+  <swiper-container class="banner__swiper swiper-no-swiping"
+    effect="slide"
+    speed="800"
+    loop="false"
+    loopedSlides="16"
+    slides-per-view="1"
+    slides-per-group="1"
+    autoplay-delay="5000"
+    autoplay-disable-on-interaction="false"
+    pagination="true"
+    pagination-clickable="true"
     (swiperrealindexchange)="onSwiperRealIndexChange($event)"
   >
   
-    @for (movie of moviesDataBanner; track movie.id) {
+    @for (movie of moviesDataBanner.slice(0, 10); track movie.id) {
       <swiper-slide class="banner__swiper-section">
         <picture class="banner__background">
           <source
