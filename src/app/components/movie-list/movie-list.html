@@ -1,41 +1,43 @@
-<section class="movie-list" *ngIf="movieList">
-    
-    <h1 class="movie-list__category">{{category}}</h1>
+@if (movieList) {
 
-    <div class="movie-list__container">
-    
-        <swiper-container class="movie-list__swiper"
-            slides-per-view="auto"
-            space-between="20"
-        >
-        @for (movie of movieList.slice(0, 10); track $index){
-            <swiper-slide class="movie-list__card">
-                <div class="movie-list__poster" [routerLink]="['/movie', movie.id]">
-                    <img
-                    class="movie-list__image"
-                    [src]="movie.poster_path ? 'https://image.tmdb.org/t/p/w342' + movie.poster_path : 'assets/placeholder.jpg'"
-                    [alt]="movie.title || 'Póster de la película'"
-                    loading="lazy"
-                    />
-                </div>
-                <div class="movie-list__info">
-                    <p class="movie-list__title">{{ movie.title }}</p>
-                    <div class="movie-list__date">{{movie.release_date.split('-')[0]}} • {{movie.runtime | runtimeFormat}}</div>
-                    <p class="movie-list__rating"><mat-icon class="movie-list__icon">star</mat-icon> {{ movie.vote_average.toFixed(1) }}</p>
-                </div>
+    <section class="movie-list">
 
-                <div class="movie-list__genres" *ngIf="movie.genres?.length">
-                    @for (genre of movie.genres.slice(0, 2); track genre.id){
-                        <span class="movie-list__genre">
-                            {{ genre.name }}<ng-container *ngIf="$index === 0 && movie.genres.length > 1"> • </ng-container>
-                        </span>
-                    }
-                </div>
-            </swiper-slide>
-        }
-        </swiper-container>
+        <h1 class="movie-list__category">{{category}}</h1>
+
+        <div class="movie-list__container">
         
-    </div>
-    
+            <swiper-container class="movie-list__swiper"
+                slides-per-view="auto"
+            >
+            @for (movie of movieList.slice(0, 10); track $index){
+                <swiper-slide class="movie-list__card">
+                    <div class="movie-list__poster-container" [routerLink]="['/movie', movie.id]">
+                        <img
+                        class="movie-list__poster"
+                        [src]="movie.poster_path ? 'https://image.tmdb.org/t/p/w342' + movie.poster_path : 'assets/placeholder.jpg'"
+                        [alt]="movie.title || 'Póster de la película'"
+                        loading="lazy"
+                        />
+                    </div>
+                    <div class="movie-list__info">
+                        <p class="movie-list__title">{{ movie.title }}</p>
+                        <div class="movie-list__date">{{movie.release_date.split('-')[0]}} • {{movie.runtime | runtimeFormat}}</div>
+                        <p class="movie-list__rating"><mat-icon class="movie-list__icon">star</mat-icon> {{ movie.vote_average.toFixed(1) }}</p>
+                    </div>
 
-</section>
+                    <div class="movie-list__genres" *ngIf="movie.genres?.length">
+                        @for (genre of movie.genres.slice(0, 2); track genre.id){
+                            <span class="movie-list__genre">
+                                {{ genre.name }}<ng-container *ngIf="$index === 0 && movie.genres.length > 1"> • </ng-container>
+                            </span>
+                        }
+                    </div>
+                </swiper-slide>
+            }
+            </swiper-container>
+
+        </div>
+
+
+    </section>
+}

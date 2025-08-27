@@ -18,6 +18,7 @@ $secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
     font-family: $family;
     font-size: $size;
     color: $color;
+    line-height: 1;
 }
 
 @mixin gradient-text($from: var(--primary-color), $to: var(--secondary-color), $height: 1) {

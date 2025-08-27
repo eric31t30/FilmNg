@@ -147,3 +147,35 @@ app-movie-showcase {
         background-color: rgb(5, 15, 28);
     }
 }
+
+
+@media (max-width: 399px) {
+
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+    app-movie-list,
+    app-movie-showcase {
+        padding: 0px 30px;
+    }
+}
+
+@media (min-width: 1024px) {
+
+}
+
+@media (min-width: 1280px) {
+
+}
+
+@media (min-width: 1920px) {
+    app-movie-list,
+    app-movie-showcase {
+        padding-left: 60px;
+        padding-right: 50px;
+    }
+}
