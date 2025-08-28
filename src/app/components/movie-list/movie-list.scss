@@ -1,6 +1,7 @@
 @use '../../styles/typography' as *;
 @use '../../styles/icons' as *;
 @use '../../styles/flexbox' as *;
+@use '../../styles/image' as *;
 
 .movie-list{
     @include flexbox(
@@ -47,29 +48,31 @@
         );
 
         position: relative;
-        width: 185px;
+        width: $img-400;
         flex-shrink: 0;
         overflow: hidden;
         z-index: var(--z-index-4);
         gap: 20px;
+        margin-right: 20px;
     }
 
-    &__poster{
+    &__poster-container{
         @include flexbox();
         
         position: relative;
         border-radius: 10px;
         overflow: hidden;
         height: 300px;
+        cursor: pointer;
 
         
-        &:hover .movie-list__image {
+        &:hover .movie-list__poster {
             transform: scale(1.1);
         }
     }
 
-    &__image{
-        width: 185px;
+    &__poster{
+        width: $img-400;
         height: 100%;
         object-fit: cover;
         border-radius: 10px;
@@ -88,7 +91,9 @@
             $family: ('Poppins',sans-serif),
             $size: calc(var(--font-size-regular) + .2rem)
         );
+
         font-weight: 600;
+
     }
 
     &__date {
@@ -130,6 +135,7 @@
 
     &__genres{
         @include flexbox(
+            $justify: flex-start,
             $direction: row
         );
 
@@ -142,5 +148,190 @@
             $size: calc(var(--font-size-regular)),
             $color: rgba(255, 255, 255, .6)
         );
+    }
+}
+
+
+
+@media (max-width: 399px) {
+
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+
+    .movie-list{
+        &__category {
+            @include text-style($size: calc(var(--font-size-big) + .5rem));
+        }
+
+        &__card {
+            width: $img-700;
+            margin-right: 30px;
+            gap: 20px;
+        }
+
+        &__poster-container {
+            height: 400px;
+        }
+
+        &__poster {
+            width: $img-700;
+            height: 100%;
+        }
+
+        &__info {
+            gap: 20px;
+        }
+
+        &__title {
+            @include text-style(
+                $family: ('Poppins', sans-serif),
+                $size: calc(var(--font-size-regular) + .3rem)
+            );
+        }
+
+        &__date {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+
+        &__rating {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+            );
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgba(255, 255, 255, .6)
+            );
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .movie-list {
+        &__category {
+            @include text-style($size: calc(var(--font-size-big)));
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .movie-list {
+        
+        &__category {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .2rem)
+            );
+        }
+
+        &__card {
+            width: $img-1280;
+            margin-right: 40px;
+            gap: 20px;
+        }
+
+        &__poster-container {
+            height: 320px;
+        }
+
+        &__poster {
+            width: $img-1280;
+            height: 100%;
+        }
+
+        &__info {
+            gap: 20px;
+        }
+
+        &__title {
+            @include text-style(
+                $family: ('Poppins', sans-serif),
+                $size: calc(var(--font-size-regular) + .2rem)
+            );
+        }
+
+        &__date {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+
+        &__rating {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+            );
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+                $color: rgba(255, 255, 255, .6)
+            );
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .movie-list {
+
+        &__category {
+            @include text-style($size: calc(var(--font-size-medium) + .2rem));
+        }
+
+        &__card {
+            width: $img-1280;
+            margin-right: 40px;
+            gap: 20px;
+        }
+
+        &__poster-container {
+            height: 320px;
+        }
+
+        &__poster {
+            width: $img-1280;
+            height: 100%;
+        }
+
+        &__info {
+            gap: 20px;
+        }
+
+        &__title {
+            @include text-style(
+                $family: ('Poppins', sans-serif),
+                $size: calc(var(--font-size-regular) + .1rem)
+            );
+        }
+
+        &__date {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+
+        &__rating {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+            );
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+                $color: rgba(255, 255, 255, .6)
+            );
+        }
     }
 }

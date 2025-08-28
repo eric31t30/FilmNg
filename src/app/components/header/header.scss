@@ -3,14 +3,18 @@
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
 @use '../../styles/icons' as *;
+@use '../../styles/mediaqueries' as *;
 
 .header{
 
-    position: fixed;
-    width: 100%;
-    z-index: var(--z-index-5);
 
     &__container{
+        position: fixed;
+        width: 100%;
+        z-index: var(--z-index-5);
+    }
+
+    &__bar{
         @include flexbox(
             $justify: space-between,
             $align: start,
@@ -26,85 +30,13 @@
 
     &__logo-container {
         @include flexbox();
+        height: 100%;
     }
 
     &__logo{
         width: 90px;
         height: auto;
         cursor: pointer;    
-    }
-
-    &__search{
-        @include flexbox(
-            $direction: row
-        );
-
-        height: 100%;
-        border-radius: 20px;
-        backdrop-filter: blur(1px);
-        transition: all 1s ease;
-        overflow: hidden;
-    }
-
-    &__search-active{
-        background: rgba(255, 255, 255, .2);
-        border-radius: 20px;
-        padding-right: 20px;
-        gap: 10px;
-    }
-
-    &__icon-container{
-        @include flexbox();
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(1px);
-        padding: 5px 10px;
-        border-radius: 20px;
-        cursor: pointer;
-    }
-
-    &__search-icon{
-        @include icon-size(
-            $size: 1.8rem,
-        );
-        transition: all 1s ease;
-    }
-
-    &__icon-active{
-        color: var(--primary-color)
-    }
-
-    &__search-input{
-        @include text-style(
-            $size: var(--font-size-regular),
-            $color: rgba(255, 255, 255, 0)
-        );
-
-        width: 0px;
-        height: 100%;
-        padding: 5px 0px;
-        background: transparent;
-        border: none;
-        transition: all 1s ease;
-
-        &:focus{
-            outline: none;
-        }
-
-        &::placeholder{
-            opacity: 0;
-            transition: all 1s ease;
-        }
-    }
-
-    &__input-active{
-        @include text-style(
-            $size: var(--font-size-regular),
-        );
-
-        width: 100px;
-        &::placeholder {
-            opacity: 1;
-        }
     }
 
     &__bar-button{
@@ -118,6 +50,12 @@
             $size: 1.8rem,
         );
         line-height: 1;
+    }
+
+    //aparece cuando la resolucion es de 1024px
+
+    &__search-container {
+        display: none;
     }
 }
 
@@ -238,7 +176,6 @@
 
 
         width: 100%;
-        flex-wrap: wrap;
         gap: 8px 0px;
 
         a{
@@ -257,6 +194,333 @@
                     $color: var(--primary-color),
                 );
             }
+        }
+    }
+}
+
+
+//media queries
+
+@media (max-width: 399px) {
+    .nav{
+
+        h2 {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .3rem),
+                $color: var(--primary-color)
+            );
+        
+            font-weight: 500;
+        }
+
+        &__logo {
+            width: 120px;
+            height: auto;
+        }
+
+        &__search {
+            @include flexbox(
+                $justify: space-between,
+                $direction: row
+            );
+
+            width: 100%;
+            gap: 5px;
+            border-radius: 20px;
+            padding: 3px 15px;
+            border: 2px solid rgba(14, 236, 244, .5);
+        }
+
+        &__search-icon {
+            @include icon-size(
+                $size: 1.5rem,
+            );
+        }
+
+        &__search-input {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+            );
+        }
+
+        &__genres {
+            gap: 5px 0px;
+
+            a {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) - .2rem),
+                    $color: rgba(255, 255, 255, .6),
+                );
+
+                &:hover {
+                    @include text-style($size: calc(var(--font-size-regular) - .2rem),
+                        $color: var(--primary-color),
+                    );
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 700px) {
+
+    .header{
+
+        &__bar {  
+            height: 74px;
+            padding: 10px 30px;
+        }
+        
+        &__logo {
+            width: 130px;
+        }
+
+        &__bar-button {
+            @include flexbox();
+
+            height: 100%;
+        }
+
+        &__bar-icon {
+            @include icon-size(
+                $size: 2.6rem,
+            );
+
+            position: relative;
+            top: 3px;
+        }
+    }
+
+    .nav{
+
+        width: 70%;
+        height: 100vh;
+        gap: 60px;
+        padding: 150px 50px;
+        padding-left: 60px;
+        padding-top: 100px;
+
+        &__nav-active {
+            transform: translateX(0%);
+        }
+
+        h2 {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .3rem),
+                $color: var(--primary-color)
+            );
+
+            font-weight: 500;
+        }
+
+        &__close-icon {
+            @include icon-size(
+                $size: 3rem,
+            );
+    
+            position: absolute;
+            right: 40px;
+            top: 30px;
+        }
+
+        &__logo {
+            width: 220px;
+        }
+
+        &__search {
+            gap: 5px;
+            border-radius: 20px;
+            padding: 8px 26px;
+            margin-bottom: 20px;
+        }
+
+        &__search-icon {
+            @include icon-size(
+                $size: 2.2rem,
+            );
+        }
+
+        &__search-input {
+            width: 80%;
+        }
+
+        &__genres-container {
+            gap: 30px;
+        }
+        
+        &__genres {
+            gap: 30px 0px;
+
+            a {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .2rem),
+                    $color: rgba(255, 255, 255, .6),
+                );
+
+                &:hover {
+                    @include text-style(
+                        $size: calc(var(--font-size-regular) + .2rem),
+                        $color: var(--primary-color),
+                    );
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .header {
+
+        position: relative;
+    
+        &__bar {
+            @include flexbox(
+                $justify: space-between,
+                $align: center,
+                $direction: row
+            );
+
+            height: 88px;
+            padding: 10px 40px;
+        }
+
+        &__logo {
+            width: 170px;
+        }
+
+        &__bar-button {
+            display: none;
+        }
+
+        &__search-container {
+            @include flexbox(
+                $justify: space-between,
+                $direction: row
+            );
+
+            width: 40%;
+            gap: 5px;
+            border-radius: 10px;
+            padding: 7px 20px;
+            border: 3px solid rgba(14, 236, 244, .5);
+        }
+
+        &__icon-container {
+            @include flexbox();
+        }
+
+        &__search-icon {
+            @include icon-size(
+                $size: 1.8rem,
+            );
+            transition: all 1s ease;
+        }
+
+
+        &__search-input {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+
+            width: 80%;
+            padding: 1px 0px;
+            background: transparent;
+            border: none;
+            transition: all 1s ease;
+
+            &:focus {
+                outline: none;
+            }
+        }
+    }
+    
+    .nav {
+
+        display: none;
+    }
+}
+
+@media (min-width: 1280px) {
+    .header {
+
+        position: relative;
+
+        &__bar {
+            height: 66px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, .6);
+        }
+
+        &__logo {
+            width: 160px;
+        }
+
+        &__search-container {
+
+            width: 25%;
+            gap: 2px;
+            border-radius: 10px;
+            padding: 5px 15px;
+            border: 2px solid rgba(14, 236, 244, .5);
+        }
+
+        &__search-icon {
+            @include icon-size(
+                $size: 1.8rem,
+            );
+        }
+
+
+        &__search-input {
+            @include text-style(
+                $size: var(--font-size-regular),
+            );
+
+            width: 85%;
+            padding: 1px 0px;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+
+    .header {
+
+        position: relative;
+
+        &__bar {
+            height: 60px;
+            padding: 10px 50px;
+            background: rgba(0, 0, 0, .6);
+        }
+
+        &__logo {
+            width: 180px;
+        }
+
+        &__search-container {
+
+            width: 20%;
+            gap: 5px;
+            border-radius: 10px;
+            padding: 3px 15px;
+            border: 3px solid rgba(14, 236, 244, .6);
+        }
+
+        &__search-icon {
+            @include icon-size(
+                $size: 1.8rem,
+            );
+        }
+
+
+        &__search-input {
+            @include text-style(
+                $size: var(--font-size-regular),
+            );
+
+            width: 85%;
+            padding: 1px 0px;
         }
     }
 }
