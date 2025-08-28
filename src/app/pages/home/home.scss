@@ -15,6 +15,10 @@ app-movie-showcase {
     padding: 0px 15px;
 }
 
+app-recommendations{
+    overflow: hidden;
+}
+
 .movie-catalog{
     display: flex;
     flex-direction: column;

@@ -5,15 +5,16 @@
 @use '../../styles/icons' as *;
 
 .recommendations {
+    
     position: relative;
     width: 100%;
-    margin: 100px 0px;
-   
+    height: 100%;
 
     &__container{
         @include flexbox();
        
         position: relative;
+        margin: 100px 0px;
         width: 100%;
         gap: 20px;
         z-index: var(--z-index-3);
@@ -31,8 +32,9 @@
     }
 
     &__text{
-        z-index: var(--z-index-3);
+        @include flexbox();
         position: relative;
+        z-index: var(--z-index-3);
     }
 
     &__title{
@@ -57,8 +59,19 @@
         transform: scale(.8);
         z-index: var(--z-index-1);
         pointer-events: none;
-        opacity: .4;
+        opacity: .3;
+        animation: 60s identifier linear infinite;
     }
+
+    // @keyframes identifier {
+    //     0%{
+    //         transform: rotate(0deg) scale(.8);
+    //     }
+
+    //     100%{
+    //         transform: rotate(-360deg) scale(.8);
+    //     }
+    // }
 
     &__options{
         @include flexbox(
@@ -76,6 +89,9 @@
             );
 
             border: 2px solid var(--secondary-color);
+            background-color: var(--color-background);
+            outline: 6px solid var(--color-background);
+            outline-offset: 0px;
             border-radius: 5px;
             padding: 3px 10px;
             text-decoration: none;
@@ -87,4 +103,176 @@
         }
     }
 
+   
+}
+
+@media (max-width: 399px) {
+
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+
+    .recommendations{
+        
+        &__container {
+            gap: 30px;
+        }
+
+        &__logo {
+            width: 260px;
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .3rem)
+            );
+
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        &__decoration {
+            transform: scale(.7);
+        }
+
+        &__options {
+            width: 70%;
+            gap: 20px 20px;
+            margin-top: 20px;
+
+            a{
+                @include text-style(
+                    $size: var(--font-size-regular)
+                );
+
+                border: 2px solid var(--secondary-color);
+                padding: 5px 20px;
+            }
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .recommendations {
+
+        &__container {
+            gap: 30px;
+        }
+
+        &__logo {
+            width: 290px;
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .4rem)
+            );
+
+            margin-bottom: 40px;
+        }
+
+        &__subtitle {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .3rem)
+            );
+        }
+
+        &__options {
+            gap: 20px 40px;
+            margin-top: 20px;
+
+            a{
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .3rem)
+                );
+
+                border: 3px solid var(--secondary-color);
+                padding: 7px 30px;
+            }
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .recommendations {
+
+        &__container {
+            gap: 30px;
+        }
+
+        &__logo {
+            width: 290px;
+        }
+
+        &__title {
+            @include text-style($size: calc(var(--font-size-medium)));
+
+            margin-bottom: 40px;
+        }
+
+        &__subtitle {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem)
+            );
+
+            font-weight: 400;
+        }
+
+        &__options {
+            width: 60%;
+            gap: 20px 40px;
+            margin-top: 20px;
+
+            a {
+                @include text-style($size: calc(var(--font-size-regular)));
+
+                border: 3px solid var(--secondary-color);
+                padding: 7px 30px;
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .recommendations {
+
+        margin: 150px 0px;
+
+        &__container {
+            gap: 30px;
+        }
+
+        &__logo {
+            width: 290px;
+        }
+
+        &__title {
+            @include text-style($size: calc(var(--font-size-medium)));
+
+            margin-bottom: 40px;
+        }
+
+        &__subtitle {
+            @include text-style($size: calc(var(--font-size-regular) + .2rem));
+
+            font-weight: 500;
+        }
+
+        &__options {
+            width: 40%;
+            gap: 20px 40px;
+            margin-top: 20px;
+
+            a {
+                @include text-style($size: calc(var(--font-size-regular)));
+
+                border: 3px solid var(--secondary-color);
+                padding: 7px 30px;
+            }
+        }
+    }
 }
