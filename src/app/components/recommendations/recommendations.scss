@@ -240,10 +240,9 @@
 @media (min-width: 1920px) {
     .recommendations {
 
-        margin: 150px 0px;
-
         &__container {
             gap: 30px;
+            margin: 150px 0px;
         }
 
         &__logo {
