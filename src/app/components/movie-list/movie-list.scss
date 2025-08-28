@@ -165,7 +165,7 @@
 
     .movie-list{
         &__category {
-            @include text-style($size: calc(var(--font-size-big) + 1rem));
+            @include text-style($size: calc(var(--font-size-big) + .5rem));
         }
 
         &__card {
@@ -190,7 +190,7 @@
         &__title {
             @include text-style(
                 $family: ('Poppins', sans-serif),
-                $size: calc(var(--font-size-regular) + .5rem)
+                $size: calc(var(--font-size-regular) + .3rem)
             );
         }
 
@@ -219,7 +219,7 @@
 @media (min-width: 1024px) {
     .movie-list {
         &__category {
-            @include text-style($size: calc(var(--font-size-big) + .2rem));
+            @include text-style($size: calc(var(--font-size-big)));
         }
     }
 }
@@ -255,7 +255,7 @@
         &__title {
             @include text-style(
                 $family: ('Poppins', sans-serif),
-                $size: calc(var(--font-size-regular) + .3rem)
+                $size: calc(var(--font-size-regular) + .2rem)
             );
         }
 
