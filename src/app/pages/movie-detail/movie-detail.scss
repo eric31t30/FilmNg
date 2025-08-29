@@ -3,6 +3,8 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+@use '../../styles/movie-details.responsive' as responsive;
+
 
 $loader-animation: loader .7s linear alternate infinite;
 
@@ -34,7 +36,7 @@ $loader-animation: loader .7s linear alternate infinite;
         left: 0;
         width: 100%;
         height: 60%;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) , var(--color-background) );
         z-index: var(--z-index-1);
     }
 
@@ -67,6 +69,7 @@ $loader-animation: loader .7s linear alternate infinite;
     &__poster{
         width: 185px;
         object-fit: cover;
+        position: relative;
         z-index: var(--z-index-2);
         border-radius: 10px;
     }
@@ -86,7 +89,15 @@ $loader-animation: loader .7s linear alternate infinite;
         );
         
         text-align: start;
-        line-height: 30px;
+    }
+
+    &__media-info{
+        @include flexbox(
+            $align: start,
+            $direction: column
+        );
+
+        gap: 20px;
     }
     
     &__date {
@@ -110,8 +121,7 @@ $loader-animation: loader .7s linear alternate infinite;
         font-weight: 700;
         border-radius: 50%;
         width: 70px;
-        height: 70px;
-        
+        height: 70px;  
     }
 
     &__overview-section{
@@ -158,16 +168,6 @@ $loader-animation: loader .7s linear alternate infinite;
         gap: 20px;
     }
 
-    &__sinopsis, &__no-sinopsis{
-        @include text-style(
-            $size: calc(var(--font-size-regular) + .1rem),
-            $color: rgba(255, 255, 255, .8)
-        );
-
-        font-weight: 300;
-        line-height: 22px;
-    }
-
     &__sinopsis-title,
     &__trailer-title,
     &__cast-title,
@@ -175,6 +175,16 @@ $loader-animation: loader .7s linear alternate infinite;
     &__watch-title {
         @include text-style($size: calc(var(--font-size-medium) + .2rem));
     }
+
+    &__sinopsis, &__no-sinopsis{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: rgba(255, 255, 255, .8)
+        );
+        
+        font-weight: 300;
+    }
+
 
     &__director, &__writer{
         @include text-style(
@@ -186,7 +196,7 @@ $loader-animation: loader .7s linear alternate infinite;
 
         span{
             @include text-style(
-                $size: calc(var(--font-size-regular)),
+                $size: var(--font-size-regular),
                 $color: rgb(75, 201, 230)
             );
         }
@@ -240,13 +250,14 @@ $loader-animation: loader .7s linear alternate infinite;
         width: 100%;
         z-index: var(--z-index-2);
         gap: 30px;
-
     }
 
     &__cast-container {
         position: relative;
         width: 100%;
         z-index: var(--z-index-3);
+        display: flex;
+        align-items: stretch;
     }
 
     &__cast-slide{
@@ -255,16 +266,17 @@ $loader-animation: loader .7s linear alternate infinite;
             $align: center
         );
 
-        position: relative;
         width: 200px;
-        height: 300px;
-        background-color: rgb(18, 34, 56, .5);
-        padding: 20px 20px;
+        min-height: 300px;
+        margin-right: 20px;
+        background-color: rgba(18, 34, 56, .5);
+        padding: 20px;
         flex-shrink: 0;
         overflow: hidden;
         z-index: var(--z-index-4);
-        gap: 20px;
+        gap: 10px;
         border-radius: 20px;
+        cursor: pointer;
     }
 
     &__actor-image {
@@ -290,8 +302,6 @@ $loader-animation: loader .7s linear alternate infinite;
             $size: calc(var(--font-size-regular) + .3rem),
             $color: rgb(75, 201, 230)
         );
-
-        line-height: 1;
     }
 
     &__actor-name {
@@ -300,7 +310,6 @@ $loader-animation: loader .7s linear alternate infinite;
         );
 
         opacity: .8;
-        line-height: 1;
     }
 
     &__details{
@@ -312,14 +321,14 @@ $loader-animation: loader .7s linear alternate infinite;
         gap: 30px;
     }
 
-    &__details-container{
-        
-        @include flexbox();
-
-        width: 100%;
+    &__details-container {
+        display: grid;
+        grid-template-columns: 1fr;
         gap: 30px;
-    
-        p{
+        width: 100%;
+        align-items: stretch;
+
+        p {
             @include text-style(
                 $size: calc(var(--font-size-regular) + .1rem)
             );
@@ -329,34 +338,44 @@ $loader-animation: loader .7s linear alternate infinite;
     &__details-info,
     &__details-finances,
     &__details-rating,
-    &__details-production{
-        
+    &__details-production {
+
         @include flexbox(
-            $justify: space-evenly,
+            $justify: space-evenly, 
             $align: start
         );
 
-        width: 100%;
-        height: 250px;
-        gap: 15px;
+        min-height: 250px;
+        height: 100%;
         border: 2px solid rgba(255, 255, 255, .3);
         background: var(--bg-contrast);
         border-radius: 10px;
-        padding: 20px;
+        padding: 20px 20px;
+        gap: 20px;
     }
+
+    &__details-rating,
+    &__details-production {
+        @include flexbox(
+            $justify: space-evenly,
+        );
+    }
+
 
     &__sub-title{
         @include flexbox(
             $align: start,
             $direction: row
         );
-        
-        @include text-style(
-            $size: calc(var(--font-size-regular) + .4rem)
-        );
 
         gap: 6px;
         margin-bottom: 10px;
+
+        h3 {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .6rem)
+            );
+        }
     }
 
     &__details-icon{
@@ -364,9 +383,6 @@ $loader-animation: loader .7s linear alternate infinite;
         @include icon-size(
             $size: calc(var(--font-size-regular) + .7rem)
         );
-
-        position: relative;
-        top: -4px;
     }
 
     &__details-info{
@@ -407,12 +423,6 @@ $loader-animation: loader .7s linear alternate infinite;
     }
 
     &__details-rating{
-
-        @include flexbox(
-            $justify: space-evenly,
-            $align: center
-        );
-
         mat-icon {
             color: rgb(237, 221, 45);
         }
@@ -446,7 +456,7 @@ $loader-animation: loader .7s linear alternate infinite;
 
         width: 80%;
         border-radius: 10px;
-        background: #555b62;;
+        background: #555b62;
 
         span{
             background-color: rgb(237, 221, 45);
@@ -657,6 +667,12 @@ $loader-animation: loader .7s linear alternate infinite;
         animation: $loader-animation;
     }
 
+    //aparece en 1024px
+
+    &__genres-media--desktop {
+        display: none
+    }
+
 }
 
 @keyframes loader {
@@ -668,3 +684,6 @@ $loader-animation: loader .7s linear alternate infinite;
         background-color: rgb(5, 15, 28);
     }
 }
+
+
+@include responsive.movie-detail-responsive;

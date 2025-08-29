@@ -39,7 +39,7 @@
                     @if (movie().backdrop_path) {
                         <img
                             class="movie-detail__banner"
-                            [src]="'https://image.tmdb.org/t/p/w1280' + movie().backdrop_path"
+                            [src]="'https://image.tmdb.org/t/p/original' + movie().backdrop_path"
                             [alt]="movie().title || 'Póster de la película'"
                         />
                         <div class="movie-detail__gradient"></div>
@@ -60,7 +60,7 @@
                             @if (movie().poster_path) {
                               <img
                                 class="movie-detail__poster"
-                                [src]="'https://image.tmdb.org/t/p/w500' + movie().poster_path"
+                                [src]="'https://image.tmdb.org/t/p/original' + movie().poster_path"
                                 [alt]="movie().title || 'Póster de la película'"
                               />
                             } @else {
@@ -72,19 +72,29 @@
                         </div>
                     
                         <div class="movie-detail__info">
-                          <h1 class="movie-detail__title">
-                            {{ movie().title || 'Título no disponible' }}
-                          </h1>
-                      
-                          <p class="movie-detail__date">
-                            {{ movie().release_date.split('-')[0] }} • {{ movie().runtime | runtimeFormat }}
-                          </p>
+                            <h1 class="movie-detail__title">
+                              {{ movie().title || 'Título no disponible' }}
+                            </h1>
+                          
+                            <div class="movie-detail__media-info">
+                                <p class="movie-detail__date">
+                                  {{ movie().release_date.split('-')[0] }} • {{ movie().runtime | runtimeFormat }}
+                                </p>
 
-                          @if (movie().vote_average) {
-                            <p class="movie-detail__rating">
-                                <span>{{ movie().vote_average.toFixed(1) }}%</span>
-                            </p>
-                          }
+                                @if (movie().vote_average) {
+                                  <p class="movie-detail__rating">
+                                      <span>{{ movie().vote_average.toFixed(1) }}</span>
+                                  </p>
+                                }
+                            </div>
+
+                            @if (hasItems(movie()?.genres)) {
+                                <ul class="movie-detail__genres movie-detail__genres-media--desktop">
+                                    @for (genre of movie().genres; track genre.id) {
+                                        <li class="movie-detail__genre" [routerLink]="['/genres', genre.id]">{{ genre.name }}</li>
+                                    }
+                                </ul>
+                            }
                         </div>
                     
                     </header>
@@ -92,7 +102,7 @@
                     <section class="movie-detail__overview-section">
 
                         @if (hasItems(movie()?.genres)) {
-                            <ul class="movie-detail__genres">
+                            <ul class="movie-detail__genres movie-detail__genres-media--mobile">
                                 @for (genre of movie().genres; track genre.id) {
                                     <li class="movie-detail__genre" [routerLink]="['/genres', genre.id]">{{ genre.name }}</li>
                                 }
@@ -142,9 +152,10 @@
                                     [playerVars]="{
                                       controls: 1,
                                       rel: 0,
-                                      modestbranding: 1
+                                      modestbranding: 1,
+                                      fs: 1, 
+                                      playsinline: 0
                                     }">
-
                                 </youtube-player>
                                 <div class="movie-detail__trailer-placeholder"></div>
                             }@else{
@@ -162,7 +173,6 @@
 
                             <swiper-container class="movie-detail__cast-container"
                                 slides-per-view="auto"
-                                space-between="20"
                             >
                                 @for (actor of movieCast(); track $index) {
 
@@ -191,7 +201,7 @@
 
                             <div class="movie-detail__details-info">
                                 <div class="movie-detail__sub-title">
-                                     <mat-icon class="movie-detail__details-icon">date_range</mat-icon>
+                                    <mat-icon class="movie-detail__details-icon">date_range</mat-icon>
                                     <h3>Información General</h3>
                                 </div>
 
@@ -208,7 +218,10 @@
                                 </div>
                                 @if (movie().homepage) {
                                     <div class="movie-detail__details-separator">
-                                        <P>Sitio web:</P><a class="movie-detail__side-info" href="{{ movie().homepage }}" target="_blank" rel="noopener noreferrer">{{ movie().title}}</a>
+                                        <P>Sitio web:</P>
+                                        <a class="movie-detail__side-info movie-detail__url-page" 
+                                        href="{{ movie().homepage }}" target="_blank" 
+                                        rel="noopener noreferrer">{{ movie().title}}</a>
                                     </div>
                                 }
                             </div>
@@ -248,7 +261,7 @@
 
                                 @if (movie().vote_average) {
                                     <div class="movie-detail__rating-container">
-                                        <p>{{ movie().vote_average.toFixed(1) }}</p>
+                                        <p class="movie-detail__rating-rate">{{ movie().vote_average.toFixed(1) }}</p>
                                         <span> de 10</span>
                                     </div>
                                     <p>Total de votos: <span>{{ movie().vote_count }}</span></p>

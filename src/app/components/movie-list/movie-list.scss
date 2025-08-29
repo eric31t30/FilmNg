@@ -221,6 +221,33 @@
         &__category {
             @include text-style($size: calc(var(--font-size-big)));
         }
+
+        &__title {
+            @include text-style(
+                $family: ('Poppins', sans-serif),
+                $size: calc(var(--font-size-regular) + .9rem)
+            );
+        }
+
+        &__date {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .5rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+
+        &__rating {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .5rem),
+            );
+        }
+
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .5rem),
+                $color: rgba(255, 255, 255, .6)
+            );
+        }
     }
 }
 
