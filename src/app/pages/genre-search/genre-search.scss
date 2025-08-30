@@ -233,7 +233,6 @@
             @include text-style($size: calc(var(--font-size-medium) + .3rem),
             );
         }
-
     }
 }
 
@@ -289,7 +288,6 @@
             @include text-style($size: calc(var(--font-size-medium) - .2rem),
             );
         }
-
     }
 }
 
