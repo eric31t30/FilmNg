@@ -94,7 +94,7 @@
 
 @media (min-width: 1024px) {
     .results {
-        padding: 220px 50px;
+        padding: 180px 50px;
 
         &__title {
             @include text-style(
@@ -152,16 +152,6 @@
     .results {
         padding: 150px 100px;
 
-        &__title {
-            @include text-style($size: calc(var(--font-size-medium) + .1rem),
-            );
-        }
-
-        &__search {
-            @include text-style($size: calc(var(--font-size-medium) + .1rem),
-                $color: var(--primary-color));
-        }
-
         &__none {
             gap: 70px;
             margin-top: 150px;
@@ -169,7 +159,8 @@
         }
 
         &__none-text {
-            @include text-style($size: calc(var(--font-size-medium) - .2rem),
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem),
             );
         }
     }
