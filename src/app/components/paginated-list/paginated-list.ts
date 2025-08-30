@@ -42,17 +42,17 @@ export class PaginatedList{
     } else {
       pages.push(1);
 
-      if (this.currentPage > 3) {
+      if (this.currentPage > 4) {
         pages.push('...');
       }
 
-      const start = Math.max(2, this.currentPage - 1);
-      const end = Math.min(this.totalPages - 1, this.currentPage + 1);
+      const start = Math.max(2, this.currentPage - 2);
+      const end = Math.min(this.totalPages - 1, this.currentPage + 2);
       for (let i = start; i <= end; i++) {
         pages.push(i); // i = 8 entonces start = 7 y end = 9 se hace push de [7,8,9] por el for
       }
 
-      if (this.currentPage < this.totalPages - 2) {
+      if (this.currentPage < this.totalPages - 3) {
         pages.push('...');
       }
 

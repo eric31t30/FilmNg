@@ -119,7 +119,7 @@
 
 @media (min-width: 1280px) {
     .results {
-        padding: 180px 50px;
+        padding: 150px 50px;
     
         &__title {
             @include text-style(
@@ -150,8 +150,7 @@
 
 @media (min-width: 1920px) {
     .results {
-        padding: 200px 100px;
-        padding-bottom: 150px;
+        padding: 150px 100px;
 
         &__title {
             @include text-style($size: calc(var(--font-size-medium) + .1rem),
