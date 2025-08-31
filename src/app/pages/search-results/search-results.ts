@@ -40,9 +40,18 @@ export class SearchResults implements OnInit{
       this.search = this.route.snapshot.queryParamMap.get('q') || '';
       this.loading.set(false)
     });
+
+    this.getRange(2)
   }
 
   onPageChange(page: number) {
     this.router.navigate(['/search/page', page], { queryParams: { q: this.search } });
+  }
+
+  getRange(n: number) {
+    const array = Array.from({ length: n });
+    console.log(array.length.toString());
+    
+    return array.length.toString();
   }
 }

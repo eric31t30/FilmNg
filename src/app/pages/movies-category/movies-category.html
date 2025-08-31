@@ -22,7 +22,7 @@
 
 
     @if(loading()){
-        <app-skeleton-list [count]="6"></app-skeleton-list>
+        <app-skeleton-list [count]="20"></app-skeleton-list>
     }@else if(list().length > 0){
         <app-paginated-list 
             [list]="list()"
