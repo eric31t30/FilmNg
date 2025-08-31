@@ -1,0 +1,268 @@
+@use '../../styles/flexbox' as *;
+@use '../../styles/typography' as *;
+@use '../../styles/z-index' as *;
+
+:host {
+    display: block;
+    background-color: var(--color-background);
+    color: var(--text-light);
+}
+
+$loader-animation: loader .5s linear alternate infinite;
+
+.movie-loader {
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 0px 20px;
+    background-color: rgb(2, 6, 12);
+    z-index: var(--z-index-3);
+    padding-bottom: 80px;
+
+    &__hero {
+        @include flexbox(
+            $justify: end,
+            $align: start
+        );
+
+        width: 100%;
+        height: 500px;
+        padding-bottom: 40px;
+    }
+
+    &__text-container {
+        @include flexbox(
+            $align: start
+        );
+
+        width: 100%;
+        gap: 10px;
+    }
+
+    &__text,
+    &__text--large {
+        background-color: rgb(4, 11, 21);
+        height: 20px;
+        width: 200px;
+        border-radius: 5px;
+        animation: $loader-animation;
+    }
+
+    &__text--large {
+        width: 300px;
+    }
+
+    &__slider-container {
+        @include flexbox();
+
+        width: 100%;
+        gap: 60px;
+    }
+
+    &__slider {
+        @include flexbox(
+            $align: flex-start
+        );
+
+        width: 100%;
+        gap: 20px;
+
+    }
+
+    &__slides {
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+        width: 100%;
+    }
+
+    &__slide {
+        width: 170px;
+        height: 260px;
+        border-radius: 10px;
+        background-color: rgb(4, 11, 21);
+        animation: $loader-animation;
+
+        display: none;
+        &:nth-child(-n+2) {
+            display: flex;
+        }
+    }
+
+}
+
+@keyframes loader {
+    0% {
+        background-color: rgb(4, 11, 21);
+    }
+
+    100% {
+        background-color: rgb(5, 15, 28);
+    }
+}
+
+@media (min-width: 700px) {
+    .movie-loader {
+        gap: 40px;
+        padding: 0px 40px;
+        padding-bottom: 80px;
+
+        &__hero {
+            height: 1000px;
+            padding-bottom: 120px;
+        }
+    
+        &__text-container {
+            gap: 20px;
+        }
+    
+        &__text,
+        &__text--large {
+            height: 30px;
+            width: 300px;
+        }
+
+        &__text--large {
+            width: 500px;
+        }
+
+        &__slide {
+            width: 260px;
+            height: 400px;
+        }
+    }
+
+}
+
+@media (min-width: 1024px) {
+    .movie-loader {
+        gap: 40px;
+        padding: 0px 40px;
+        padding-bottom: 80px;
+
+        &__hero {
+            height: 980px;
+            padding-bottom: 120px;
+        }
+
+        &__text-container {
+            @include flexbox(
+                $align: start
+            );
+
+            width: 100%;
+            gap: 40px;
+        }
+
+        &__image{
+            width: 200px;
+            height: 300px;
+            background-color: rgb(4, 11, 21);
+            border-radius: 5px;
+            animation: $loader-animation;
+            margin-bottom: 20px;
+        }
+
+        &__text,
+        &__text--large {
+            height: 30px;
+            width: 300px;
+        }
+
+        &__text--large {
+            width: 500px;
+        }
+
+        &__slider-container {
+            gap: 160px;
+        }
+
+        &__slider {
+            gap: 60px;
+        }
+
+        &__slide {
+ 
+            &:nth-child(-n+3) {
+                display: flex;
+            }
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .movie-loader {
+        padding: 0px 60px;
+        padding-bottom: 80px;
+
+        &__hero {
+            height: 800px;
+            padding-bottom: 120px;
+        }
+
+        &__text-container {
+            gap: 20px;
+        }
+
+        &__image {
+            width: 170px;
+            height: 250px;
+        }
+
+        &__slider-container {
+            gap: 100px;
+        }
+        
+        &__slider {
+            gap: 40px;
+        }
+
+        &__slide {
+            width: 200px;
+            height: 320px;
+
+            display: none;
+
+            &:nth-child(-n+5) {
+                display: flex;
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .movie-loader {
+        gap: 40px;
+        padding: 0px 40px;
+        padding-bottom: 80px;
+
+        &__hero {
+            height: 850px;
+            padding-bottom: 120px;
+        }
+
+        &__text-container {
+            gap: 30px;
+        }
+
+        &__image {
+            width: 180px;
+            height: 260px;
+            border-radius: 10px;
+        }
+
+        &__slider {
+            gap: 40px;
+        }
+
+        &__slide {
+
+            &:nth-child(-n+7) {
+                display: flex;
+            }
+        }
+    }
+}

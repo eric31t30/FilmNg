@@ -2,6 +2,7 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+@use '../../styles/image' as *;
 
 
 .top{
@@ -21,6 +22,7 @@
         position: relative;
         width: auto;
         height: 300px;
+        margin-right: 50px;
 
         //hover
         &:hover{
@@ -79,7 +81,6 @@
         left: -25px;
     }
 
-
     &__poster{
 
         position: relative;
@@ -89,11 +90,128 @@
         z-index: var(--z-index-3);
        
         img{
-            width: 200px;
+            width: $img-400;
             height: 100%;
             object-fit: cover;
             border-radius: 10px;
             transition: all .5s ease;
         }
     }
+}
+
+@media (max-width: 399px) {
+
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+    .top{
+
+        &__card {
+            height: 400px;
+            margin-right: 70px;
+        }
+
+        &__num {
+            left: 20px;
+            width: 80px;
+        }
+
+        &__num-top {
+            @include text-style(
+                $family: var(--third-font),
+                $size: 14rem,
+            );
+
+            color: transparent;
+            -webkit-text-stroke: 2px white;
+        }
+
+        &__poster {
+    
+            height: 400px;
+
+            img {
+                width: $img-700;
+                height: 100%;
+            }
+        }
+    }
+}
+    
+
+
+@media (min-width: 1024px) {
+    .top {
+    
+        &__card {
+            height: 400px;
+            margin-right: 50px;
+        }
+    
+        &__num {
+            left: 20px;
+            width: 80px;
+        }
+    
+        &__num-top {
+            @include text-style($family: var(--third-font),
+                $size: 14rem,
+            );
+    
+            color: transparent;
+            -webkit-text-stroke: 2px white;
+        }
+    
+        &__poster {
+    
+            height: 400px;
+    
+            img {
+                width: $img-700;
+                height: 100%;
+            }
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .top {
+
+        &__card {
+            height: 320px;
+            margin-right: 50px;
+        }
+
+        &__num {
+            left: 20px;
+            width: 80px;
+        }
+
+        &__num-top {
+            @include text-style($family: var(--third-font),
+                $size: 14rem,
+            );
+
+            color: transparent;
+            -webkit-text-stroke: 2px white;
+        }
+
+        &__poster {
+
+            height: 320px;
+
+            img {
+                width: $img-1280;
+                height: 100%;
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+
 }

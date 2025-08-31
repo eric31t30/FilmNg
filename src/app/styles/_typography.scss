@@ -14,10 +14,11 @@
 $primary-font: 'Baloo Thambi 2', system-ui, sans-serif;
 $secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
 
-@mixin text-style($family: var(--primary-font), $size, $color: var(--color-text)) {
+@mixin text-style($family: var(--primary-font), $size, $color: var(--color-text), $line: 1) {
     font-family: $family;
     font-size: $size;
     color: $color;
+    line-height: $line;
 }
 
 @mixin gradient-text($from: var(--primary-color), $to: var(--secondary-color), $height: 1) {

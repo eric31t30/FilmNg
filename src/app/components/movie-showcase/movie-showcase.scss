@@ -15,16 +15,21 @@
 
         overflow: hidden;
         border-radius: 20px;
+        height: 600px;
+
+        &:active{
+            cursor: grabbing
+        }
     }
 
     &__wrapper{
         @include flexbox();
         width: 100%;
-        height: 600px;
+        height: 100%;
 
         //hover
         &:hover {
-            .showcase__backdrop-image {
+            .showcase__backdrop {
                 filter: brightness(.2);
             }
     
@@ -44,19 +49,22 @@
         }
     }
 
-    &__backdrop{
+    &__backdrop-container{
         position: absolute;
         left: 0px;
         top: 0px;
         z-index: var(--z-index-1);
+        width: 100%;
+        height: 100%;
     }
 
-    &__backdrop-image{
+    &__backdrop{
         width: 100%;
-        height: 600px;
+        height: 100%;
         object-fit: cover;
         transition: all .5s ease;
         filter: brightness(.9);
+        object-position: center top;
     }
 
     &__gradient{
@@ -178,7 +186,7 @@
         cursor: pointer;
         pointer-events: none;
 
-        animation: 2s linear forwards;
+        animation: 1.2s linear forwards;
 
         @keyframes visible {
             0%{
@@ -203,5 +211,364 @@
             $size: var(--font-size-medium),
             $color: black
         );
+    }
+}
+
+swiper-container::part(pagination) {
+    bottom: 20px;
+}
+
+swiper-container::part(bullet),
+swiper-container::part(bullet-active) {
+    width: 15px;
+    height: 4px;
+    background-color: #ccc;
+    border-radius: 10px;
+    margin: 0 6px;
+    transition: all .5s ease;
+    cursor: pointer;
+    pointer-events: all;
+}
+
+swiper-container::part(bullet-active) {
+    width: 25px;
+    background-color: rgb(250, 250, 250);
+}
+
+@media (max-width: 399px) {
+
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+
+    .showcase{
+
+        margin-top: 100px;
+
+        &__swiper {
+            height: 750px;
+        }
+
+        &__info {
+            gap: 30px;
+            padding: 20px;
+        }
+
+        &__overview {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .8)
+            );
+    
+            width: 80%;
+            font-weight: 200;
+        
+        }
+
+        &__button {
+
+            padding: 7px 18px;
+            gap: 5px;
+
+            p {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .1rem),
+                    $color: black
+                );
+            }
+        }
+    }
+
+    swiper-container::part(bullet),
+    swiper-container::part(bullet-active) {
+        width: 18px;
+        height: 5px;
+        margin: 0 10px;
+    }
+
+    swiper-container::part(bullet-active) {
+        width: 28px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .showcase {
+
+        &__swiper {
+            height: 800px;
+        }
+
+        &__title-wrapper {
+
+            padding: 0px 40px;
+            gap: 30px;
+
+            h2 {
+                @include text-style(
+                    $family: var(--title-font),
+                    $size: calc(var(--font-size-big) + .2rem),
+                    $color: rgba(255, 255, 255, 1)
+                );
+            }
+
+            p {
+                @include text-style($size: calc(var(--font-size-regular) + .6rem),
+                    $color: rgba(255, 255, 255, .8)
+                );
+
+                font-weight: 300;
+            }
+        }
+
+        &__info {
+            padding: 20px 50px;
+            gap: 30px;
+            padding-bottom: 40px;
+
+            img {
+                width: 180px;
+                border-radius: 10px;
+            }
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .6rem),
+                $color: rgba(255, 255, 255, 1)
+            );
+        }
+
+        &__rate {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .3rem),
+                $color: rgba(255, 255, 255, 1)
+            );
+
+            font-weight: 500;
+            border: 2px solid rgba(255, 255, 255, .8);
+            padding: 5px 18px;
+            border-radius: 5px;
+        }
+
+        &__overview {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+
+            width: 70%;
+        }
+
+        &__button {
+
+            padding: 10px 18px;
+            gap: 10px;
+
+            p {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .3rem),
+                    $color: black
+                );
+
+                font-weight: 500;
+            }
+        }
+
+        &__icon-details {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) - .2rem),
+                $color: black
+            );
+        }
+    }
+    
+    swiper-container::part(bullet),
+    swiper-container::part(bullet-active) {
+        width: 18px;
+        height: 5px;
+        margin: 0 10px;
+    }
+
+    swiper-container::part(bullet-active) {
+        width: 28px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .showcase {
+
+        &__swiper {
+            height: 700px;
+        }
+
+        &__title-wrapper {
+
+            padding: 0px 40px;
+            gap: 30px;
+
+            h2 {
+                @include text-style(
+                    $family: var(--title-font),
+                    $size: calc(var(--font-size-medium) + .4rem),
+                    $color: rgba(255, 255, 255, 1)
+                );
+            }
+
+            p {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .2rem),
+                    $color: rgba(255, 255, 255, .8)
+                );
+            }
+        }
+
+        &__info {
+            padding: 20px 50px;
+            gap: 30px;
+            padding-bottom: 40px;
+
+            img {
+                width: 180px;
+            }
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .1rem),
+                $color: rgba(255, 255, 255, 1)
+            );
+        }
+
+        &__rate {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, 1)
+            );
+
+            font-weight: 500;
+            padding: 5px 18px;
+            border-radius: 5px;
+        }
+
+        &__overview {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgba(255, 255, 255, .9)
+            );
+
+            width: 60%;
+        }
+
+        &__button {
+
+            padding: 6px 18px;
+            gap: 10px;
+
+            p {
+                @include text-style(
+                    $size: calc(var(--font-size-regular)),
+                    $color: black
+                );
+            }
+        }
+
+        &__icon-details {
+            @include icon-size(
+                $size: calc(var(--font-size-medium)),
+                $color: black
+            );
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .showcase {
+
+        &__swiper {
+            height: 700px;
+        }
+
+        &__title-wrapper {
+
+            padding: 0px 40px;
+            gap: 30px;
+
+            h2 {
+                @include text-style(
+                    $family: var(--title-font),
+                    $size: calc(var(--font-size-medium) + .4rem),
+                    $color: rgba(255, 255, 255, 1)
+                );
+            }
+
+            p {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .2rem),
+                    $color: rgba(255, 255, 255, .8)
+                );
+            }
+        }
+
+        &__info {
+            padding: 20px 50px;
+            gap: 30px;
+            padding-bottom: 40px;
+
+            img {
+                width: 180px;
+            }
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem),
+                $color: rgba(255, 255, 255, 1)
+            );
+        }
+
+        &__rate {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+                $color: rgba(255, 255, 255, 1)
+            );
+
+            font-weight: 500;
+            padding: 5px 18px;
+            border-radius: 5px;
+        }
+
+        &__overview {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .9)
+            );
+
+            width: 40%;
+            font-weight: 400;
+        }
+
+        &__button {
+
+            padding: 6px 18px;
+            gap: 10px;
+
+            p {
+                @include text-style(
+                    $size: calc(var(--font-size-regular)),
+                    $color: black
+                );
+            }
+        }
+
+        &__icon-details {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) - .2rem),
+                $color: black
+            );
+        }
     }
 }

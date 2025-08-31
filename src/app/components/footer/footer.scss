@@ -19,7 +19,6 @@
         
         width: 100%;
         gap: 40px;
-
     }
 
     &__logo-container{
@@ -36,7 +35,7 @@
             $size: var(--font-size-regular),
         );
 
-        line-height: 1;
+        text-align: center;
     }
 
     &__menu{
@@ -103,5 +102,173 @@
         background-color: transparent;
         z-index: var(--z-index-1);
         pointer-events: none;
+    }
+}
+
+@media (max-width: 399px) {
+    
+}
+
+@media (min-width: 400px) {
+    
+}
+
+@media (min-width: 700px) {
+    .footer {
+        padding: 60px 20px;
+        padding-top: 80px;
+
+        &__logo {
+            width: 200px;
+            height: auto;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer {
+        padding: 60px 20px;
+        padding-top: 80px;
+
+        &__logo {
+            width: 280px;
+            height: auto;
+        }
+        
+        &__slogan {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .3rem),
+            );
+        }
+
+        &__menu {
+
+            width: 50%;
+
+            li a {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .3rem),
+                );
+            }
+        }
+
+        &__copyright {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .8)
+            );
+            
+            margin-bottom: 10px;
+        }
+
+        &__tmdb {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .5)
+            );
+        }
+
+        &__deco {
+            left: -300px;
+            bottom: -100px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    
+    .footer {
+        padding: 40px 20px;
+        padding-top: 80px;
+
+        &__container {
+            gap: 50px;
+        }
+
+        &__logo {
+            width: 220px;
+            height: auto;
+        }
+
+        &__slogan {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+
+        &__menu {
+
+            width: 50%;
+
+            li a {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .2rem),
+                );
+            }
+        }
+
+        &__copyright {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .8)
+            );
+
+            margin-bottom: 10px;
+        }
+
+        &__tmdb {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .5)
+            );
+        }
+
+        &__deco {
+            left: -300px;
+            bottom: -100px;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .footer {
+        padding: 60px 20px;
+        padding-top: 80px;
+
+        &__container {
+            gap: 50px;
+        }
+
+        &__logo {
+            width: 220px;
+            height: auto;
+        }
+
+        &__slogan {
+            @include text-style($size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+
+        &__menu {
+
+            width: 50%;
+
+            li a {
+                @include text-style($size: calc(var(--font-size-regular) + .2rem),
+                );
+            }
+        }
+                 
+        &__copyright-container {
+            width: 95%;
+            border-top: 2px solid rgba(103, 135, 240, 0.2);
+            padding: 20px 0px;
+            padding-top: 30px;
+        }
+
+        &__deco {
+            left: -600px;
+            bottom: -100px;
+        }
     }
 }

@@ -1,6 +1,7 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/typography' as *;
 @use '../../styles/z-index' as *;
+@use '../../styles/placeholders/home-placeholder' as *;
 
 :host {
     display: block;
@@ -13,6 +14,10 @@ $loader-animation: loader .5s linear alternate infinite;
 app-movie-list,
 app-movie-showcase {
     padding: 0px 15px;
+}
+
+app-recommendations{
+    overflow: hidden;
 }
 
 .movie-catalog{
@@ -58,92 +63,82 @@ app-movie-showcase {
     }
 }
 
-.movie-loader{
 
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    background-color: rgb(2, 6, 12);
-    z-index: var(--z-index-3);
-    padding-bottom: 80px;
-
-    &__hero{
-        @include flexbox(
-            $justify: end,
-            $align: start
-        );
-        
-        width: 100%;
-        height: 500px;
-        padding-bottom: 40px;
+@media (min-width: 700px) {
+    app-movie-list,
+    app-movie-showcase {
+        padding: 0px 30px;
     }
 
-    &__text-container{
-        @include flexbox(
-            $align:start
-        );
+    .top-container {
+        padding: 70px 0px;
 
-        width: 100%;
-        padding: 0px 20px;
-        gap: 10px;
+        h2 {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .5rem)
+            );
+
+            margin-bottom: 50px;
+        }
+
+        &__text {
+            padding: 0px 40px;
+        }
     }
-
-    &__text,
-    &__text--large{
-        background-color: rgb(4, 11, 21);
-        height: 20px;
-        width: 200px;
-        border-radius: 5px;
-        animation: $loader-animation;
-    }
-
-    &__text--large {
-        width: 300px;
-    }
-
-    &__slider-container{
-        @include flexbox();
-
-        width: 100%;
-        gap: 60px;
-    }
-
-    &__slider{
-        @include flexbox(
-            $align: flex-start
-        );
-
-        width: 100%;
-        gap: 20px;
-        padding: 0px 20px;
-    }
-
-    &__slides{
-        @include flexbox(
-            $justify: space-between,
-            $direction: row
-        );
-
-        width: 100%;
-    }
-
-    &__slide{
-        width: 170px;
-        height: 260px;
-        border-radius: 10px;
-        background-color: rgb(4, 11, 21);
-        animation: $loader-animation;
-    }
-
 }
 
-@keyframes loader {
-    0% {
-        background-color: rgb(4, 11, 21);
+@media (min-width: 1024px) {
+    .top-container {
+        padding: 100px 0px;
+    
+        h2 {
+            @include text-style(
+                $size: calc(var(--font-size-big))
+            );
+    
+            margin-bottom: 80px;
+        }
+    
+        &__text {
+            padding: 0px 40px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .top-container {
+        padding: 70px 0px;
+
+        h2 {
+            @include text-style($size: calc(var(--font-size-medium) + .2rem));
+
+            margin-bottom: 50px;
+        }
+
+        &__text {
+            padding: 0px 40px;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    app-movie-list,
+    app-movie-showcase {
+        padding-left: 60px;
+        padding-right: 50px;
     }
 
-    100% {
-        background-color: rgb(5, 15, 28);
+    .top-container {
+        padding: 70px 0px;
+
+        h2 {
+            @include text-style($size: calc(var(--font-size-medium) + .2rem));
+
+            margin-bottom: 50px;
+        }
+
+        &__text {
+            padding: 0px 60px;
+        }
     }
 }

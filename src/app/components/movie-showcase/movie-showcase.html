@@ -5,19 +5,17 @@
             loop="false"
             pagination="true"
             pagination-clickable="true"
-            autoplay-delay="10000"
-            autoplay-disable-on-interaction="false"
-            effect="slide"
+            
             resistance-ratio="0"
         >
     
             @for (movie of movieList.slice(0, 10); track movie.id) {
                 <swiper-slide class="showcase__wrapper">
-                    <div class="showcase__backdrop">
+                    <div class="showcase__backdrop-container">
                        @if (movie.backdrop_path) {
                             <img
-                                class="showcase__backdrop-image"
-                                [src]="'https://image.tmdb.org/t/p/w1280' + movie.backdrop_path"
+                                class="showcase__backdrop"
+                                [src]="'https://image.tmdb.org/t/p/original' + movie.backdrop_path"
                                 [alt]="movie.title || 'Póster de la película'"
                             />
                         }@else {
@@ -68,8 +66,13 @@
                             }
                             @if(movie.overview){
                                 <p class="showcase__overview">
-                                    {{ movie.overview | truncate:150 }}
+                                    @if (windowWidth < 1280) {
+                                      {{ movie.overview | truncate:150 }}
+                                    } @else {
+                                      <p>{{ movie.overview | truncate:250 }}</p>
+                                    }
                                 </p>
+                                
                             }
                         </div>
 
