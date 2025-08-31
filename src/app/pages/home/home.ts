@@ -69,4 +69,8 @@ export class Home implements OnInit{
     });
   
   }
+
+  getRange(n: number) {
+    return Array.from({ length: n });
+  }
 }

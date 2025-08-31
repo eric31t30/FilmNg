@@ -1,6 +1,7 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/typography' as *;
 @use '../../styles/z-index' as *;
+@use '../../styles/placeholders/home-placeholder' as *;
 
 :host {
     display: block;
@@ -59,96 +60,6 @@ app-recommendations{
         object-fit: cover;
         pointer-events: none;
         opacity: .5;
-    }
-}
-
-.movie-loader{
-
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    background-color: rgb(2, 6, 12);
-    z-index: var(--z-index-3);
-    padding-bottom: 80px;
-
-    &__hero{
-        @include flexbox(
-            $justify: end,
-            $align: start
-        );
-        
-        width: 100%;
-        height: 500px;
-        padding-bottom: 40px;
-    }
-
-    &__text-container{
-        @include flexbox(
-            $align:start
-        );
-
-        width: 100%;
-        padding: 0px 20px;
-        gap: 10px;
-    }
-
-    &__text,
-    &__text--large{
-        background-color: rgb(4, 11, 21);
-        height: 20px;
-        width: 200px;
-        border-radius: 5px;
-        animation: $loader-animation;
-    }
-
-    &__text--large {
-        width: 300px;
-    }
-
-    &__slider-container{
-        @include flexbox();
-
-        width: 100%;
-        gap: 60px;
-    }
-
-    &__slider{
-        @include flexbox(
-            $align: flex-start
-        );
-
-        width: 100%;
-        gap: 20px;
-        padding: 0px 20px;
-    }
-
-    &__slides{
-        @include flexbox(
-            $justify: space-between,
-            $direction: row
-        );
-
-        width: 100%;
-    }
-
-    &__slide{
-        width: 170px;
-        height: 260px;
-        border-radius: 10px;
-        background-color: rgb(4, 11, 21);
-        animation: $loader-animation;
-    }
-
-}
-
-@keyframes loader {
-    0% {
-        background-color: rgb(4, 11, 21);
-    }
-
-    100% {
-        background-color: rgb(5, 15, 28);
     }
 }
 
