@@ -13,7 +13,6 @@ import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
 import { forkJoin } from 'rxjs';
 
-
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
@@ -62,31 +61,44 @@ export class MovieDetail implements OnInit{
       // Details
 
       this.movie.set(details);
+      console.log(details);
+      
 
       // Trailer
-      let trailer = details.videos.results.find((video: any) =>
+      let trailer = details.videos.results.filter((video: any) => 
         video.site === 'YouTube' &&
         video.type === 'Trailer' &&
         video.official === true
-      );
+      ).slice(0, 2);
+      
       if (!trailer) {
         trailer = details.videos.results.find((video: any) =>
           video.site === 'YouTube' && video.type === 'Trailer'
         );
       }
-      this.movieTrailer.set(trailer ? trailer.key : null);
 
+      const uniqueByPrefix = trailer.reduce((acc: any[], curr: any) => {
+        const prefix = curr.id.substring(0, 6);
+        if (!acc.some(t => t.id.substring(0, 6) === prefix)) {
+          acc.push(curr);
+        }
+        return acc;
+      }, []);
+
+      this.movieTrailer.set(uniqueByPrefix);
+      
       // Cast
       const cast = details.credits.cast
         .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
         .sort((a: any, b: any) => a.order - b.order)
-        .slice(0, 10)
+        .slice(0, 30)
         .map((c: any)=>({
           ...c,
           mainCharacter: c.character.split('/')[0].trim(),
           allCharacters: c.character.split('/').length
         }))
       this.movieCast.set(cast);
+      
     
       // Crew
       const director = details.credits.crew.find((p: any) => p.job === 'Director');

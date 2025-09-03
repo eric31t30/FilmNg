@@ -3,6 +3,7 @@
 @use '../../styles/flexbox' as *;
 @use '../../styles/z-index' as *;
 @use '../../styles/colors' as *;
+@use '../../styles/genres-color' as *;
 @use '../../styles/movie-details.responsive' as responsive;
 
 
@@ -16,18 +17,39 @@ $loader-animation: loader .7s linear alternate infinite;
     background: var(--color-background);
 
     &__hero{
+        @include flexbox(
+            $justify: flex-end,
+            $align: end
+        );
+
         position: relative;
-        @include flexbox();
         width: 100%;
-        height: 100%;
+        height: 90vh;
         overflow: hidden;
         z-index: var(--z-index-1);
+        padding-bottom: 20px;
+    }
+
+    &__banner-container{
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
     }
 
     &__banner{
-        width: 200%;
-        height: 200%;
-        object-fit: cover;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;      
+    }
+
+    &__top-space{
+        width: 100%;
+        height: 30px;
+        background-color: var(--color-background);
+        background: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
     }
 
     &__gradient{
@@ -35,9 +57,143 @@ $loader-animation: loader .7s linear alternate infinite;
         bottom: 0;
         left: 0;
         width: 100%;
-        height: 60%;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0) , var(--color-background) );
-        z-index: var(--z-index-1);
+        height: 80%;
+        background:
+            linear-gradient(to top,
+                rgba(6, 13, 23, 1) 0%,
+                rgba(6, 13, 23, 0.7) 30%,
+                rgba(6, 13, 23, 0.4) 60%,
+                rgba(6, 13, 23, 0) 100%
+            ),
+            linear-gradient(to right,
+                rgba(6, 13, 23, .6) 0%,
+                rgba(6, 13, 23, 0.3) 40%,
+                rgba(6, 13, 23, 0) 70%
+            );
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
+    }
+
+    &__overlay {
+        @include flexbox();
+        margin-top: 0px;
+        width: 100%;
+        gap: 20px;
+        z-index: var(--z-index-3);
+        padding: 0px 30px;
+    }
+
+    &__poster {
+        width: 185px;
+        object-fit: cover;
+        position: relative;
+        z-index: var(--z-index-2);
+        border-radius: 10px;
+    }
+
+    &__info {
+        @include flexbox();
+
+        gap: 20px;
+    }
+    
+    &__title {
+        @include text-style(
+            $family: var(--title-font),
+            $size: calc(var(--font-size-medium) + .4rem)
+        );
+        
+        text-align: center;
+    }
+
+    &__tagline{
+        @include text-style(
+            $size: var(--font-size-regular)
+        );
+        
+        text-align: center;
+    }
+
+    &__media-info {
+        @include flexbox(
+            $direction: row
+        );
+    
+        gap: 20px;
+    }
+
+    &__rating {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: var(--primary-color)
+        );
+        
+        border: 2px solid rgb(var(--primary-color-rgb) / .6);
+        padding: 5px 15px;
+        border-radius: 5px;
+        background-color: rgb(var(--primary-color-rgb) / .1);
+        backdrop-filter: blur(10px);
+        
+    }
+
+    &__date {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: rgba(255, 255, 255, .8)
+        );
+        font-weight: 500;
+    }
+
+    &__genres {
+        @include flexbox(
+            $direction: row
+        );
+
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 10px;
+        list-style: none;
+    }
+
+    &__genre {
+        @include text-style(
+            $size: calc(var(--font-size-regular) - .1rem),
+        );
+
+        border: 1px solid rgba(255, 255, 255, .5);
+        padding: 8px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all .3s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+    }
+    &__genres--overlay {
+        @include flexbox(
+            $direction: row
+        );
+    }
+    
+    &__genre--overlay {
+        background-color: rgba(0, 0, 0, .2);
+        backdrop-filter: blur(10px);
+    }
+    
+    &__genres--sinopsis {
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+            $direction: row
+        );
+    }
+
+    &__genre--sinopsis {
+        padding: 6px 12px;
+        border: 1px solid;
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
     }
 
     &__container{
@@ -51,140 +207,50 @@ $loader-animation: loader .7s linear alternate infinite;
 
         width: 100%;
         position: relative;
-        top: -100px;
         z-index: var(--z-index-4);
         padding: 0px 30px;
+        padding-top: 60px;
         gap: 50px;
     }
 
-    &__header{
-        @include flexbox(
-            $justify: space-evenly,
-            $direction: row
-        );
-        width: 100%;
-        gap: 20px;
-    }
-
-    &__poster{
-        width: 185px;
-        object-fit: cover;
-        position: relative;
-        z-index: var(--z-index-2);
-        border-radius: 10px;
-    }
-
-    &__info{
-        @include flexbox(
-            $align: start
-        );
-
-        gap: 20px;
-    }
-
-    &__title{
-        @include text-style(
-            $family: var(--title-font),
-            $size: calc(var(--font-size-medium) + .4rem)
-        );
-        
-        text-align: start;
-    }
-
-    &__media-info{
-        @include flexbox(
-            $align: start,
-            $direction: column
-        );
-
-        gap: 20px;
-    }
     
-    &__date {
-        @include text-style(
-            $size: calc(var(--font-size-regular) + .1rem),
-            $color: rgba(255, 255, 255, .8)
-        );
-        font-weight: 500;
-    }
-
-    &__rating {
-        
-        @include text-style(
-            $size: calc(var(--font-size-regular) + .1rem),
-        );
-        @include flexbox();
-
-
-        font-weight: 700;
-        border: 4px solid rgb(17, 204, 233);
-        font-weight: 700;
-        border-radius: 50%;
-        width: 70px;
-        height: 70px;  
-    }
-
-    &__overview-section{
-        @include flexbox();
-        gap: 40px;
-        width: 100%;
-    }
-
-    &__genres{
-        
-        @include flexbox(
-            $justify: flex-start,
-            $align: start,
-            $direction: row
-        );
-        
-        flex-wrap: wrap;
-        width: 100%;
-        gap: 10px;
-        list-style: none;
-    }
-
-    &__genre{
-        @include text-style(
-            $size: calc(var(--font-size-regular) + .1rem)
-        );
-        
-        background: var(--bg-contrast);
-        padding: 3px 10px;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: all .3s ease;
-
-        &:hover{
-            background: var(--secondary-color);
-        }   
-    }
-
     &__sinopsis-container{
         @include flexbox(
             $align: start
         );
         width: 100%;
-        gap: 20px;
+        gap: 40px;
     }
 
-    &__sinopsis-title,
-    &__trailer-title,
-    &__cast-title,
-    &__details-title,
-    &__watch-title {
-        @include text-style($size: calc(var(--font-size-medium) + .2rem));
+    &__info-title {
+        @include text-style($size: calc(var(--font-size-medium) + .4rem));
+        position: relative;
+        width: 100%;
+
+        &::after{
+            content: "";
+            position: absolute;
+            left: 0px;
+            bottom: -8px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(
+                to right, 
+                rgba(var(--primary-color-rgb) / .5), 
+                rgba(var(--primary-color-rgb) / .0)
+            );
+        }
     }
 
     &__sinopsis, &__no-sinopsis{
         @include text-style(
             $size: calc(var(--font-size-regular) + .1rem),
-            $color: rgba(255, 255, 255, .8)
+            $color: rgba(255, 255, 255, .8),
+            $line: 1.2
         );
         
         font-weight: 300;
     }
-
 
     &__director, &__writer{
         @include text-style(
@@ -219,7 +285,7 @@ $loader-animation: loader .7s linear alternate infinite;
         border-radius: 15px;
         overflow: hidden;
         aspect-ratio: 16 / 9;
-    }
+    }   
 
     &__trailer-empty{
         @include flexbox();
@@ -249,66 +315,73 @@ $loader-animation: loader .7s linear alternate infinite;
         position: relative;
         width: 100%;
         z-index: var(--z-index-2);
-        gap: 30px;
+        gap: 40px;
     }
 
     &__cast-container {
         position: relative;
         width: 100%;
-        z-index: var(--z-index-3);
-        display: flex;
-        align-items: stretch;
+        z-index: var(--z-index-3);   
     }
 
     &__cast-slide{
-        @include flexbox(
-            $justify: space-evenly,
-            $align: center
-        );
-
+        display: grid;
+        grid-template-rows: auto 1fr;
+        
         width: 200px;
-        min-height: 300px;
+        height: auto;
         margin-right: 20px;
         background-color: rgba(18, 34, 56, .5);
-        padding: 20px;
+        padding: 20px 30px;
         flex-shrink: 0;
         overflow: hidden;
         z-index: var(--z-index-4);
-        gap: 10px;
+        gap: 20px;
         border-radius: 20px;
         cursor: pointer;
     }
 
+    &__actor-image-container{
+        @include flexbox();
+        position: relative;
+    }
+
+    &__actor-portrait{
+        @include flexbox();
+        width: 100%;
+        height: auto;  
+    }
+
     &__actor-image {
-        width: 90%;
-        height: 60%;
-        border-radius: 20px;
+        position: relative;
+        width: 70%;
+        border-radius: 5px;
         object-fit: cover;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
     }
 
     &__actor-text{
-        @include flexbox(
-            $align: start
-        );
-
+        @include flexbox();
         width: 100%;
-        height: 40%;
         gap: 20px;
-        padding-left: 20px;
+        flex-grow: 1;
+        text-align: center;
     }
 
     &__actor-character {
         @include text-style(
-            $size: calc(var(--font-size-regular) + .3rem),
+            $size: calc(var(--font-size-regular) + .1rem),
             $color: rgb(75, 201, 230)
         );
+
+        text-align: center;
     }
 
     &__actor-name {
         @include text-style(
-            $size: calc(var(--font-size-regular) + .1rem)
+            $size: calc(var(--font-size-regular))
         );
-
         opacity: .8;
     }
 
@@ -318,7 +391,7 @@ $loader-animation: loader .7s linear alternate infinite;
         );
         
         width: 100%;
-        gap: 30px;
+        gap: 40px;
     }
 
     &__details-container {
@@ -350,17 +423,41 @@ $loader-animation: loader .7s linear alternate infinite;
         border: 2px solid rgba(255, 255, 255, .3);
         background: var(--bg-contrast);
         border-radius: 10px;
-        padding: 20px 20px;
+        padding: 40px 20px;
         gap: 20px;
     }
 
     &__details-rating,
     &__details-production {
+
         @include flexbox(
             $justify: space-evenly,
         );
+
+        .movie-detail__details-text{
+            @include flexbox(
+                $justify: space-between,
+            );
+        }
     }
 
+    &__details-production{
+        .movie-detail__details-text {
+            @include flexbox(
+                $justify: space-evenly,
+            );
+        }
+    }
+
+    &__details-text{
+        @include flexbox(
+            $justify: space-evenly,
+            $align: start
+        );
+
+        width: 100%;
+        height: 100%;
+    }
 
     &__sub-title{
         @include flexbox(
@@ -668,10 +765,6 @@ $loader-animation: loader .7s linear alternate infinite;
     }
 
     //aparece en 1024px
-
-    &__genres-media--desktop {
-        display: none
-    }
 
 }
 

@@ -236,11 +236,11 @@ $loader-animation: loader .5s linear alternate infinite;
 @media (min-width: 1920px) {
     .movie-loader {
         gap: 40px;
-        padding: 0px 40px;
+        padding: 0px 70px;
         padding-bottom: 80px;
 
         &__hero {
-            height: 850px;
+            height: 800px;
             padding-bottom: 120px;
         }
 
