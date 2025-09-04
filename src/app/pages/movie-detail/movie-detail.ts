@@ -5,6 +5,8 @@ import { CommonModule } from '@angular/common';
 import { ViewportScroller } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
+import { MovieDetailPlaceholder } from '../../shared/movie-detail-placeholder/movie-detail-placeholder';
+
 import { MovieList } from '../../components/movie-list/movie-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 
@@ -13,10 +15,11 @@ import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
 import { forkJoin } from 'rxjs';
 
+
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, MovieList, Placeholder, RuntimeFormatPipe, YouTubePlayer, MatIcon, RouterModule],
+  imports: [CommonModule, MovieList, Placeholder, RuntimeFormatPipe, YouTubePlayer, MatIcon, RouterModule, MovieDetailPlaceholder],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

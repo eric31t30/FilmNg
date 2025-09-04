@@ -1,37 +1,6 @@
 <section class="movie-detail">
     @if (loading()) {
-        <div class="movie-detail__loader"> 
-            <div class="movie-detail__loader-hero"> 
-                <div class="movie-detail__loader-poster-container"> 
-                    <div class="movie-detail__loader-poster"></div> 
-                
-                    <div class="movie-detail__loader-poster-info"> 
-                        <div class="movie-detail__poster-line"></div> 
-                        <div class="movie-detail__poster-line"></div> 
-                        <div class="movie-detail__poster-line"></div> 
-                        <div class="movie-detail__poster-circle"></div> 
-                    </div> 
-                </div> 
-            </div> 
-
-            <div class="movie-detail__loader-genres">
-                <div class="movie-detail__poster-line"></div>
-                <div class="movie-detail__poster-line"></div>
-                <div class="movie-detail__poster-line"></div>
-            </div>
-
-            <div class="movie-detail__loader-info">
-                <div class="movie-detail__poster-line"></div>
-                <div class="movie-detail__poster-line--large"></div>
-                <div class="movie-detail__poster-line--large"></div>
-                <div class="movie-detail__poster-line"></div>
-            </div>
-
-            <div class="movie-detail__loader-cards">
-                <div class="movie-detail__poster-line"></div>
-                <div class="movie-detail__loader-card"></div>
-            </div>
-        </div>
+        <app-movie-detail-placeholder></app-movie-detail-placeholder>
     }@else {
         @if (movie()) {
             <div class="movie-detail__container">
