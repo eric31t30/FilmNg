@@ -44,6 +44,8 @@ export class MovieDetail implements OnInit{
 
   loading = signal(true)
 
+  stars = signal<any | null>(null)
+
   requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
 
   loadMovie(id: number): void {
@@ -133,6 +135,12 @@ export class MovieDetail implements OnInit{
       this.loading.set(false);
 
       this.scroller.scrollToPosition([0, 0]);
+
+  
+      const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
+      this.stars.set(starsArr)
+      console.log(starsArr);
+      
     });
   }
 
