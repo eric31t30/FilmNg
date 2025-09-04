@@ -51,6 +51,8 @@ export class MovieDetail implements OnInit{
 
   requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
 
+  isHovered = false;
+
   loadMovie(id: number): void {
 
     this.loading.set(true);
@@ -173,4 +175,5 @@ export class MovieDetail implements OnInit{
     const img = event.target as HTMLImageElement;
     img.src = 'no-image.svg';
   }
+
 }

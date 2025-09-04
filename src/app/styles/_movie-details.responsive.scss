@@ -48,8 +48,25 @@
                 gap: 20px;
             }
 
+            &__action-buttons {
+                gap: 20px;
+            }
+
+            &__arrow-button {
+                padding: 7px;
+            }
+
+            &__action-icon {
+                @include icon-size($size: calc(var(--font-size-regular) + 1rem));
+            }
+
+            &__hide {
+                padding: 7px;
+            }
+
             &__information {
                 padding: 0px 50px;
+                padding-top: 80px;
                 gap: 70px;
             }
 
@@ -210,7 +227,7 @@
                     $justify: flex-start,
                     $direction: row
                 );
-                gap: 30px;
+                gap: 20px;
                 padding: 0px 60px;
                 transform: translateY(-100px);
             }
@@ -279,13 +296,41 @@
                 border-radius: 10px;
 
                 &:hover {
-                        transform: translateY(-6px);
+                    transform: translateY(-6px);
                 }
             }
 
             &__genre--sinopsis {
                 border: 2px solid;
                 border-radius: 12px;
+            }
+
+            &__action-buttons {
+                @include flexbox(
+                    $justify: flex-end,
+                    $align: end,
+                    $direction: row
+                );
+                
+                height: 100%;
+                flex: 1;
+            }
+
+            &__action-icon-button{
+                padding: 8px;
+            }
+
+            &__hide {
+                padding: 8px;
+            }
+
+            &__action-icon {
+                @include icon-size(
+                    $size: calc(var(--font-size-regular) + .8rem)
+                );
+
+                position: relative;
+                top: 1px;
             }
 
             &__information {
@@ -617,6 +662,18 @@
             &__genre--sinopsis {
                 border: 1px solid;
                 border-radius: 12px;
+            }
+
+            &__action-icon-button {
+                padding: 6px;
+            }
+
+            &__action-icon {
+                @include icon-size($size: calc(var(--font-size-regular) + .4rem));
+            }
+
+            &__hide {
+                padding: 6px;
             }
 
             &__information {
