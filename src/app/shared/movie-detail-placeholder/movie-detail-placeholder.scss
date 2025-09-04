@@ -1,0 +1,285 @@
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/colors' as *;
+@use '../../styles/image' as *;
+
+$loader-animation: loader .7s linear alternate infinite;
+
+.placeholder{
+
+    position: relative;
+    width: 100%;
+    padding: 0px 20px;
+    
+    &__loader {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        background-color: var(--color-background);
+        z-index: var(--z-index-3);
+    }
+
+    &__loader-hero {
+        @include flexbox(
+            $justify: end,
+            $align: start
+        );
+
+        width: 100%;
+        height: 700px;
+        padding-bottom: 40px;
+    }
+
+    &__loader-poster-container {
+        @include flexbox(
+            $justify: space-between,
+        );
+
+        width: 100%;
+        gap: 40px;
+    }
+
+    &__loader-poster {
+        width: 185px;
+        height: 285px;
+        background-color: rgb(8, 18, 31);
+        border-radius: 20px;
+        animation: $loader-animation;
+    }
+
+    &__loader-poster-info {
+        @include flexbox();
+
+        gap: 10px;
+    }
+
+    &__poster-line,
+    &__poster-line--large {
+        background-color: rgb(8, 18, 31);
+        height: 20px;
+        width: 100px;
+        border-radius: 5px;
+        animation: $loader-animation;
+    }
+
+    &__poster-line--large {
+        width: 300px;
+    }
+
+    &__loader-genres {
+        @include flexbox($justify: space-between,
+            $direction: row,
+        );
+
+        width: 100%;
+        gap: 20px;
+
+    }
+
+    &__loader-info {
+        @include flexbox($align: start);
+
+        width: 100%;
+        gap: 20px;
+
+    }
+
+    &__loader-cards {
+        @include flexbox(
+            $justify: space-between,
+            $align: start
+        );
+
+        gap: 20px;
+        margin-top: 40px;
+        width: 100%;
+
+    }
+
+    &__loader-card {
+        width: 100%;
+        height: 190px;
+        background-color: rgb(8, 18, 31);
+        border-radius: 20px;
+        animation: $loader-animation;
+    }
+}
+
+@keyframes loader {
+    0% {
+        background-color: rgb(8, 18, 31);
+    }
+
+    100% {
+        background-color: rgb(10, 23, 39);
+    }
+}
+
+@media (max-width: 399px) {
+    
+}
+
+@media (min-width: 400px) {
+    
+}
+
+@media (min-width: 700px) {
+    .placeholder {
+        
+        &__loader {
+            gap: 60px;
+        }
+
+        &__loader-hero {
+            height: 1050px;
+            padding-bottom: 40px;
+        }
+
+        &__loader-poster-container {
+            width: 100%;
+            gap: 40px;
+        }
+
+        &__loader-poster {
+            width: $img-700;
+            height: 360px;
+        }
+
+        &__loader-poster-info {
+            gap: 20px;
+        }
+
+        &__poster-line,
+        &__poster-line--large {
+            height: 30px;
+            width: 300px;
+        }
+
+        &__poster-line--large {
+            width: 500px;
+        }
+
+        &__loader-genres {
+            width: 100%;
+            gap: 20px;
+        }
+
+        &__loader-info {
+
+            width: 100%;
+            gap: 20px;
+        }
+
+        &__loader-cards {
+
+            gap: 20px;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        &__loader-card {
+            width: 100%;
+            height: 260px;
+            border-radius: 20px;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .placeholder {
+
+        padding: 0px 60px;
+
+        &__loader {
+            gap: 60px;
+        }
+
+        &__loader-hero {
+            height: 1200px;
+            padding-bottom: 40px;
+        }
+
+        &__loader-poster-container {
+            @include flexbox(
+                $justify: flex-start,
+                $align: start,
+                $direction: row
+            );
+        }
+
+        &__loader-poster {
+            width: 280px;
+            height: 410px;
+        }
+
+        &__loader-poster-info {
+            @include flexbox(
+                $align: start
+            );
+
+            height: 100%;
+            gap: 20px;
+        }
+
+        &__loader-cards {
+            gap: 40px;
+        }
+
+        &__loader-card {
+            width: 80%;
+            height: 320px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .placeholder {
+
+        padding: 0px 80px;
+
+        &__loader {
+            gap: 40px;
+        }
+
+        &__loader-hero {
+            height: 700px;
+            padding-bottom: 60px;
+        }
+
+        &__loader-poster-container {
+            @include flexbox(
+                $justify: flex-start,
+                $align: start,
+                $direction: row
+            );
+        }
+
+        &__loader-poster {
+            width: $img-1280;
+            height: 290px;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .placeholder {
+
+        &__loader-hero {
+            height: 100vh;
+        }
+
+        &__loader-poster-info {
+            @include flexbox(
+                $justify: flex-start,
+                $align: start,
+                $direction: column-reverse
+            );
+        }
+
+        &__loader-poster {
+            width: 260px;
+            height: 400px;
+        }
+    }
+}
