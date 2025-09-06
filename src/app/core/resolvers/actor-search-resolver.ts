@@ -17,6 +17,7 @@ export const actorSearchResolver: ResolveFn<PersonData> = (route, state) => {
           
   return forkJoin({
     actor: tmdb.getPersonDetails(id),
+    social: tmdb.getPersonSocialMedia(id),
     movies: tmdb.getPersonTopCredits('movie', id, 10),
     cast: tmdb.getPersonCredits(id)
   }).pipe(
@@ -34,6 +35,7 @@ export const actorSearchResolver: ResolveFn<PersonData> = (route, state) => {
 
         return {
           actor: res.actor,
+          social: res.social,
           movies: sortedMovies,
           cast: sortedAllMovies
         }

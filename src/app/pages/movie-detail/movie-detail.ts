@@ -95,7 +95,8 @@ export class MovieDetail implements OnInit{
       this.movieTrailer.set(uniqueByPrefix);
       
       // Cast
-      const cast = details.credits.cast
+      console.log(details.credits.cast);
+      const cast = details.credits.cast  
         .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
         .sort((a: any, b: any) => a.order - b.order)
         .slice(0, 30)

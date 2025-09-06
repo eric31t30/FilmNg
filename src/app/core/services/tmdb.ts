@@ -213,6 +213,17 @@ export class TmdbService {
     );
   }
 
+  getPersonSocialMedia(id: number) {
+    const url = `${this.baseUrl}/person/${id}/external_ids?api_key=${this.apiKey}&language=es-MX`;
+
+    return this.http.get<any>(url).pipe(
+      catchError(err => {
+        console.warn(`❌ Error en getPersonSocialMedia(${id}):`, err);
+        return of(null);
+      })
+    );
+  }
+
   getPersonCredits(personId: number, mediaType: 'movie' | 'tv' = 'movie') {
     const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-MX`;
 

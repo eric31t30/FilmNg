@@ -1,0 +1,274 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/colors' as *;
+
+$img-height: 180px;
+$list-img-size: 70px;
+
+$loader-animation: loader .7s linear alternate infinite;
+
+.placeholder {
+    
+    @include flexbox();
+    position: relative;
+    width: 100%;
+    background-color: rgb(2, 6, 12);
+    z-index: var(--z-index-3);
+    padding-bottom: 80px;
+    padding: 100px 20px;
+    padding-top: 120px;
+
+    &__container{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    &__container--2{
+        display: none;
+    }
+
+    &__hero {
+        @include flexbox($justify: end,
+        );
+
+        width: 100%;
+
+        padding-bottom: 40px;
+        gap: 40px;
+    }
+
+    &__pic {
+        background-color: rgb(8, 18, 31);
+        width: 180px;
+        height: 270px;
+        border-radius: 10px;
+        animation: $loader-animation;
+    }
+
+    &__name-container {
+        @include flexbox();
+        gap: 10px;
+    }
+
+    &__poster-line,
+    &__poster-line--large {
+        background-color: rgb(8, 18, 31);
+        height: 20px;
+        width: 100px;
+        border-radius: 5px;
+        animation: $loader-animation;
+    }
+
+    &__poster-line--large {
+        width: 300px;
+    }
+
+    &__info {
+        @include flexbox($align: start);
+
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+}
+
+@keyframes loader {
+    0% {
+        background-color: rgb(8, 18, 31);
+    }
+
+    100% {
+        background-color: rgb(10, 23, 39);
+    }
+}
+
+@media (max-width: 399px) {
+
+}
+
+@media (min-width: 400px) {
+
+}
+
+@media (min-width: 700px) {
+    .placeholder {
+
+        padding: 0px 40px;
+        padding-bottom: 100px;
+        padding-top: 240px;
+
+        &__hero {
+            padding-bottom: 60px;
+            gap: 60px;
+        }
+
+        &__pic {
+            width: 220px;
+            height: 330px;
+        }
+
+        &__name-container {
+            gap: 20px;
+        }
+
+        &__poster-line,
+        &__poster-line--large {
+            height: 30px;
+            width: 300px;
+        }
+
+        &__poster-line--large {
+            width: 500px;
+        }
+
+        &__info {
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+
+    .placeholder {
+
+        padding: 0px 40px;
+        padding-bottom: 120px;
+        padding-top: 240px;
+
+        &__container {
+            gap: 60px;
+        }
+
+        &__hero {
+            @include flexbox(
+                $direction: row
+            );
+
+            padding-bottom: 100px;
+        }
+
+        &__pic {
+            width: 280px;
+            height: 420px;
+        }
+
+        &__name-container {
+            @include flexbox(
+                $align: start
+            );
+            gap: 20px;
+        }
+
+        &__poster-line,
+        &__poster-line--large {
+            height: 30px;
+            width: 300px;
+        }
+
+        &__poster-line--large {
+            width: 100%;
+        }
+
+        &__info {
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .placeholder {
+        
+        @include flexbox(
+            $justify: space-between,
+            $align: start,
+            $direction: row
+        );
+
+        padding: 0px 100px;
+        padding-bottom: 120px;
+        padding-top: 180px;
+        gap: 80px;
+    
+        &__container {
+            @include flexbox(
+                $align: start,
+            );
+            width: 30%;
+            gap: 20px;
+        }
+
+        &__container--2{
+            @include flexbox(
+                $justify: space-between,
+                $align: start,
+            );
+            width: 70%;
+            gap: 100px;
+
+            .placeholder__info {
+                width: 100%;
+            }
+        }
+    
+        &__hero {
+            @include flexbox(
+                $align: start,
+            );
+    
+            padding-bottom: 60px;
+        }
+    
+        &__pic {
+            width: 200px;
+            height: 300px;
+        }
+    
+    
+        &__poster-line,
+        &__poster-line--large {
+            height: 20px;
+            width: 200px;
+        }
+    
+        &__poster-line--large {
+            width: 100%;
+        }
+    
+        &__info {
+            gap: 20px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .placeholder {
+
+        padding: 0px 140px;
+        padding-bottom: 160px;
+        padding-top: 180px;
+
+        &__container {
+            width: 20%;
+            gap: 20px;
+        }
+
+        &__container--2 {
+            width: 80%;
+            gap: 100px;
+        }
+
+        &__hero {
+            gap: 40px;
+        }
+
+        &__pic {
+            width: 200px;
+            height: 300px;
+        }
+    }
+}
