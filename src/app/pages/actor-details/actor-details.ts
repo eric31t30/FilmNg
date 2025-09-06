@@ -20,6 +20,7 @@ export class ActorDetails implements OnInit{
 
   actor = signal<any | null>(null);
   actorMovies = signal<any | null>(null);
+  actorSocial = signal<any | null>(null);
   
   showAllBiography = false;
   actorAge: number|null = 0;
@@ -41,13 +42,30 @@ export class ActorDetails implements OnInit{
 
       const actorInfo = data['actorData'].actor
       const actorFilms = data['actorData'].movies
-        
-
+      const actorSocialMedia = [
+        data['actorData'].social.facebook_id ? { 
+          socialWeb: 'https://facebook.com/' + data['actorData'].social.facebook_id, 
+          icon: '/icons/actor-social/facebook.svg' 
+        } : null,
+        data['actorData'].social.instagram_id ? { 
+          socialWeb: 'https://instagram.com/' + data['actorData'].social.instagram_id, 
+          icon: '/icons/actor-social/instagram.svg' 
+        } : null,
+        data['actorData'].social.twitter_id ? { 
+          socialWeb: 'https://twitter.com/' + data['actorData'].social.twitter_id, 
+          icon: '/icons/actor-social/twitter.svg' 
+        } : null,
+      ].filter(Boolean); 
+      
       setTimeout(() => {
         this.actor.set(actorInfo);
+        this.actorSocial.set(actorSocialMedia)
         this.actorMovies.set(actorFilms);
         this.allMovies.set(data['actorData'].cast)    
+        console.log(this.actorSocial());
+
         console.log(this.actor());
+        
         
 
         this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
@@ -66,6 +84,14 @@ export class ActorDetails implements OnInit{
 
   get cutBiography(): string {
     const bio = this.actor()?.biography || '';
+    const width = window.innerWidth;
+
+    if (width >= 1024) {
+      return bio.length > 500 ? bio.substring(0, 500) + '...' : bio;
+    } else if (width >= 768) {
+      return bio.length > 350 ? bio.substring(0, 350) + '...' : bio;
+    }
+
     return bio.length > 200 ? bio.substring(0, 200) + '...' : bio;
   }
 
