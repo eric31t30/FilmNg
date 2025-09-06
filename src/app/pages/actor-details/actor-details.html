@@ -1,27 +1,7 @@
 <section class="actor">
 
     @if(loading()){
-        <div class="actor-loader">
-
-            <div class="actor-loader__hero">
-                <div class="actor-loader__pic"></div>
-
-                <div class="actor-loader__name-container">
-                    <div class="actor-loader__poster-line--large"></div>
-                    <div class="actor-loader__poster-line"></div>
-                </div>
-            </div>
-
-            @for (item of [1, 2]; track $index) {
-                <div class="actor-loader__info">
-                <div class="actor-loader__poster-line"></div>
-                <div class="actor-loader__poster-line--large"></div>
-                <div class="actor-loader__poster-line--large"></div>
-                <div class="actor-loader__poster-line--large"></div>
-                <div class="actor-loader__poster-line--large"></div>
-            </div>
-            }
-        </div>
+       <app-actor-detail-placeholder></app-actor-detail-placeholder>
     }@else{
         <div class="actor__container">
 
@@ -148,7 +128,13 @@
                                             </span>
                                         </div>
                                         <p>{{item.release_date | date:'yyyy'}}</p>
-                                        <p>como: {{item.character}}</p>
+                                        <p>como: 
+                                        @if(item.character == "Self"){
+                                            El mismo
+                                        }@else{
+                                            {{item.character}}
+                                        }
+                                        </p>
                                     </div>
                                 </div>
                             }
@@ -166,7 +152,7 @@
             <section class="actor__popular-movies">
                 <app-movie-list [category]="'Lo más visto de ' + actor()?.name + ' en este momento ' "  [movieList]="actorMovies()"></app-movie-list>
             </section>
-            
+
         </div>
     }
 

@@ -6,11 +6,12 @@ import { CommonModule } from '@angular/common';
 
 import { MovieList } from '../../components/movie-list/movie-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
+import { ActorDetailPlaceholder } from '../../shared/actor-detail-placeholder/actor-detail-placeholder';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-actor-details',
-  imports: [Placeholder, DatePipe, MatIcon, MovieList, CommonModule, RouterModule],
+  imports: [Placeholder, DatePipe, MatIcon, MovieList, CommonModule, RouterModule, ActorDetailPlaceholder],
   templateUrl: './actor-details.html',
   styleUrl: './actor-details.scss'
 })
@@ -62,12 +63,7 @@ export class ActorDetails implements OnInit{
         this.actorSocial.set(actorSocialMedia)
         this.actorMovies.set(actorFilms);
         this.allMovies.set(data['actorData'].cast)    
-        console.log(this.actorSocial());
-
-        console.log(this.actor());
         
-        
-
         this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
         
         this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);

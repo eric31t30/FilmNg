@@ -4,10 +4,8 @@
 @use '../../styles/colors' as *;
 @use '../../styles/icons' as *;
 
-$img-height: 180px;
+$img-width: 180px;
 $list-img-size: 70px;
-
-$loader-animation: loader .7s linear alternate infinite;
 
 .actor{
     
@@ -43,7 +41,7 @@ $loader-animation: loader .7s linear alternate infinite;
     }
 
     &__profile{
-        width: $img-height;
+        width: $img-width;
         height: auto;
         border-radius: 10px;
         z-index: var(--z-index-3);
@@ -89,7 +87,7 @@ $loader-animation: loader .7s linear alternate infinite;
     }
 
     &__placeholder{
-        width: $img-height;
+        width: $img-width;
         height: 250px;
         border-radius: 10px;
         z-index: var(--z-index-3);
@@ -396,87 +394,9 @@ $loader-animation: loader .7s linear alternate infinite;
     }
 }
 
-.actor-loader{
-    position: relative;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    background-color: rgb(2, 6, 12);
-    z-index: var(--z-index-3);
-    padding-bottom: 80px;
-    padding: 100px 20px;
-    padding-top: 120px;
-
-    &__hero{
-        @include flexbox(
-            $justify: end,
-        );
-    
-        width: 100%;
-        height: 450px;
-        padding-bottom: 40px;
-        gap: 40px;
-    }
-
-    &__pic{
-        background-color: rgb(4, 11, 21);
-        width: 180px;
-        height: 270px;
-        border-radius: 10px;
-        animation: $loader-animation;
-    }
-
-    &__name-container{
-        @include flexbox();
-        gap: 10px;
-    }
-
-    &__poster-line,
-    &__poster-line--large {
-        background-color: rgb(4, 11, 21);
-        height: 20px;
-        width: 100px;
-        border-radius: 5px;
-        animation: $loader-animation;
-    }
-
-    &__poster-line--large {
-        width: 300px;
-    }
-
-    &__info{
-        @include flexbox(
-            $align: start
-        );
-
-        gap: 10px;
-        margin-bottom: 30px;
-    }
-}
-
-@keyframes loader {
-    0% {
-        background-color: rgb(4, 11, 21);
-    }
-
-    100% {
-        background-color: rgb(5, 15, 28);
-    }
-}
-
-@media (max-width: 399px) {
-
-}
-
-@media (min-width: 400px) {
-
-}
-
 @media (min-width: 700px) {
 
-    $img-height: 220px;
-
+    $img-width: 220px;
     $list-img-size: 100px;
 
     .actor{
@@ -499,7 +419,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__profile {
-            width: $img-height;
+            width: $img-width;
         }
 
         &__name-container {
@@ -533,7 +453,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__placeholder {
-            width: $img-height;
+            width: $img-width;
             height: 250px;
         }
 
@@ -684,7 +604,7 @@ $loader-animation: loader .7s linear alternate infinite;
 
 @media (min-width: 1024px) {
     
-    $img-height: 280px;
+    $img-width: 280px;
     $list-img-size: 150px;
 
     .actor {
@@ -710,7 +630,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__profile {
-            width: $img-height;
+            width: $img-width;
         }
 
         &__name-container {
@@ -743,7 +663,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__placeholder {
-            width: $img-height;
+            width: $img-width;
             height: 250px;
         }
 
@@ -895,7 +815,7 @@ $loader-animation: loader .7s linear alternate infinite;
 
 @media (min-width: 1280px) {
     
-    $img-height: 200px;
+    $img-width: 200px;
     $list-img-size: 100px;
     
     .actor {
@@ -933,7 +853,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__profile {
-            width: $img-height;
+            width: $img-width;
         }
 
         &__name-container {
@@ -964,7 +884,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__placeholder {
-            width: $img-height;
+            width: $img-width;
             height: 250px;
         }
 
@@ -1124,7 +1044,7 @@ $loader-animation: loader .7s linear alternate infinite;
 
 @media (min-width: 1920px) {
     
-    $img-height: 200px;
+    $img-width: 200px;
     $list-img-size: 80px;
     
     .actor {
@@ -1161,7 +1081,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__profile {
-            width: $img-height;
+            width: $img-width;
         }
 
         &__name-container {
@@ -1182,7 +1102,7 @@ $loader-animation: loader .7s linear alternate infinite;
         }
 
         &__placeholder {
-            width: $img-height;
+            width: $img-width;
             height: 250px;
         }
 
