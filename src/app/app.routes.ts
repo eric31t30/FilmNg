@@ -5,6 +5,7 @@ import { movieDetailsResolver } from './core/resolvers/movie-details-resolver';
 import { searchResultResolver } from './core/resolvers/search-result-resolver';
 import { genreSearchResolver } from './core/resolvers/genre-search-resolver';
 import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
+import { discoverSearchResolver } from './core/resolvers/discover-search-resolver';
 
 export const routes: Routes = [
     {
@@ -47,6 +48,16 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
         resolve: { genreData: genreSearchResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'discover/movies',
+        loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
+        resolve: { data: discoverSearchResolver },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+     {
+        path: 'discover/tv',
+        loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
     },
     {
         path: 'actor/:id',

@@ -1,18 +1,21 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { forkJoin, switchMap, map, of  } from 'rxjs';
-
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { forkJoin, switchMap, map, of, Observable  } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+
+import { TMDB_CONFIG, TMDB_FILTER_CONFIG } from '../config/tmdb.config';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TmdbService {
 
-  private apiKey = '9a2ec51d8789bbd08b84f8e0d29ed4d0'
-  private baseUrl = 'https://api.themoviedb.org/3';
-
   constructor(private http: HttpClient) {}
+
+  private  apiKey = TMDB_CONFIG.apiKey;
+  private  baseUrl = TMDB_CONFIG.baseUrl;
+
+  private readonly filterConfig = TMDB_FILTER_CONFIG;
 
   getMediaList(
     mediaType: 'movie' | 'tv',
@@ -264,6 +267,23 @@ export class TmdbService {
         return forkJoin(requests);
       })
     );
+  }
+
+  getDiscover(type: 'movie' | 'tv', filters: Record<string, any>): Observable<any> {
+    let params = new HttpParams()
+      .set('api_key', this.apiKey)
+      .set('language', 'es-MX');
+      
+    for (const key of this.filterConfig[type]) {
+      if (filters[key] !== undefined && filters[key] !== null && filters[key] !== '') {
+        params = params.set(key, filters[key]);
+      }
+    };
+
+    const page = filters['page'] ?? 1;
+    params = params.set('page', page);
+  
+    return this.http.get(`${this.baseUrl}/discover/${type}`, { params });
   }
 
 }

@@ -1,0 +1,407 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/icons' as *;
+@use '../../styles/colors' as *;
+@use '@angular/material' as mat;
+
+.discover {
+
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+
+    &__title{
+        @include text-style(
+            $size: calc(var(--font-size-medium) + .4rem),
+        );
+
+        margin-bottom: 50px;
+
+        span{
+            color: var(--primary-color)
+        }
+    }
+
+    &__filters-container{
+        @include flexbox();
+
+        width: 100%;
+
+        border-radius: 10px;
+        gap: 30px;
+        background-color: rgb(8, 18, 31);
+    }
+
+    &__full-filter{
+        border: 0px solid rgba(255, 255, 255, .2);
+    }
+
+    &__full-options{
+        gap: 20px !important;
+    }
+    
+    &__header{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+        width: 100%;
+        
+        h1{
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+    }
+
+    &__reset{
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+            $color: rgba(255, 255, 255, .8)
+        );
+        background-color: transparent;
+        border: 2px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+    &__filter {
+        @include mat.expansion-overrides((
+            container-background-color: transparent,
+            header-indicator-color: white
+        ));
+        width: 100%;
+    }
+
+    &__filter--border{
+        ::ng-deep .mat-expansion-panel {
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, .2) !important;
+            border-radius: 0px !important;
+        }
+    }
+
+    &__subfilter {
+        @include mat.expansion-overrides((
+            container-background-color: rgb(7, 16, 27),
+            header-collapsed-state-height: 30px,
+        ));
+
+        .mat-expansion-panel {
+            background-color: rgb(7, 16, 27) !important;
+            border-radius: 7px !important;
+        }
+    }
+
+    &__subfilter--border {
+        ::ng-deep .mat-expansion-panel {
+            border: 2px solid rgba(255, 255, 255, .2) !important;
+            border-radius: auto !important;
+        }
+    }
+
+    &__panel{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+        );
+        
+        width: 100%;
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, .2);    
+    }
+
+    ::ng-deep .mat-expansion-panel-header {
+        padding: 0 18px !important;
+    }
+
+    ::ng-deep .mat-expansion-panel-body {
+        padding: 0 18px 16px !important;
+    }
+
+    &__filter-header {
+        @include flexbox(
+            $direction: row
+        );
+        width: 100%;
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+    }
+
+    &__filter-label{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        font-weight: 400;
+    }
+
+    &__panel-icon {
+        transition: all .5s ease;
+    }
+
+    &__panel-subicon{
+        transition: all .5s ease;
+        transform: rotate(0deg);
+    }
+
+    &__filter-value {
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+        );
+        font-weight: 400;
+    }
+    
+    &__rotate {
+        transform: rotate(-180deg);
+    }
+
+    &__options {
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+        );
+
+        width: 100%;
+    }
+
+    &__option{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+            $direction: row
+        );
+
+        cursor: pointer;
+        transition: all .5s ease;
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        padding: 10px 10px;
+
+        &:hover{
+            background-color: var(--secondary-color);
+        }
+    }
+
+    &__option-icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+
+        margin-left: 10px;
+    }
+
+    &__option--selected{
+        background-color: var(--secondary-color);
+    }
+
+    &__genres-options{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+            $direction: row
+        );
+
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    &__genre-option{
+        width: auto;
+        border-radius: 10px;
+        padding: 7px 10px;
+        border: 2px solid rgba(60, 66, 185, .6);
+
+        &:hover {
+            background-color: transparent;
+        }
+    }
+
+    &__filter-year{
+        ::ng-deep .mat-expansion-panel-content-wrapper{
+            width: 100%;
+        }
+    }
+
+    &__release-container{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 15px;
+        width: 100%;
+    }
+
+    &__inputs {
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        width: 100%;
+    }
+
+    &__input-container{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 10px;
+        
+        label{
+            color: rgba(255, 255, 255, .8);
+            font-weight: 400;
+        }
+    }
+
+    &__input-wrapper{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        gap: 10px;
+        border: 2px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        padding: 8px 10px;
+        width: auto;
+    }
+
+    &__year-icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+    }
+
+    &__filter-input{
+        background: transparent;
+        border: none;
+        width: 6ch;
+
+        &:focus{
+            outline: none;
+        }
+    }
+
+    &__bar{
+        gap: 5px;
+    }
+
+    &__show-rating{
+        color: rgba(255, 255, 255, .6);
+        font-weight: 400;
+    }
+
+    &__bar{
+        @include flexbox(
+            $direction: row
+        );
+        width: 100%;
+    }
+
+    &__range-input{
+        width: 100%;
+        cursor: pointer;
+        border-radius: 4px;
+        outline: none;
+        transition: background 0.3s;
+
+        @include mat.slider-overrides((
+            active-track-color: var(--secondary-color),
+            inactive-track-color: rgba(255, 255, 255, .3),
+            handle-color: var(--secondary-color),
+
+            active-track-height: 6px,
+            handle-height: 20px,
+            handle-width: 20px,
+        ));
+    }
+
+    ::ng-deep .mdc-slider__thumb-knob {
+        &::after {
+            content: '';
+            position: absolute;
+            display: flex;
+            left: 0px;
+            top: 0px;
+            width: 12px;
+            height: 12px;
+            background-color: rgb(0, 0, 0);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &__switch{
+        @include flexbox(
+            $justify: flex-start,
+
+            $direction: row
+        );
+
+        width: 100%;
+        gap: 10px;
+    }
+
+    &__switch-button{
+        position: relative;
+        background: rgba(255, 255, 255, .1);
+        border-radius: 20px;
+        width: 50px;
+        padding: 4px 4px;
+        cursor: pointer;
+        transition: all .5s ease;
+        border: 2px solid rgba(255, 255, 255, .2);
+    }
+
+    &__switch-circle{
+        position: relative;
+        left: 0px;
+        width: 16px;
+        height: 16px;
+        background-color: rgb(7, 16, 27);
+        border-radius: 50%;
+        transition: all .3s ease;
+    }
+
+    &__switch-button--active{
+        background-color: var(--secondary-color);
+        box-shadow: 0px 0px 10px var(--secondary-color);
+    }
+
+    &__switch-circle--active{
+        left: 100%;
+        transform: translate(-100%, 0%);
+    }
+
+    &__filter-button{
+        @include flexbox(
+            $direction: row
+        );
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        width: 100%;
+        background: var(--secondary-color);
+        border: none;
+        padding: 8px 10px;
+        border-radius: 10px;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    &__filter-icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+    }
+
+}
+
