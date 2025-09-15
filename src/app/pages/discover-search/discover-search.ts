@@ -6,10 +6,11 @@ import { MatExpansionModule, MatExpansionPanel, } from '@angular/material/expans
 import { MatSliderModule } from '@angular/material/slider';
 
 import { PaginatedList } from '../../components/paginated-list/paginated-list';
+import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
 
 @Component({
   selector: 'app-discover-search',
-  imports: [PaginatedList, MatIcon, MatExpansionModule, MatSliderModule],
+  imports: [PaginatedList, MatIcon, MatExpansionModule, MatSliderModule, SkeletonList],
   templateUrl: './discover-search.html',
   styleUrl: './discover-search.scss'
 })
@@ -21,6 +22,7 @@ export class DiscoverSearch implements OnInit{
   list = signal<any[]>([])
   currentPage: number = 0;
   totalPages: number = 0;
+  loading = signal(false)
 
   categoryTitle = ''
 
@@ -60,6 +62,8 @@ export class DiscoverSearch implements OnInit{
     this.selectedYearTo.set(date.getFullYear()) 
 
     this.route.data.subscribe((data)=>{
+
+      this.loading.set(true)
       const res = data['data']
       console.log(res);
       
@@ -67,6 +71,8 @@ export class DiscoverSearch implements OnInit{
       this.totalPages = res.total_pages
       this.currentPage = res.page; 
       this.genreList.set(res.genres);  
+
+      this.loading.set(false)
     })
 
     this.route.queryParams.subscribe((data)=>{
