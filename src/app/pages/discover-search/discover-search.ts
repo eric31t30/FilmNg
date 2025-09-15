@@ -24,7 +24,6 @@ export class DiscoverSearch implements OnInit{
 
   categoryTitle = ''
 
-  openFilter: boolean = false
   sortBy: boolean = false
 
   queryParams = signal<{ [key: string]: any }>({});
@@ -52,6 +51,8 @@ export class DiscoverSearch implements OnInit{
 
   touchedYearTo:boolean = false;
   includeAdult: boolean = false;
+
+  openFilter: boolean = false;
 
   ngOnInit(): void {
 
@@ -120,6 +121,13 @@ export class DiscoverSearch implements OnInit{
         this.selectedVoteCount.set(+voteCount)
       }
     });
+
+    console.log(window.innerWidth);
+
+    if(window.innerWidth >= 1280){
+      this.openFilter = true
+    }
+    
   }
   
   onPageChange(page: number){
@@ -214,11 +222,5 @@ export class DiscoverSearch implements OnInit{
 
   setIncludeAdult(){
     this.includeAdult = !this.includeAdult;
-  }
-
-  openFilters(){
-    this.openFilter = !this.openFilter
-    console.log(this.openFilter);
-    
   }
 }

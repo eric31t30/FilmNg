@@ -1,217 +1,207 @@
 <section class="discover">
-
   <h1 class="discover__title"><span>Explora</span> películas a tu manera</h1>
-
-  <div class="discover__filters-container">
+  
+  <div class="discover__content">
+    <div class="discover__filters-container">
     
-    <mat-accordion class="discover__filter  discover__full-filter">
-      <mat-expansion-panel class="discover__panel" hideToggle #fullPanel>
-        <mat-expansion-panel-header class="discover__filter-header">
-          <mat-panel-title class="discover__filter-label">Filtros</mat-panel-title>
-            <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator>
-              filter_alt
-            </mat-icon>
-        </mat-expansion-panel-header >
-        
-        <div class="discover__options discover__genres-options discover__full-options">
-        
-          <mat-accordion class="discover__filter discover__filter--border">
-            <mat-expansion-panel class="discover__panel" #sortPanel>
-              <mat-expansion-panel-header class="discover__filter-header">
-                <mat-panel-title class="discover__filter-label">Ordenar por</mat-panel-title>
-              </mat-expansion-panel-header >
-
-              <div class="discover__options">
-
-                <mat-accordion class="discover__filter discover__subfilter discover__subfilter--border">
-                  <mat-expansion-panel class="discover__panel" 
-                  #sortSubPanel 
-                  hideToggle
-                  (click)="openFilters()"
-                  >
-                    <mat-expansion-panel-header class="discover__filter-header">
-                      <mat-panel-title class="discover__filter-value">
-                        @if(!currentSort()){
-                          ordernar
-                        }@else{
-                          {{currentSort()}}
+      <mat-accordion class="discover__full-filter" >
+        <mat-expansion-panel class="discover__panel" hideToggle #fullPanel [expanded]="openFilter" [disabled]="openFilter">
+          <mat-expansion-panel-header class="discover__filter-header discover__full-header">
+            <mat-panel-title class="discover__filter-label">Filtros</mat-panel-title>
+              <mat-icon class="discover__filter-icon" matExpansionPanelToggleIndicator>
+                filter_alt
+              </mat-icon>
+          </mat-expansion-panel-header >
+    
+          <div class="discover__options discover__full-options">
+    
+            <mat-accordion class="discover__filter discover__filter--border">
+              <mat-expansion-panel class="discover__panel" #sortPanel hideToggle>
+                <mat-expansion-panel-header class="discover__filter-header">
+                  <mat-panel-title class="discover__filter-label">Ordenar por</mat-panel-title>
+                  <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator [class.discover__rotate]="sortPanel.expanded">
+                    expand_more
+                  </mat-icon>
+                </mat-expansion-panel-header >
+                <div class="discover__options">
+                  <mat-accordion class="discover__filter discover__subfilter discover__subfilter--border">
+                    <mat-expansion-panel class="discover__panel" #sortSubPanel hideToggle >
+                      <mat-expansion-panel-header class="discover__filter-header">
+                        <mat-panel-title class="discover__filter-value">
+                          @if(!currentSort()){
+                            ordernar
+                          }@else{
+                            {{currentSort()}}
+                          }
+                        </mat-panel-title>
+                        <mat-icon class="discover__panel-subicon" matExpansionPanelToggleIndicator [class.discover__rotate]="sortSubPanel.expanded">
+                          expand_more
+                        </mat-icon>
+                      </mat-expansion-panel-header >
+                      <div class="discover__options discover__sort-options">
+                        @for (item of sortOptions; track $index) {
+                          @if (currentSort() === item.label) {
+                            <div
+                              class="discover__option discover__sort-option discover__filter-value discover__option--selected"
+                              (click)="setSort(item)"
+                            >
+                            {{item.label}}
+                            <mat-icon class="discover__option-icon" >check</mat-icon>
+                            </div>
+                          }@else{
+                            <div
+                              class="discover__option discover__sort-option discover__filter-value"
+                              (click)="setSort(item); closeFilter(sortSubPanel)"
+                            >
+                            {{item.label}}
+                            <mat-icon class="discover__option-icon discover__hide" >check</mat-icon>
+                            </div>
+                          }
                         }
-                      </mat-panel-title>
-                      <mat-icon class="discover__panel-subicon" matExpansionPanelToggleIndicator [class.discover__rotate]="openFilter">
-                        expand_more
-                      </mat-icon>
-                    </mat-expansion-panel-header >
-                    <div class="discover__options">
-                      @for (item of sortOptions; track $index) {
-                        @if (currentSort() === item.label) {
-                          <div 
-                            class="discover__option discover__filter-value discover__option--selected" 
-                            (click)="setSort(item)"
-                          >
-                          {{item.label}}
-                          <mat-icon class="discover__option-icon" >check</mat-icon>
-                          </div>
-                        }@else{
-                          <div 
-                            class="discover__option discover__filter-value" 
-                            (click)="setSort(item); closeFilter(sortSubPanel)"
-                          >
-                          {{item.label}}
-                          </div>
-                        }
-                      }
-                    </div>
-                  </mat-expansion-panel>
-                </mat-accordion>
-              </div>
-            </mat-expansion-panel>
-          </mat-accordion>
-
-          <mat-accordion class="discover__filter discover__filter--border">
-            <mat-expansion-panel class="discover__panel" #genrePanel>
-              <mat-expansion-panel-header class="discover__filter-header">
-                <mat-panel-title class="discover__filter-label">Generos</mat-panel-title>
-              </mat-expansion-panel-header >
-
-              <div class="discover__options discover__genres-options">
-                @for (item of genreList(); track $index) {
-                  @if (this.selectedGenres().includes(item.id)) {
-                    <div class="discover__option discover__filter-value discover__genre-option discover__option--selected" 
-                      (click)="setGenres(item.id)"
-                    >
-                    {{item.name}}
-                    </div>
-                  }@else{
-                    <div class="discover__option discover__filter-value discover__genre-option" (click)="setGenres(item.id)">{{item.name}}</div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+            <mat-accordion class="discover__filter discover__filter--border">
+              <mat-expansion-panel class="discover__panel" #genrePanel hideToggle>
+                <mat-expansion-panel-header class="discover__filter-header">
+                  <mat-panel-title class="discover__filter-label">Generos</mat-panel-title>
+                   <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator [class.discover__rotate]="genrePanel.expanded">
+                      expand_more
+                    </mat-icon>
+    
+                </mat-expansion-panel-header >
+                <div class="discover__options discover__genres-options">
+                  @for (item of genreList(); track $index) {
+                    @if (this.selectedGenres().includes(item.id)) {
+                      <div class="discover__option discover__filter-value discover__genre-option discover__option--selected"
+                        (click)="setGenres(item.id)"
+                      >
+                      {{item.name}}
+                      </div>
+                    }@else{
+                      <div class="discover__option discover__filter-value discover__genre-option" (click)="setGenres(item.id)">{{item.name}}</div>
+                    }
                   }
-                }
-              </div>
-            </mat-expansion-panel>
-          </mat-accordion>
-
-          <div class="discover__options discover__release-container">
-            <h2 class="discover__filter-label">Fecha de salida</h2>
-
-            <div class="discover__inputs">
-
-              <div class="discover__input-container">
-                <label class="discover__filter-value">Desde</label>
-                <div class="discover__input-wrapper">
-                  <mat-icon class="discover__year-icon">calendar_today</mat-icon>
-                  <input
-                    class="discover__filter-input discover__filter-value"
-                    type="text"
-                    [value]="selectedYearFrom() ?? null"
-                    (input)="setYearFrom($event)"
-                    placeholder="Año"
-                    maxlength="4"
-                    pattern="\d*"
-                  >
                 </div>
-              </div>
-              <div class="discover__input-container">
-                <label class="discover__filter-value">Hasta</label>
-                <div class="discover__input-wrapper">
-                  <mat-icon class="discover__year-icon">calendar_today</mat-icon>
-                  <input
-                    class="discover__filter-input discover__filter-value"
-                    type="text"
-                    [value]="selectedYearTo() ?? null"
-                    (input)="setYearTo($event)"
-                    placeholder="Año"
-                    maxlength="4"
-                    pattern="\d*"
-                  >
+              </mat-expansion-panel>
+            </mat-accordion>
+            <div class="discover__options discover__release-container">
+              <h2 class="discover__filter-label">Fecha de salida</h2>
+              <div class="discover__inputs">
+                <div class="discover__input-container">
+                  <label class="discover__filter-value">Desde</label>
+                  <div class="discover__input-wrapper">
+                    <mat-icon class="discover__year-icon">calendar_today</mat-icon>
+                    <input
+                      class="discover__filter-input discover__filter-value"
+                      type="text"
+                      [value]="selectedYearFrom() ?? null"
+                      (input)="setYearFrom($event)"
+                      placeholder="Año"
+                      maxlength="4"
+                      pattern="\d*"
+                    >
+                  </div>
+                </div>
+                <div class="discover__input-container">
+                  <label class="discover__filter-value">Hasta</label>
+                  <div class="discover__input-wrapper">
+                    <mat-icon class="discover__year-icon">calendar_today</mat-icon>
+                    <input
+                      class="discover__filter-input discover__filter-value"
+                      type="text"
+                      [value]="selectedYearTo() ?? null"
+                      (input)="setYearTo($event)"
+                      placeholder="Año"
+                      maxlength="4"
+                      pattern="\d*"
+                    >
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div class="discover__options discover__bar-container">
-
-            <div class="discover__header">
-              <h2 class="discover__filter-label">Puntuacion</h2>
-              <p class="discover__show-rating discover__filter-value">{{selectedRate()}} - 10</p>
-            </div>
-
-            <div class="discover__bar">
-              <mat-slider
-                class="discover__range-input"
-                min="0"
-                max="10"
-                (input)="setRating($event)"
-              >
-                <input matSliderThumb value={{selectedRate()}}>
-              </mat-slider>
-            </div>
-          
-          </div>
-
-          <div class="discover__options discover__bar-container">
-
-            <div class="discover__header">
-              <h2 class="discover__filter-label">Duracion</h2>
-              <p class="discover__show-rating discover__filter-value">{{selectedRuntime()}} - 240</p>
-            </div>
-          
-            <div class="discover__bar">
-              <mat-slider
-                class="discover__range-input"
-                min="0"
-                max="240"
-                step="20"
-                (input)="setRuntime($event)"
-              >
-                <input matSliderThumb value={{selectedRuntime()}} >
-              </mat-slider>
-            
-            </div>
-          </div>
-
-          <div class="discover__options discover__bar-container">
-
-            <div class="discover__header">
-              <h2 class="discover__filter-label">Cantidad de votos</h2>
-              <p class="discover__show-rating discover__filter-value">{{selectedVoteCount()}}</p>
-            </div>
-          
-            <div class="discover__bar">
-              <mat-slider
-                class="discover__range-input"
-                min="0"
-                max="10000"
-                step="100"
-                (input)="setVoteCount($event)"
-              >
-                <input matSliderThumb value={{selectedVoteCount()}} >
-              </mat-slider>
-            
-            </div>
-          </div>
-
-          <div class="discover__switch">
-            <div class="discover__switch-button" 
-                (click)="setIncludeAdult()" 
-                [class.discover__switch-button--active]="includeAdult"
-              >
-                <div class="discover__switch-circle" [class.discover__switch-circle--active]="includeAdult"></div>
-            </div>
-            <p class="discover__filter-value">Incluir adultos</p>
-          </div>
-          <div class="discover__switch">
-            <button class="discover__reset" (click)="clearFilters()">Reiniciar</button>
-          </div>
+            <div class="discover__options discover__bar-container">
+              <div class="discover__header">
+                <h2 class="discover__filter-label">Puntuacion</h2>
+                <p class="discover__show-rating discover__filter-value">{{selectedRate()}} - 10</p>
+              </div>
+              <div class="discover__bar">
+                <mat-slider
+                  class="discover__range-input"
+                  min="0"
+                  max="10"
+                  (input)="setRating($event)"
+                >
+                  <input matSliderThumb value={{selectedRate()}}>
+                </mat-slider>
+              </div>
     
-        
-          <button type="button" class="discover__filter-button"(click)="filters()">
-            Filtrar
-            <mat-icon class="discover__filter-icon">filter_alt</mat-icon>
-          </button>
-        
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-  </div>
+            </div>
+            <div class="discover__options discover__bar-container">
+              <div class="discover__header">
+                <h2 class="discover__filter-label">Duracion</h2>
+                <p class="discover__show-rating discover__filter-value">{{selectedRuntime()}} - 240</p>
+              </div>
+    
+              <div class="discover__bar">
+                <mat-slider
+                  class="discover__range-input"
+                  min="0"
+                  max="240"
+                  step="20"
+                  (input)="setRuntime($event)"
+                >
+                  <input matSliderThumb value={{selectedRuntime()}} >
+                </mat-slider>
+    
+              </div>
+            </div>
+            <div class="discover__options discover__bar-container">
+              <div class="discover__header">
+                <h2 class="discover__filter-label">Cantidad de votos</h2>
+                <p class="discover__show-rating discover__filter-value">{{selectedVoteCount()}}</p>
+              </div>
+    
+              <div class="discover__bar">
+                <mat-slider
+                  class="discover__range-input"
+                  min="0"
+                  max="10000"
+                  step="100"
+                  (input)="setVoteCount($event)"
+                >
+                  <input matSliderThumb value={{selectedVoteCount()}} >
+                </mat-slider>
+    
+              </div>
+            </div>
+            <div class="discover__switch">
+              <div class="discover__switch-button"
+                  (click)="setIncludeAdult()"
+                  [class.discover__switch-button--active]="includeAdult"
+                >
+                  <div class="discover__switch-circle" [class.discover__switch-circle--active]="includeAdult"></div>
+              </div>
+              <p class="discover__filter-value">Incluir adultos</p>
+            </div>
+            <div class="discover__switch">
+              <button class="discover__reset discover__filter-value" (click)="clearFilters()">Reiniciar</button>
+            </div>
+    
+    
+            <button type="button" class="discover__filter-button"(click)="filters()">
+              Filtrar
+              <mat-icon class="discover__filter-icon">filter_alt</mat-icon>
+            </button>
+    
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  
 
     <app-paginated-list 
       [list]="list()"
@@ -219,5 +209,5 @@
       [totalPages]="totalPages"
       (pageChange)="onPageChange($event)">
     </app-paginated-list>
-
+  </div>
 </section>

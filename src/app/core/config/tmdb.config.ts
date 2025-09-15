@@ -67,3 +67,23 @@ export interface TvFilters {
   sort_by?: string;
   page?: number;
 }
+
+
+export const CategoryMap: Record<string, Record<string, any>> = {
+  popular: {
+    sort_by: 'popularity.desc',
+  },
+  top_rated: {
+    sort_by: 'vote_average.desc',
+    'vote_count.gte': 200, 
+  },
+  upcoming: {
+    'primary_release_date.gte': new Date().toISOString().split('T')[0],
+    sort_by: 'primary_release_date.asc',
+  },
+  now_playing: {
+    'primary_release_date.gte': new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    'primary_release_date.lte': new Date().toISOString().split('T')[0],
+    sort_by: 'popularity.desc',
+  },
+};
