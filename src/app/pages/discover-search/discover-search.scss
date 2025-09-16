@@ -13,16 +13,32 @@
     background-color: var(--color-background);
     padding: 100px 20px;
 
+    gap: 40px;
+
+    &__info {
+        @include flexbox(
+            $align: start,
+        );
+
+        gap: 30px;
+    }
+
     &__title{
         @include text-style(
             $size: calc(var(--font-size-medium) + .4rem),
         );
 
-        margin-bottom: 50px;
-
         span{
             color: var(--primary-color)
         }
+    }
+
+    &__search-info{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        font-weight: 400
     }
 
     &__filters-container{
@@ -462,6 +478,27 @@
             $align: start
         );
         padding: 170px 50px;
+        gap: 60px;
+
+        &__info {     
+            gap: 40px;
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .7rem),
+            );
+
+            span {
+                color: var(--primary-color)
+            }
+        }
+        
+        &__search-info {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
+        }
 
         &__filters-container {
             gap: 40px;
@@ -626,13 +663,22 @@
     .discover {
 
         padding: 180px 50px;
+        gap: 80px;
 
+        &__info {
+            gap: 40px;
+        }
+        
         &__title {
             @include text-style(
                 $size: calc(var(--font-size-medium) + .6rem),
             );
-        
-            margin-bottom: 80px;
+        }
+ 
+        &__search-info {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .6rem),
+            );
         }
 
         &__filters-container {
@@ -736,8 +782,24 @@
 @media (min-width: 1280px) {
     .discover {
 
-        gap: 50px;
+        gap: 60px;
         padding: 150px 80px;
+
+        &__info {
+            gap: 30px;
+        }
+    
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium)),
+            );
+        }
+    
+        &__search-info {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .3rem),
+            );
+        }
 
         &__content {
             @include flexbox(
@@ -747,14 +809,6 @@
             );
             
             gap: 50px;
-        }
-
-        &__title {
-            @include text-style(
-                $size: calc(var(--font-size-medium)),
-            );
-
-            margin-bottom: 40px;
         }
 
         &__filters-container {
@@ -790,8 +844,6 @@
                 padding: 0px 10px !important;
             }
         }
-
-        
 
         &__filter-header {
             height: 50px !important;
@@ -934,13 +986,14 @@
         ::ng-deep .list {
             margin-top: 0px;
             .list__container {
+                grid-template-columns: repeat(4, 1fr);
                 gap: 50px 50px;
             }
 
             .list__title {
                 @include text-style(
                     $size: calc(var(--font-size-regular) + .1rem),
-                );
+                );      
             }
         }
     }
@@ -949,11 +1002,11 @@
 @media (min-width: 1920px) {
     .discover {
 
-        gap: 50px;
-        padding: 150px 100px;
+        gap: 60px;
+        padding: 150px 150px;
 
-        &__content {    
-            gap: 100px;
+        &__info {
+            gap: 30px;
         }
 
         &__title {
@@ -961,7 +1014,15 @@
                 $size: calc(var(--font-size-medium) + .4rem),
             );
 
-            margin-bottom: 20px;
+        }
+
+        &__search-info {
+            @include text-style($size: calc(var(--font-size-regular) + .1rem),
+            );
+        }     
+
+        &__content {    
+            gap: 150px;
         }
 
         &__filters-container {
@@ -1024,10 +1085,6 @@
             gap: 10px;
         }
 
-        &__sort-options{
-
-        }
-
         &__genres-options {
             gap: 12px;
         }
@@ -1083,7 +1140,13 @@
         ::ng-deep .list {
             margin-top: 0px;
             .list__container {
-                gap: 70px 70px;
+                gap: 60px 120px;
+            }
+
+            .list__title {
+                @include text-style(
+                    $size: calc(var(--font-size-regular)),
+                );
             }
         }
     }

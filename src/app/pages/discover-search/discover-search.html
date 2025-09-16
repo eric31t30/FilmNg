@@ -1,5 +1,16 @@
 <section class="discover">
-  <h1 class="discover__title"><span>Explora</span> películas a tu manera</h1>
+
+  <div class="discover__info">
+    <h1 class="discover__title"><span>Explora</span> películas a tu manera</h1>
+    <h2 class="discover__search-info">
+      @if(isCategory){
+        {{categoryType(categoryTitle())}}
+      }@else {
+        Busqueda por filtros
+      }
+      
+    </h2>
+  </div>
   
   <div class="discover__content">
     <div class="discover__filters-container">

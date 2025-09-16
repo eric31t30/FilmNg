@@ -19,8 +19,16 @@ export const discoverSearchResolver: ResolveFn<any> = (route, state) => {
 
   const includeAdult = route.queryParamMap.get('include_adult');
 
-  return forkJoin({
-    discover: tmdb.getDiscover('movie', { 
+  const categoryKey = route.queryParamMap.get('category');
+
+
+  let request$;
+
+  if (categoryKey) {
+    const page = Number(route.queryParamMap.get('page')) || 1;
+    request$ = tmdb.getMediaBasicList('movie', categoryKey, page);
+  } else {
+    request$ = tmdb.getDiscover('movie', { 
       page, 
       sort_by: sortBy, 
       with_genres: withGenres, 
@@ -30,13 +38,18 @@ export const discoverSearchResolver: ResolveFn<any> = (route, state) => {
       'with_runtime.gte': runtime || undefined,
       'vote_count.gte': voteCount || undefined,
       include_adult : includeAdult || undefined,
-    }),
+    });
+  }
+
+  return forkJoin({
+    discover: request$,
     genres: tmdb.getGenresList('movie')
   }).pipe(
     map(({ discover, genres }) => ({
       ...discover,
       total_pages: Math.min(discover.total_pages, 100),
-      genres
+      genres,
+      category: categoryKey || null
     })),
     catchError(err => {
       console.error('[Resolver] Error en getDiscover/getGenresList:', err);

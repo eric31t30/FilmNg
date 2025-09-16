@@ -24,7 +24,8 @@ export class DiscoverSearch implements OnInit{
   totalPages: number = 0;
   loading = signal(false)
 
-  categoryTitle = ''
+  categoryTitle = signal<any>('');
+  isCategory: boolean = false;
 
   sortBy: boolean = false
 
@@ -69,8 +70,12 @@ export class DiscoverSearch implements OnInit{
       
       this.list.set(res.results)
       this.totalPages = res.total_pages
-      this.currentPage = res.page; 
       this.genreList.set(res.genres);  
+      if(res.category){
+        this.currentPage = Number(this.route.snapshot.queryParamMap.get('page') || 1);
+      }else{
+        this.currentPage = res.page; 
+      }
 
       this.loading.set(false)
     })
@@ -90,7 +95,11 @@ export class DiscoverSearch implements OnInit{
       const voteCount = params.get('vote_count.gte')
       
       if(category){
-        this.categoryTitle = category
+        this.isCategory = true;
+        this.categoryTitle.set(category)
+        console.log(this.categoryTitle());  
+      }else{
+        this.isCategory = false;
       }
       
       if (sortBy) {
@@ -128,8 +137,6 @@ export class DiscoverSearch implements OnInit{
       }
     });
 
-    console.log(window.innerWidth);
-
     if(window.innerWidth >= 1280){
       this.openFilter = true
     }
@@ -161,7 +168,8 @@ export class DiscoverSearch implements OnInit{
       'vote_average.gte': (this.selectedRate() ?? 0) > 0 ? this.selectedRate() : undefined,
       'with_runtime.gte': (this.selectedRuntime() ?? 0) > 0 ? this.selectedRuntime() : undefined,
       'vote_count.gte' : (this.selectedVoteCount() ?? 0) > 0 ? this.selectedVoteCount() : undefined,
-      include_adult: this.includeAdult == true ? this.includeAdult : undefined
+      include_adult: this.includeAdult == true ? this.includeAdult : undefined,
+      category: undefined 
     };
     
     this.router.navigate(
@@ -228,5 +236,20 @@ export class DiscoverSearch implements OnInit{
 
   setIncludeAdult(){
     this.includeAdult = !this.includeAdult;
+  }
+
+  categoryType(value: string){
+    switch(value){
+      case 'popular': 
+        return 'Películas populares';
+      case 'top_rated': 
+        return 'Películas mejor valoradas';
+      case 'upcoming': 
+        return 'Próximas películas';
+      case 'now_playing': 
+        return 'Películas en cines';
+      
+      default: return 'no disponible'; 
+    }
   }
 }

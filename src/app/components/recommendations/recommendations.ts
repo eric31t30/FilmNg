@@ -7,6 +7,6 @@ import { RouterModule } from '@angular/router';
   templateUrl: './recommendations.html',
   styleUrl: './recommendations.scss'
 })
-export class Recommendations {
+export class Recommendations{
 
 }
