@@ -21,14 +21,6 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'movies/:category',
-        loadComponent: () => import('./pages/movies-category/movies-category').then(m => m.MoviesCategory),
-        resolve:{
-            movies: categorySearchResolver
-        },
-        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
-    },
-    {
         path: 'project',
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
@@ -44,12 +36,6 @@ export const routes: Routes = [
       pathMatch: 'full'
     },
     {
-        path: 'genres/:genreId',
-        loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
-        resolve: { genreData: genreSearchResolver },
-        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
-    },
-    {
         path: 'discover/movies',
         loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
         resolve: { data: discoverSearchResolver },
@@ -63,6 +49,20 @@ export const routes: Routes = [
         path: 'actor/:id',
         loadComponent: () => import('./pages/actor-details/actor-details').then(m => m.ActorDetails),
         resolve: { actorData: actorSearchResolver },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'movies/:category',
+        loadComponent: () => import('./pages/movies-category/movies-category').then(m => m.MoviesCategory),
+        resolve:{
+            movies: categorySearchResolver
+        },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'genres/:genreId',
+        loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
+        resolve: { genreData: genreSearchResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
 

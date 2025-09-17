@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { MatIcon } from '@angular/material/icon';
@@ -27,6 +27,10 @@ export class DiscoverSearch implements OnInit{
   categoryTitle = signal<any>('');
   isCategory: boolean = false;
 
+  withGenres = signal<any[]>([]);
+  isWithGenres: boolean = false;
+  openGenres: boolean = false;
+
   sortBy: boolean = false
 
   queryParams = signal<{ [key: string]: any }>({});
@@ -40,6 +44,7 @@ export class DiscoverSearch implements OnInit{
   selectedRate = signal<number | null>(0);
   selectedRuntime = signal<number | null>(0);
   selectedVoteCount = signal<number | null>(0);
+  includeAdult: boolean = false;
 
   sortOptions = [
     { label: 'Más populares',   value: 'popularity.desc',   },
@@ -53,7 +58,6 @@ export class DiscoverSearch implements OnInit{
   ];
 
   touchedYearTo:boolean = false;
-  includeAdult: boolean = false;
 
   openFilter: boolean = false;
 
@@ -66,7 +70,6 @@ export class DiscoverSearch implements OnInit{
 
       this.loading.set(true)
       const res = data['data']
-      console.log(res);
       
       this.list.set(res.results)
       this.totalPages = res.total_pages
@@ -86,6 +89,8 @@ export class DiscoverSearch implements OnInit{
 
     this.route.queryParamMap.subscribe(params => {
       const category = params.get('category')
+      const withGenres = params.get('genres');
+
       const sortBy = params.get('sort_by');
       const genres = params.get('with_genres');
       const yearFrom = params.get('primary_release_date.gte');
@@ -100,6 +105,21 @@ export class DiscoverSearch implements OnInit{
         console.log(this.categoryTitle());  
       }else{
         this.isCategory = false;
+      }
+
+      if(withGenres){
+        this.openGenres = true;
+      }else{
+        this.openGenres = false;
+      }
+
+      if(withGenres && genres){
+        this.isWithGenres = true;  
+        this.withGenres.set(
+          genres.split(',').map(id => +id)
+        );  
+      }else{
+        this.isWithGenres = false;
       }
       
       if (sortBy) {
@@ -252,4 +272,11 @@ export class DiscoverSearch implements OnInit{
       default: return 'no disponible'; 
     }
   }
+
+  getGenreName(id: number): string {
+    const genre = this.genreList().find((g:any) => g.id === id);
+    return genre ? genre.name : 'Desconocido';
+  }
+
+  
 }

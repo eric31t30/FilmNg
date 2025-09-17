@@ -14,6 +14,7 @@
         @include flexbox();
        
         position: relative;
+        padding: 0px 20px;
         margin: 100px 0px;
         width: 100%;
         gap: 20px;
@@ -62,16 +63,6 @@
         opacity: .3;
         animation: 60s identifier linear infinite;
     }
-
-    // @keyframes identifier {
-    //     0%{
-    //         transform: rotate(0deg) scale(.8);
-    //     }
-
-    //     100%{
-    //         transform: rotate(-360deg) scale(.8);
-    //     }
-    // }
 
     &__options{
         @include flexbox(

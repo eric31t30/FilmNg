@@ -2,14 +2,22 @@
 
   <div class="discover__info">
     <h1 class="discover__title"><span>Explora</span> películas a tu manera</h1>
-    <h2 class="discover__search-info">
-      @if(isCategory){
-        {{categoryType(categoryTitle())}}
-      }@else {
-        Busqueda por filtros
-      }
+
+    @if(isCategory){
+      <h2 class="discover__search-info">{{categoryType(categoryTitle())}}</h2>
+    }@else if(isWithGenres){
+      <div class="discover__genres-selected">
+        <h2 class="discover__search-info">Géneros seleccionados:</h2>
+        <div class="discover__show-genres">
+          @for (item of withGenres(); track $index) {
+            <p class="discover__genre-selected">{{getGenreName(item)}}</p>
+          }
+        </div>
+      </div>
+    }@else {
+      <h2 class="discover__search-info">Busqueda por filtros</h2>
+    }
       
-    </h2>
   </div>
   
   <div class="discover__content">
@@ -19,9 +27,15 @@
         <mat-expansion-panel class="discover__panel" hideToggle #fullPanel [expanded]="openFilter" [disabled]="openFilter">
           <mat-expansion-panel-header class="discover__filter-header discover__full-header">
             <mat-panel-title class="discover__filter-label">Filtros</mat-panel-title>
+            @if (!openFilter) {
               <mat-icon class="discover__filter-icon" matExpansionPanelToggleIndicator>
                 filter_alt
               </mat-icon>
+            }@else{
+              <button type="button" class="discover__mini-button discover__filter-label"(click)="filters()">
+                Filtrar
+              </button>
+            }
           </mat-expansion-panel-header >
     
           <div class="discover__options discover__full-options">
@@ -76,13 +90,12 @@
               </mat-expansion-panel>
             </mat-accordion>
             <mat-accordion class="discover__filter discover__filter--border">
-              <mat-expansion-panel class="discover__panel" #genrePanel hideToggle>
+              <mat-expansion-panel class="discover__panel" #genrePanel hideToggle [expanded]="openGenres">
                 <mat-expansion-panel-header class="discover__filter-header">
                   <mat-panel-title class="discover__filter-label">Generos</mat-panel-title>
-                   <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator [class.discover__rotate]="genrePanel.expanded">
+                    <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator [class.discover__rotate]="genrePanel.expanded">
                       expand_more
                     </mat-icon>
-    
                 </mat-expansion-panel-header >
                 <div class="discover__options discover__genres-options">
                   @for (item of genreList(); track $index) {
