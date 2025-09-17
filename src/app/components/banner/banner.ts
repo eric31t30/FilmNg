@@ -32,8 +32,6 @@ export class Banner{
   onSwiperRealIndexChange(event: any) {
     this.isFading = true;
     this.cdr.detectChanges();
-    console.log(this.moviesDataBanner);
-    
     
     setTimeout(() => {
       this.currentIndex = event.detail[0].realIndex;

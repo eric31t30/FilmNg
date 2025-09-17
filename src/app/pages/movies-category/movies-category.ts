@@ -36,6 +36,8 @@ export class MoviesCategory implements OnInit{
     this.route.data.subscribe((data:any) =>{
       const res = data['movies'];
       this.loading.set(true);
+      console.log(res);
+      
 
       this.list.set(res.results)
       this.totalPages = res.total_pages

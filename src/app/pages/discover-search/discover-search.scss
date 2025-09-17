@@ -1,0 +1,1257 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/icons' as *;
+@use '../../styles/colors' as *;
+@use '@angular/material' as mat;
+
+.discover {
+
+    @include flexbox();
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+
+    gap: 40px;
+
+    &__info {
+        @include flexbox(
+            $align: start,
+        );
+
+        gap: 30px;
+    }
+
+    &__title{
+        @include text-style(
+            $size: calc(var(--font-size-medium) + .4rem),
+        );
+
+        span{
+            color: var(--primary-color)
+        }
+    }
+
+    &__search-info{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        font-weight: 400
+    }
+
+    &__genres-selected{
+        @include flexbox(
+            $align: start,
+        );
+        gap: 14px;
+        width: 100%;
+    }
+
+    &__show-genres{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    &__genre-selected{
+        @include text-style(
+            $size: calc(var(--font-size-regular) - .1rem),
+        );
+
+
+        padding: 5px;
+        border-radius: 5px;
+        border: 2px solid rgba(14, 236, 244, .4);
+    }
+
+    &__filters-container{
+        @include flexbox();
+
+        width: 100%;
+
+        border-radius: 10px;
+        gap: 30px;
+        background-color: rgb(8, 18, 31);
+        border: 2px solid rgba(255, 255, 255, .2);
+    }
+
+    &__full-filter{
+        @include mat.expansion-overrides((
+            container-background-color: transparent,
+            header-indicator-color: white
+        ));
+        
+        width: 100%;
+        border: 0px solid rgba(255, 255, 255, .2);
+    
+        .mat-expansion-panel {
+            box-shadow: none !important;
+        }
+    }
+
+    &__full-options{
+        gap: 20px !important;
+    }
+    
+    &__header{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+        width: 100%;
+        
+        h1{
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+    }
+
+    &__filter {
+        @include mat.expansion-overrides((
+            container-background-color: transparent,
+            header-indicator-color: white
+        ));
+
+        width: 100%;
+
+        .mat-expansion-panel {
+            box-shadow: none !important;
+        }
+    }
+
+    &__filter--border{
+        ::ng-deep .mat-expansion-panel {
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, .2) !important;
+            border-radius: 0px !important;
+        }
+    }
+
+    &__subfilter {
+        @include mat.expansion-overrides((
+            container-background-color: rgb(7, 16, 27),
+            header-collapsed-state-height: 35px,
+        ));
+
+        .mat-expansion-panel {
+            background-color: rgb(7, 16, 27) !important;
+            border-radius: 7px !important;
+        }
+    }
+
+    &__subfilter--border {
+        ::ng-deep .mat-expansion-panel {
+            border: 2px solid rgba(255, 255, 255, .2) !important;
+            border-radius: auto !important;
+        }
+    }
+
+    &__panel{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+        );
+        
+        width: 100%;
+        background: transparent;
+        border: none;    
+    }
+
+    &__filter-header {
+        @include flexbox(
+            $direction: row
+        );
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        width: 100%;
+        padding: 0px 18px !important;
+    }
+
+    &__filter-label{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        font-weight: 400;
+    }
+
+    &__panel-icon {
+        @include icon-size(
+            $size: calc(var(--font-size-medium) + .4rem)
+        );
+        transition: all .5s ease;
+        margin-left: 20px;
+    }
+
+    &__filter-value {
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+        font-weight: 400;
+        line-height: 1.5 !important;
+    }
+
+    &__panel-subicon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .4rem)
+        );
+        transition: all .5s ease;
+        transform: rotate(0deg);
+    }
+    
+    &__rotate {
+        transform: rotate(-180deg);
+    }
+
+    &__options {
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+        );
+
+        width: 100%;
+    }
+
+    &__option{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+
+        cursor: pointer;
+        transition: all .5s ease;
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+
+        &:hover{
+            background-color: var(--secondary-color);
+        }
+    }
+
+    &__option-icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+
+        margin-left: 10px;
+    }
+
+    &__option--selected{
+        background-color: var(--secondary-color);
+    }
+    
+    &__sort-options {
+        gap: 10px;
+    }
+
+    &__sort-option{
+        padding: 5px 10px;
+    }
+
+    &__genres-options{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+            $direction: row
+        );
+
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    &__genre-option{
+        width: auto;
+        border-radius: 10px;
+        padding: 7px 10px;
+        border: 2px solid rgba(60, 66, 185, .6);
+
+        &:hover {
+            background-color: var(--secondary-color);
+        }
+    }
+
+    &__filter-year{
+        ::ng-deep .mat-expansion-panel-content-wrapper{
+            width: 100%;
+        }
+    }
+
+    &__release-container{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 15px;
+        width: 100%;
+    }
+
+    &__inputs {
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        width: 100%;
+    }
+
+    &__input-container{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 10px;
+        
+        label{
+            color: rgba(255, 255, 255, .8);
+            font-weight: 400;
+        }
+    }
+
+    &__input-wrapper{
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
+
+        gap: 10px;
+        border: 2px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        padding: 8px 10px;
+        width: auto;
+    }
+
+    &__year-icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+    }
+
+    &__filter-input{
+        background: transparent;
+        border: none;
+        width: 6ch;
+
+        &:focus{
+            outline: none;
+        }
+    }
+
+    &__bar-container{
+        @include flexbox();
+    }
+
+    &__show-rating{
+        color: rgba(255, 255, 255, .6) !important;
+        font-weight: 400;
+    }
+
+    &__bar{
+        @include flexbox(
+            $direction: row
+        );
+        width: 100%;
+        gap: 5px;
+    }
+
+    &__range-input{
+        width: 100%;
+        cursor: pointer;
+        border-radius: 4px;
+        outline: none;
+        transition: background 0.3s;
+
+        @include mat.slider-overrides((
+            active-track-color: var(--secondary-color),
+            inactive-track-color: rgba(255, 255, 255, .3),
+            handle-color: var(--secondary-color),
+
+            active-track-height: 6px,
+            handle-height: 20px,
+            handle-width: 20px,
+        ));
+    }
+
+    ::ng-deep .mdc-slider__thumb-knob {
+        &::after {
+            content: '';
+            position: absolute;
+            display: flex;
+            left: 0px;
+            top: 0px;
+            width: 12px;
+            height: 12px;
+            background-color: rgb(0, 0, 0);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &__switch{
+        @include flexbox(
+            $justify: flex-start,
+
+            $direction: row
+        );
+
+        width: 100%;
+        gap: 10px;
+    }
+
+    &__switch-button{
+        position: relative;
+        background: rgba(255, 255, 255, .1);
+        border-radius: 20px;
+        width: 50px;
+        padding: 4px 4px;
+        cursor: pointer;
+        transition: all .5s ease;
+        border: 2px solid rgba(255, 255, 255, .2);
+    }
+
+    &__switch-circle{
+        position: relative;
+        left: 0px;
+        width: 16px;
+        height: 16px;
+        background-color: rgb(7, 16, 27);
+        border-radius: 50%;
+        transition: all .3s ease;
+    }
+
+    &__switch-button--active{
+        background-color: var(--secondary-color);
+        box-shadow: 0px 0px 10px var(--secondary-color);
+    }
+
+    &__switch-circle--active{
+        left: 100%;
+        transform: translate(-100%, 0%);
+    }
+
+    &__reset {
+        background-color: transparent;
+        border: 2px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        padding: 5px 10px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    &__filter-button{
+        @include flexbox(
+            $direction: row
+        );
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+
+        width: 100%;
+        background: var(--secondary-color);
+        border: none;
+        padding: 8px 10px;
+        border-radius: 10px;
+        gap: 10px;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: all .2s ease;
+
+        &:hover{
+            background: rgb(77, 83, 197);
+        }
+    }
+
+    &__filter-icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+    }
+
+    &__mini-button{
+        display: none;
+        transition: all .2s ease;
+        
+        &:hover {
+            background: rgb(77, 83, 197);
+        }
+    }
+
+    &__hide{
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__none {
+        @include flexbox();
+        width: 100%;
+        gap: 30px;
+        margin-top: 60px;
+    }
+
+    &__none-text {
+        @include text-style($size: calc(var(--font-size-medium) - .2rem),
+        );
+        text-align: center;
+    }
+
+    &__none-text--cyan {
+        color: var(--primary-color)
+    }
+
+    &__none-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+@media (min-width: 700px) {
+    .discover {
+    
+        @include flexbox(
+            $align: start
+        );
+        padding: 170px 50px;
+        gap: 60px;
+
+        &__info {     
+            gap: 40px;
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .7rem),
+            );
+
+            span {
+                color: var(--primary-color)
+            }
+        }
+        
+        &__search-info {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
+        }
+
+        &__genres-selected {
+            gap: 16px;
+        }
+
+        &__show-genres {
+            gap: 14px;
+        }
+
+        &__genre-selected {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+            );
+
+            padding: 7px;
+        }
+
+        &__filters-container {
+            gap: 40px;
+            padding: 10px;
+        }
+
+        &__full-filter{
+            @include mat.expansion-overrides((
+                header-collapsed-state-height: 70px,
+            ));
+        }
+        
+        &__full-options {
+            gap: 30px !important;
+        }
+
+        &__filter {
+            @include mat.expansion-overrides((
+                header-collapsed-state-height: 70px,
+            ));
+        }
+
+        &__subfilter {
+            @include mat.expansion-overrides((
+                header-collapsed-state-height: 50px,
+            ));
+        }
+
+        &__filter-label {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .3rem),
+            );
+
+            font-weight: 400;
+        }
+
+        &__panel-icon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + 1rem)
+            );
+        }
+
+        &__panel-subicon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .6rem)
+            );
+        }
+
+        &__filter-value {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+            );
+            font-weight: 400;
+        }
+
+        &__options {
+            margin: 20px 0px;
+            width: 100%;
+        }
+
+        &__option-icon {
+            margin-left: 20px;
+        }
+
+        &__genres-options {
+            gap: 15px;
+        }
+
+        &__release-container {
+            gap: 35px;
+            width: 100%;
+        }
+
+        &__input-wrapper {
+            gap: 30px;
+            padding: 12px 12px;
+        }
+
+        &__bar-container {
+            gap: 15px;
+            margin: 0px;
+        }
+
+        &__range-input {
+
+            @include mat.slider-overrides((
+                active-track-height: 10px,
+                handle-height: 30px,
+                handle-width: 30px,
+            ));
+        }
+
+        ::ng-deep .mdc-slider__thumb-knob {
+            &::after {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        &__switch {
+            gap: 20px;
+        }
+
+        &__switch-button {
+            border-radius: 20px;
+            width: 70px;
+            padding: 5px 5px;
+        }
+
+        &__switch-circle {
+            left: 0px;
+            width: 22px;
+            height: 22px;
+        }
+
+        &__switch-circle--active {
+            left: 100%;
+            transform: translate(-100%, 0%);
+        }
+
+        &__reset {
+            padding: 10px 22px;
+        }
+
+        &__filter-button {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
+
+            padding: 10px 10px;
+            gap: 20px;
+        }
+
+        &__filter-icon {
+            @include icon-size($size: calc(var(--font-size-regular) + .4rem));
+        }
+
+        &__full-filter {
+            @include mat.expansion-overrides((
+                header-collapsed-state-height: 40px,
+            ));
+        }
+
+        &__none {
+            gap: 70px;
+            margin-top: 80px;
+            margin-bottom: 100px;
+        }
+
+        &__none-text {
+            @include text-style($size: calc(var(--font-size-medium)),
+            );
+        }
+
+        &__none-icon {
+            width: 80px;
+            height: 80px;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .discover {
+
+        padding: 180px 50px;
+        gap: 80px;
+
+        &__info {
+            gap: 40px;
+        }
+        
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .6rem),
+            );
+        }
+ 
+        &__search-info {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .7rem),
+            );
+        }
+
+        &__genres-selected {
+            gap: 18px;
+        }
+
+        &__show-genres {
+            gap: 16px;
+            width: 70%;
+        }
+
+        &__genre-selected {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+
+            padding: 8px;
+        }
+
+        &__filters-container {
+            gap: 40px;
+            padding: 10px 30px;
+            border-radius: 15px;
+        }
+
+        &__full-options {
+            gap: 40px !important;
+        }
+
+        &__filter-label {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .7rem),
+            );
+        }
+
+        &__panel-icon {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) + .5rem)
+            );
+        }
+
+        &__filter-value {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .3rem),
+            );
+        }
+
+        &__panel-subicon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + 1rem)
+            );
+        }
+
+        &__genres-options {
+            gap: 20px;
+        }
+
+        &__genre-option {
+            padding: 9px 12px;
+            border: 3px solid rgba(60, 66, 185, .6);
+        }
+
+        &__inputs {
+            @include flexbox(
+                $justify: flex-start,
+                $direction: row
+            );
+
+            gap: 80px;
+        }
+
+        &__switch {
+            gap: 20px;
+        }
+
+        &__switch-button {
+            border-radius: 20px;
+            width: 80px;
+            padding: 5px 5px;
+        }
+
+        &__switch-circle {
+            left: 0px;
+            width: 26px;
+            height: 26px;
+        }
+
+        &__switch-circle--active {
+            left: 100%;
+            transform: translate(-100%, 0%);
+        }
+
+        &__reset {
+            padding: 14px 24px;
+        }
+
+        &__filter-button {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .7rem),
+            );
+
+            padding: 12px 10px;
+            gap: 40px;
+        }
+
+        &__filter-icon {
+            @include icon-size($size: calc(var(--font-size-regular) + .6rem));
+        }
+
+        &__none-text {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .3rem),
+            );
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .discover {
+
+        gap: 60px;
+        padding: 150px 80px;
+
+        &__info {
+            gap: 30px;
+        }
+    
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium)),
+            );
+        }
+    
+        &__search-info {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
+        }
+
+        &__genre-selected {
+            @include text-style($size: calc(var(--font-size-regular) - .1rem),
+            );
+
+            padding: 5px;
+        }
+
+        &__content {
+            @include flexbox(
+                $justify: space-between,
+                $align: start,
+                $direction: row
+            );
+            
+            gap: 50px;
+        }
+
+        &__filters-container {
+            padding: 0px 5px;
+            padding-top: 15px;
+            border-radius: 10px;
+            width: 70%;
+        }
+
+        &__full-filter {
+            .discover__full-header {
+                padding: 0px 18px !important;
+                    
+            }
+
+            ::ng-deep .mat-expansion-panel-body {
+                padding: 0 20px 16px;
+            }
+        }
+
+        &__filter {
+
+            ::ng-deep .mat-expansion-panel-body {
+                padding: 0 5px 10px !important;
+            }
+
+        }
+
+        &__subfilter {
+
+            .discover__filter-header {
+                height: 30px !important;
+                padding: 0px 10px !important;
+            }
+        }
+
+        &__filter-header {
+            height: 50px !important;
+            width: 100%;
+            padding: 0px 0px !important;
+        }
+
+        &__filter-label {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: white !important
+            );
+        }
+
+        &__panel-icon {
+            @include icon-size($size: calc(var(--font-size-medium)));
+        }
+
+        &__panel-subicon {
+            @include icon-size($size: calc(var(--font-size-regular) + .6rem));
+        }
+
+        &__filter-value {
+            @include text-style($size: calc(var(--font-size-regular) - .1rem),
+            );
+        }
+
+        &__options {
+            margin: 20px 0px;
+            width: 100%;
+        }
+
+        &__sort-option {
+            padding: 5px 10px;
+        }
+
+        &__genres-options {
+            gap: 12px;
+        }
+
+        &__genre-option {
+            padding: 6px 10px;
+            border: 2px solid rgba(60, 66, 185, .6);
+        }
+
+        &__release-container {
+            gap: 35px;
+            width: 100%;
+        }
+
+        &__year-icon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular))
+            );
+        }
+
+        &__inputs {
+            @include flexbox(
+                $justify: space-between,
+                $align: start
+            );
+
+            gap: 20px;
+        }
+
+        &__input-wrapper {
+            gap: 30px;
+            padding: 12px 12px;
+        }
+
+        &__bar-container {
+            gap: 15px;
+            margin: 0px;
+        }
+
+        &__range-input {
+
+            @include mat.slider-overrides((
+                active-track-height: 5px,
+                handle-height: 20px,
+                handle-width: 20px,
+            ));
+        }
+
+        ::ng-deep .mdc-slider__thumb-knob {
+            &::after {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        &__switch {
+            gap: 12px;
+        }
+
+        &__switch-button {
+            width: 50px;
+        }
+
+        &__switch-circle {
+            width: 14px;
+            height: 14px;
+        }
+
+        &__switch-circle--active {
+            left: 100%;
+            transform: translate(-100%, 0%);
+        }
+
+        &__reset {
+            padding: 8px 18px;
+        }
+
+        &__filter-button {
+            @include text-style($size: calc(var(--font-size-regular)),
+            );
+
+            padding: 12px 10px;
+            gap: 10px;
+        }
+
+        &__filter-icon {
+            @include icon-size($size: calc(var(--font-size-regular)));
+        }
+
+        &__mini-button {
+            @include flexbox();
+
+            background: var(--secondary-color);
+            border: none;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        &__none {
+            width: 150%;
+            gap: 70px;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        &__none-text {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem),
+            );
+        }
+    }
+
+    app-paginated-list {
+        ::ng-deep .list {
+            margin-top: 0px;
+            .list__container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 50px 50px;
+            }
+
+            .list__title {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .1rem),
+                );      
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .discover {
+
+        gap: 60px;
+        padding: 150px 150px;
+
+        &__info {
+            gap: 30px;
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .4rem),
+            );
+        }
+
+        &__search-info {
+            @include text-style($size: calc(var(--font-size-regular) + .3rem),
+            );
+        }
+
+        &__show-genres {
+            gap: 14px;
+        }
+
+        &__content {    
+            gap: 150px;
+        }
+
+        &__filters-container {
+            padding: 0px 5px;
+            padding-top: 15px;
+            width: 50%;
+        }
+
+        &__full-options{
+            gap: 20px !important;
+        }
+
+        &__filter {
+
+            ::ng-deep .mat-expansion-panel-body {
+                padding: 0 10px 10px !important;
+            }
+
+        }
+
+        &__subfilter {
+
+            .discover__filter-header {
+                height: 40px !important;
+                padding: 0px 10px !important;
+            }
+        }
+
+        &__filter-header {
+            height: 50px !important;
+        }
+
+        &__filter-label {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: white !important
+            );
+        }
+
+        &__panel-icon {
+            @include icon-size($size: calc(var(--font-size-medium) - .2rem));
+        }
+
+        &__panel-subicon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .3rem)
+            );
+        }
+
+        &__filter-value {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+            );
+
+            font-weight: 300;
+        }
+
+        &__options {
+            margin: 10px 0px;
+            gap: 10px;
+        }
+
+        &__genres-options {
+            gap: 12px;
+        }
+
+        &__genre-option {
+            padding: 5px 8px;
+        }
+
+        &__release-container {
+            gap: 35px;
+        }
+
+        &__year-icon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) - .1rem)
+            );
+        }
+
+        &__inputs {
+            gap: 20px;
+        }
+
+        &__input-wrapper {
+            gap: 30px;
+            padding: 8px;
+        }
+
+        &__reset {
+            padding: 6px 15px;
+            margin-top: 10px;
+        }
+
+        &__filter-button {
+            @include text-style($size: calc(var(--font-size-regular)),
+            );
+
+            padding: 12px 10px;
+            gap: 10px;
+        }
+
+        &__filter-icon {
+            @include icon-size($size: calc(var(--font-size-regular)));
+        }
+
+        &__mini-button {
+            @include flexbox();
+            padding: 8px 16px;
+        }
+
+        &__none-text {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem),
+            );
+        }
+    }
+
+    app-paginated-list {
+        ::ng-deep .list {
+            margin-top: 0px;
+            .list__container {
+                gap: 60px 120px;
+            }
+
+            .list__title {
+                @include text-style(
+                    $size: calc(var(--font-size-regular)),
+                );
+            }
+        }
+    }
+}

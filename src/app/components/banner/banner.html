@@ -79,7 +79,13 @@
   
     <div class="banner__genres" aria-label="Géneros"  [class.is-fading]="isFading">
       @for (genre of moviesDataBanner[currentIndex]?.genres.slice(0, 3); track genre.id) {
-        <p class="banner__genre" [routerLink]="['/genres',genre.id]">{{ genre.name }}</p>
+        <p 
+          class="banner__genre" 
+          [routerLink]="['discover/movies']"  
+          [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
+        >
+          {{ genre.name }}
+        </p>
       }
     </div>
   
@@ -95,12 +101,3 @@
   <div class="banner__deco banner__deco-2"></div>
 
 </main>
-
-<!-- effect="slide"
-    speed=""
-    loop="false"
-    loopedSlides="16"
-    slides-per-view="1"
-    slides-per-group="1"
-    autoplay-delay="10000"
-    autoplay-disable-on-interaction="false" -->

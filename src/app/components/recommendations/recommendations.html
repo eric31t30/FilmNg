@@ -20,10 +20,12 @@
         </div>
 
         <div class="recommendations__options">
-            <a [routerLink]="['/genres', 28]">Generos</a>
-            <a [routerLink]="['/movies', 'popular']">Populares</a>
-            <a [routerLink]="['/movies', 'upcoming']">Proximamente</a>
-            <a [routerLink]="['/movies', 'top_rated']">Mejor valoradas</a>
+            <a [routerLink]="['/discover/movies']">Busqueda por filtros</a>
+            <a [routerLink]="['/discover/movies']" [queryParams]="{ page: 1, category: 'popular'}">Populares</a>
+            <a [routerLink]="['/discover/movies']" [queryParams]="{ page: 1, category: 'upcoming'}">Proximamente</a>
+            <a [routerLink]="['/discover/movies']" [queryParams]="{ page: 1, category: 'top_rated'}">Mejor valoradas</a>
+            <a [routerLink]="['/discover/movies']" [queryParams]="{ page: 1, genres: 'true', with_genres: 28}">Generos de accion</a>
+            <a [routerLink]="['/discover/movies']" [queryParams]="{ page: 1, genres: 'true', with_genres: 12}">Generos de aventura</a>
         </div>
     
         <img class="recommendations__decoration" src="/assets/background/spiral.svg" alt="">

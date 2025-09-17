@@ -20,7 +20,9 @@
                         icon="/icons/sad.svg"
                         />
                     }
-                    <p class="list__title" [routerLink]="['/movie', item.id]">{{item.title | truncate: 50}}</p>
+                    <div class="list__title-container">
+                        <p class="list__title" [routerLink]="['/movie', item.id]">{{item.title | truncate: 50}}</p>
+                    </div>
                 </div>
             }
         </div>
