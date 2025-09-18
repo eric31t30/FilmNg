@@ -40,8 +40,12 @@ $list-img-size: 70px;
         gap: 30px;
     }
 
-    &__profile{
+    &__img-container {
         width: $img-width;
+    }
+
+    &__profile{
+        width: 100%;
         height: auto;
         border-radius: 10px;
         z-index: var(--z-index-3);
@@ -87,8 +91,6 @@ $list-img-size: 70px;
     }
 
     &__placeholder{
-        width: $img-width;
-        height: 250px;
         border-radius: 10px;
         z-index: var(--z-index-3);
     }
@@ -396,7 +398,7 @@ $list-img-size: 70px;
 
 @media (min-width: 700px) {
 
-    $img-width: 220px;
+    $img-width: 240px;
     $list-img-size: 100px;
 
     .actor{
@@ -418,7 +420,7 @@ $list-img-size: 70px;
             gap: 30px;
         }
 
-        &__profile {
+        &__img-container {
             width: $img-width;
         }
 
@@ -450,11 +452,6 @@ $list-img-size: 70px;
             &:hover {
                 transform: scale(1.1);
             }
-        }
-
-        &__placeholder {
-            width: $img-width;
-            height: 250px;
         }
 
         &__text {
@@ -629,7 +626,7 @@ $list-img-size: 70px;
             gap: 30px;
         }
 
-        &__profile {
+        &__img-container {
             width: $img-width;
         }
 
@@ -660,11 +657,6 @@ $list-img-size: 70px;
         &__social-icon {
             width: 45px;
             height: 45px;
-        }
-
-        &__placeholder {
-            width: $img-width;
-            height: 250px;
         }
 
         &__text {
@@ -852,7 +844,7 @@ $list-img-size: 70px;
             gap: 30px;
         }
 
-        &__profile {
+        &__img-container {
             width: $img-width;
         }
 
@@ -881,11 +873,6 @@ $list-img-size: 70px;
             width: 30px;
             height: 30px;
 
-        }
-
-        &__placeholder {
-            width: $img-width;
-            height: 250px;
         }
 
         &__text {
@@ -1080,7 +1067,7 @@ $list-img-size: 70px;
             
         }
 
-        &__profile {
+        &__img-container {
             width: $img-width;
         }
 
@@ -1099,11 +1086,6 @@ $list-img-size: 70px;
 
         &__age {
             @include text-style($size: calc(var(--font-size-regular) + .1rem));
-        }
-
-        &__placeholder {
-            width: $img-width;
-            height: 250px;
         }
 
         &__text {

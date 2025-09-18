@@ -14,31 +14,34 @@
                             [alt]="movie().title || 'Póster de la película'"
                             />
                             <div class="movie-detail__gradient" [ngClass]="{'less-gradient': isHovered}"></div>
-                        </div>
-                        
+                        </div>                        
                     }@else {
-                        <div class="movie-detail__top-space"></div>
-                        <app-placeholder
-                            type="backdrop"
-                            message="Póster no disponible"
-                            icon="/icons/sad.svg"
-                        />
+                        <div class="movie-detail__banner-container">
+                            <div class="movie-detail__top-space"></div>
+                            <app-placeholder
+                                type="backdrop"
+                                message="Póster no disponible"
+                                icon="/icons/sad.svg"
+                            />
+                        </div>
                     }
 
                     <header class="movie-detail__overlay">
                     
                         <div class="movie-detail__poster-wrapper" [ngClass]="{'is-focused': isHovered}">
                             @if (movie().poster_path) {
-                              <img
-                                class="movie-detail__poster"
-                                [src]="'https://image.tmdb.org/t/p/original' + movie().poster_path"
-                                [alt]="movie().title || 'Póster de la película'"
-                              />
+                                <img
+                                  class="movie-detail__poster"
+                                  [src]="'https://image.tmdb.org/t/p/original' + movie().poster_path"
+                                  [alt]="movie().title || 'Póster de la película'"
+                                />
                             } @else {
-                              <app-placeholder
-                                message="Póster no disponible"
-                                icon="/icons/sad.svg"
-                              />
+                                <app-placeholder
+                                    type="poster"
+                                    message="Póster no disponible"
+                                    icon="/icons/sad.svg"
+                                    class="movie-detail__poster-placeholder"
+                                />
                             }
                         </div>
                     

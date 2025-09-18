@@ -68,9 +68,9 @@ export class MovieDetail implements OnInit{
       // Details
 
       this.movie.set(details);
-      console.log(details);
+      console.log(this.movie());
       
-
+      
       // Trailer
       let trailer = details.videos.results.filter((video: any) => 
         video.site === 'YouTube' &&
@@ -95,7 +95,6 @@ export class MovieDetail implements OnInit{
       this.movieTrailer.set(uniqueByPrefix);
       
       // Cast
-      console.log(details.credits.cast);
       const cast = details.credits.cast  
         .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
         .sort((a: any, b: any) => a.order - b.order)
@@ -144,9 +143,7 @@ export class MovieDetail implements OnInit{
 
   
       const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
-      this.stars.set(starsArr)
-      console.log(starsArr);
-      
+      this.stars.set(starsArr) 
     });
   }
 

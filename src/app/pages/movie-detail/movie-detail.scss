@@ -74,11 +74,12 @@ $loader-animation: loader .7s linear alternate infinite;
     }
 
     &__poster-wrapper{
+        width: 185px;
         transition: all .4s linear;
     }
 
     &__poster {
-        width: 185px;
+        width: 100%;
         object-fit: cover;
         position: relative;
         z-index: var(--z-index-2);

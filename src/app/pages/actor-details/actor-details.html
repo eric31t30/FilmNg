@@ -8,41 +8,44 @@
             <div class="actor__info">
 
                 <div class="actor__division actor__division--1">
-                    @if (actor().profile_path) {
-                        <div class="actor__profile-container">
-                            <img
+                
+                    <div class="actor__profile-container">
+                        <div class="actor__img-container">
+                            @if (actor().profile_path) {
+                                <img
                                 class="actor__profile"
                                 [src]="'https://image.tmdb.org/t/p/w500' + actor().profile_path"
                                 [alt]="actor().name || 'imagen de actor'"
-                            />
-                            <div class="actor__name-container">
-                                <h1 class="actor__name">{{actor().name}}</h1>
-                                <span class="actor__age">
-                                    {{actorAge}} años
-                                    @if(actor().deathday){
-                                        (fallecido)
-                                    }
-                                </span>
-                                @if (actorSocial().length > 0) {
-                                    <div class="actor__social-media">
-                                        @for (item of actorSocial(); track $index) {
-                                            <a class="actor__link" [href]='item.socialWeb' target="_blank">
-                                                <img class="actor__social-icon" [src]="item.icon" alt="">
-                                            </a>
-                                        }
-                                    </div>
-                                }
-                            </div>
+                                />
+                            }@else{
+                                <app-placeholder
+                                class="actor__placeholder"
+                                type="poster"
+                                message="Imagen no disponible"
+                                icon="/icons/sad.svg"
+                                />
+                            }
                         </div>
-                    }@else{
-                        <app-placeholder
-                        class="actor__placeholder"
-                        type="poster"
-                        message="Imagen no disponible"
-                        icon="/icons/sad.svg"
-                        />
-                    }
-
+                        <div class="actor__name-container">
+                            <h1 class="actor__name">{{actor().name}}</h1>
+                            <span class="actor__age">
+                                {{actorAge}} años
+                                @if(actor().deathday){
+                                    (fallecido)
+                                }
+                            </span>
+                            @if (actorSocial().length > 0) {
+                                <div class="actor__social-media">
+                                    @for (item of actorSocial(); track $index) {
+                                        <a class="actor__link" [href]='item.socialWeb' target="_blank">
+                                            <img class="actor__social-icon" [src]="item.icon" alt="">
+                                        </a>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    
                     <div class="actor__text">
                         <section class="actor__personal-info">
                             <div class="actor__info-title">

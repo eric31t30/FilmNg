@@ -30,7 +30,7 @@
                 background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
             }
 
-            &__poster{
+            &__poster-wrapper{
                 width: $img-700;
             }
 
@@ -218,10 +218,19 @@
                 height: 70px;
             }
 
-            &__poster {
+            &__poster-wrapper{
                 width: 280px;
             }
 
+            &__poster-placeholder,
+            &__poster{
+                width: 280px;
+            }
+
+            &__poster-placeholder{
+                display: block;
+            }
+            
             &__overlay {
                 @include flexbox(
                     $justify: flex-start,
@@ -573,10 +582,13 @@
                 @include flexbox(
                     $align: end,
                 );
-            }
-        
-            &__poster {
+
                 width: $img-1280;
+            }
+
+            &__poster-placeholder,
+            &__poster {
+                width: 100%
             }
         
             &__overlay {
@@ -892,7 +904,8 @@
             &__top-space {
                 height: 40px;
             }
-            &__poster {
+
+            &__poster-wrapper {
                 width: 260px;
             }
         
