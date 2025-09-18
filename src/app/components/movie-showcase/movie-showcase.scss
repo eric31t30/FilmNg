@@ -46,6 +46,10 @@
             .showcase__button{
                 animation-name: visible;
             }
+
+            &__backdrop-placeholder{
+                filter: brightness(.2);
+            }
         }
     }
 

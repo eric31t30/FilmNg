@@ -56,7 +56,9 @@ export class Home implements OnInit{
         this.moviesDataBanner.set(bannerMovies);
         if (this.moviesDataBanner().length > 0) this.pass.set(true);
 
-        this.popularMovies.set(popular);
+        const popularBackdrop = popular.filter((m: any) => m.backdrop_path);
+        this.popularMovies.set(popularBackdrop);
+        
         this.upcomingMovies.set(upcoming);
         this.thisWeek.set(thisWeek);
 
