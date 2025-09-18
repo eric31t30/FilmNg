@@ -13,16 +13,5 @@ import { Placeholder } from '../../shared/placeholder/placeholder';
 export class TopList {
 
   @Input() details: any[] = []
-  
-  @ViewChild('swiper', { static: false }) swiperRef!: ElementRef;
-
-  ngAfterViewInit() {
-    const swiperEl = this.swiperRef.nativeElement;
-    swiperEl.freeMode = {
-      enabled: true,
-      momentum: false,
-    };
-    swiperEl.initialize();
-  }
 
 }
