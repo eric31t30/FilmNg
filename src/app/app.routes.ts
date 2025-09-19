@@ -16,7 +16,7 @@ export const routes: Routes = [
         path: 'movie/:id',
         loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
         resolve: {
-            movieData: movieDetailsResolver
+            mediaData: movieDetailsResolver
         },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },

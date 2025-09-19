@@ -53,108 +53,92 @@ export class MovieDetail implements OnInit{
 
   isHovered = false;
 
-  loadMovie(id: number): void {
-
-    this.loading.set(true);
-
-    forkJoin({
-      details: this.tmdb.getMediaDetails('movie', id, 'videos,credits'),
-      providers: this.tmdb.getWatchProviders('movie', id),
-      similar: this.tmdb.getMediaByRelationType('movie', id, "similar", 1, this.requiredFields),
-      recommendations: this.tmdb.getMediaByRelationType('movie', id, "recommendations", 1, this.requiredFields)
-    }).subscribe(({ details, providers, similar, recommendations }) => {
-
-
-      // Details
-
-      this.movie.set(details);
-      console.log(this.movie());
-      
-      
-      // Trailer
-      let trailer = details.videos.results.filter((video: any) => 
-        video.site === 'YouTube' &&
-        video.type === 'Trailer' &&
-        video.official === true
-      ).slice(0, 2);
-      
-      if (!trailer) {
-        trailer = details.videos.results.find((video: any) =>
-          video.site === 'YouTube' && video.type === 'Trailer'
-        );
+ 
+  processData({ details, providers, similar, recommendations }: any): void {
+    
+    // Details
+    this.movie.set(details);
+    console.log(this.movie());
+    
+    // Trailer
+    let trailer = details.videos.results.filter((video: any) => 
+      video.site === 'YouTube' &&
+      video.type === 'Trailer' &&
+      video.official === true
+    ).slice(0, 2);
+    
+    if (!trailer) {
+      trailer = details.videos.results.find((video: any) =>
+        video.site === 'YouTube' && video.type === 'Trailer'
+      );
+    }
+    const uniqueByPrefix = trailer.reduce((acc: any[], curr: any) => {
+      const prefix = curr.id.substring(0, 6);
+      if (!acc.some(t => t.id.substring(0, 6) === prefix)) {
+        acc.push(curr);
       }
-
-      const uniqueByPrefix = trailer.reduce((acc: any[], curr: any) => {
-        const prefix = curr.id.substring(0, 6);
-        if (!acc.some(t => t.id.substring(0, 6) === prefix)) {
-          acc.push(curr);
-        }
-        return acc;
-      }, []);
-
-      this.movieTrailer.set(uniqueByPrefix);
-      
-      // Cast
-      const cast = details.credits.cast  
-        .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
-        .sort((a: any, b: any) => a.order - b.order)
-        .slice(0, 30)
-        .map((c: any)=>({
-          ...c,
-          mainCharacter: c.character.split('/')[0].trim(),
-          allCharacters: c.character.split('/').length
-        }))
-      this.movieCast.set(cast);
-      
+      return acc;
+    }, []);
+    this.movieTrailer.set(uniqueByPrefix);
     
-      // Crew
-      const director = details.credits.crew.find((p: any) => p.job === 'Director');
-      const writer = details.credits.crew.find((p: any) => p.job === 'Writer');
-      this.movieDirector.set(director);
-      this.movieWriter.set(writer);
-
-      // Idioma original
-      const displayNames = new Intl.DisplayNames(['es'], { type: 'language' });
-      const code = details.original_language ?? 'en';
-      this.originalLanguage.set(displayNames.of(code) ?? code);
-
-      // Providers
-
-      const region = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]?.toUpperCase();
-      const country = providers.results[region] ? region : 'US';
-      const result = providers.results[country];
-
-      const providersMap: Record<string, any> = {};
-      if (result?.flatrate) providersMap['flatrate'] = result.flatrate;
-      if (result?.rent) providersMap['rent'] = result.rent;
-      if (result?.buy) providersMap['buy'] = result.buy;
-
-      this.watchProviders.set(providersMap);
-      this.tabOptions = Object.keys(providersMap);
-      this.tabType = this.tabOptions[0];
-
-      // Related movies
-      this.similarMovies.set(similar);
-      this.recommendedMovies.set(recommendations);
+    // Cast
+    const cast = details.credits.cast  
+      .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
+      .sort((a: any, b: any) => a.order - b.order)
+      .slice(0, 30)
+      .map((c: any)=>({
+        ...c,
+        mainCharacter: c.character.split('/')[0].trim(),
+        allCharacters: c.character.split('/').length
+      }))
+    this.movieCast.set(cast);
     
-      this.loading.set(false);
-
-      this.scroller.scrollToPosition([0, 0]);
-
   
-      const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
-      this.stars.set(starsArr) 
-    });
-  }
+    // Crew
+
+    const director = details.credits.crew.find((p: any) => p.job === 'Director');
+    const writer = details.credits.crew.find((p: any) => p.job === 'Writer');
+    this.movieDirector.set(director);
+    this.movieWriter.set(writer);
+
+    // Idioma original
+
+    const displayNames = new Intl.DisplayNames(['es'], { type: 'language' });
+    const code = details.original_language ?? 'en';
+    this.originalLanguage.set(displayNames.of(code) ?? code);
+
+    // Providers
+
+    const region = Intl.DateTimeFormat().resolvedOptions().locale.split('-')[1]?.toUpperCase();
+    const country = providers.results[region] ? region : 'US';
+    const result = providers.results[country];
+    const providersMap: Record<string, any> = {};
+    if (result?.flatrate) providersMap['flatrate'] = result.flatrate;
+    if (result?.rent) providersMap['rent'] = result.rent;
+    if (result?.buy) providersMap['buy'] = result.buy;
+    this.watchProviders.set(providersMap);
+    this.tabOptions = Object.keys(providersMap);
+    this.tabType = this.tabOptions[0];
+
+    // Related movies
+
+    this.similarMovies.set(similar);
+    this.recommendedMovies.set(recommendations);
+  
+    this.loading.set(false);
+    this.scroller.scrollToPosition([0, 0]);
+
+    const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
+    this.stars.set(starsArr) 
+  };
+  
 
 
   ngOnInit(): void {
-    this.route.data.subscribe((data) => {
-      const movie = data['movieData'];
-      
-      if (movie) {
-        this.loadMovie(movie.id);
-      }
+    this.route.data.subscribe(({ mediaData }) => {
+      if (mediaData) {
+        this.processData(mediaData);
+      } 
     });
   }
 
