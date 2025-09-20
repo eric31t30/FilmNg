@@ -38,6 +38,8 @@ export class MovieDetail implements OnInit{
   movieWriter = signal<any | null>(null);
   similarMovies = signal<any | null>(null);
   recommendedMovies = signal<any | null>(null);
+  posters = signal<any | null>(null);
+  backdrops = signal<any | null>(null);
 
   originalLanguage = signal<string | any>('');
   watchProviders = signal<any | null>(null);
@@ -54,7 +56,7 @@ export class MovieDetail implements OnInit{
   isHovered = false;
 
  
-  processData({ details, providers, similar, recommendations }: any): void {
+  processData({ details, providers, similar, recommendations, images }: any): void {
     
     // Details
     this.movie.set(details);
@@ -124,12 +126,23 @@ export class MovieDetail implements OnInit{
 
     this.similarMovies.set(similar);
     this.recommendedMovies.set(recommendations);
-  
-    this.loading.set(false);
+
+    // images
+
+    console.log(images);
+
+    this.posters.set(images.posters.filter((poster: any) => poster.iso_639_1 === null).slice(0, 9));
+    console.log(this.posters());
+
+    this.backdrops.set(images.backdrops.filter((backdrop: any) => backdrop.iso_639_1 === null).slice(0, 9));
+    console.log(this.backdrops());
+    
     this.scroller.scrollToPosition([0, 0]);
 
     const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
     this.stars.set(starsArr) 
+
+    this.loading.set(false);
   };
   
 

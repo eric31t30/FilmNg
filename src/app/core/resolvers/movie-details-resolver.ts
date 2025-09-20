@@ -12,6 +12,7 @@ export const movieDetailsResolver: ResolveFn<any> = (route, state) => {
     details: tmdb.getMediaDetails('movie', id, 'videos,credits'),
     providers: tmdb.getWatchProviders('movie', id),
     similar: tmdb.getMediaByRelationType('movie', id, "similar", 1, []),
-    recommendations: tmdb.getMediaByRelationType('movie', id, "recommendations", 1, [])
+    recommendations: tmdb.getMediaByRelationType('movie', id, "recommendations", 1, []),
+    images: tmdb.getMediaImages('movie', id)
   });
 };
