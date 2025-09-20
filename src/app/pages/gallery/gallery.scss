@@ -1,0 +1,13 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/icons' as *;
+@use '../../styles/colors' as *;
+
+.gallery {
+    @include flexbox();
+    position: relative;
+    width: 100%;
+    background-color: var(--color-background);
+    padding: 100px 20px;
+}

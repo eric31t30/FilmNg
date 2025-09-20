@@ -380,7 +380,17 @@
 
                         @if (hasItems(posters())) {
                             <div class="movie-detail__media-container">
-                                <h3 class="movie-detail__gallery-subtitle">Posters</h3>
+                                <div class="movie-detail__gallery-header">
+                                    <h3 class="movie-detail__gallery-subtitle">Posters</h3>
+                                    <a  
+                                        class="movie-detail__see-more"
+                                        [routerLink]="['/gallery', movie().id]" 
+                                        href=""
+                                    >
+                                        Ver más
+                                    </a>
+                                </div>
+                                
                                 <swiper-container 
                                     class="movie-detail__media-slider movie-detail__media-slider--posters"
                                     slides-per-view="auto"
@@ -396,14 +406,23 @@
                                                 loading="lazy"
                                             >
                                         </swiper-slide>
-                                    }
+                                    }                              
                                 </swiper-container>
                             </div>
                         }
 
                         @if (hasItems(backdrops())) {
                             <div class="movie-detail__media-container">
-                                <h3 class="movie-detail__gallery-subtitle">Backdrops</h3>
+                                <div class="movie-detail__gallery-header">
+                                    <h3 class="movie-detail__gallery-subtitle">Backdrops</h3>
+                                    <a  
+                                        class="movie-detail__see-more"
+                                        [routerLink]="['/gallery', movie().id]" 
+                                        href=""
+                                    >
+                                        Ver más
+                                    </a>
+                                </div>
                                 <swiper-container 
                                     class="movie-detail__media-slider movie-detail__media-slider--backdrops"
                                     slides-per-view="1"
