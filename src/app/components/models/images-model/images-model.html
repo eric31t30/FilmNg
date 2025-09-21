@@ -1,0 +1,13 @@
+<div class="images-grid" [ngClass]="'images-grid--' + type">
+  @for (item of images; track $index) {
+    <div class="images-grid__item-container">
+        <img    
+            class="images-grid__item" 
+            [ngClass]="'images-grid__item--' + type"
+            [src]="'https://image.tmdb.org/t/p/w780' + item.file_path" 
+            [alt]="type" 
+            loading="lazy"
+        />
+    </div>
+  }
+</div>
