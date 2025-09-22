@@ -10,4 +10,119 @@
     width: 100%;
     background-color: var(--color-background);
     padding: 100px 20px;
+
+    &__container{
+        @include flexbox();
+
+        width: 100%;
+        gap: 30px;
+    }
+    
+    &__header{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row,
+        );
+
+        position: relative;
+        width: 100%;
+        background-color: rgb(8, 17, 31);
+        border: 2px solid rgba(255, 255, 255, .1);
+        border-radius: 8px;
+        padding: 10px;
+        gap: 20px;
+    }
+
+    &__poster{
+        width: 20%;
+        height: 100%;
+        object-fit: cover;
+        box-shadow: 0 0 10px rgba(0,0,0,.5);
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+    }
+
+    &__header-content {
+        @include flexbox(
+            $justify: space-between,
+        );
+
+        gap: 5px;
+    }
+
+    &__title{
+        @include text-style(
+            $size: var(--font-size-medium),
+            $line: 1.5
+        );
+    }
+
+    &__back {
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row,
+        );
+
+        width: 100%;
+        gap: 6px;
+    }
+
+    &__icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .8rem),
+            $color: var(--primary-color)
+        );
+
+        position: relative;
+        transform: rotateY(180deg);
+    }
+
+    &__link{
+        @include flexbox(
+            $direction: row,
+        );
+        @include text-style(
+            $size: var(--font-size-regular),
+            $color: var(--primary-color)
+        );
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    &__content{
+        @include flexbox(
+            $align: start,
+        );
+
+        gap: 20px;
+        width: 100%;
+    }
+
+    &__tabs{
+        @include flexbox(
+            $align: start,
+            $direction: row,
+        );
+
+        gap: 12px;
+    }
+
+    &__tabs-button{
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+        );
+
+        font-weight: 400;
+        background: transparent;
+        border: 2px solid var(--secondary-color);
+        border-radius: 5px;
+        padding: 5px 8px;
+        cursor: pointer;
+        transform: all .3s ease;
+    }
+
+    &__tabs-button--active{
+        background: var(--secondary-color);
+    }
+    
 }

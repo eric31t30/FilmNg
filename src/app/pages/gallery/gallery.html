@@ -1,5 +1,58 @@
 <section class="gallery">
+  <div class="gallery__container">
 
-    <div>hola</div>
+    <div class="gallery__header">
+        <img
+          class="gallery__poster"
+          [src]="'https://image.tmdb.org/t/p/w154' + media()?.poster_path"
+          [alt]="media()?.title"
+        >
+        <div class="gallery__header-content">
+          <h1 class="gallery__title">{{ media()?.title }}</h1>
+          <div class="gallery__back">
+            <a class="gallery__link" (click)="goBack()">
+              <mat-icon class="gallery__icon">arrow_right_alt</mat-icon>
+              Volver
+            </a>
+          </div>
+        </div>
+    </div>
 
+    <div class="gallery__content">
+
+      @if(mode() === 'images'){
+
+        <nav class="gallery__tabs">
+          @if(collection().posters){
+            <button 
+              class="gallery__tabs-button" 
+              [class.gallery__tabs-button--active]="selectedTab() === 'posters'"
+              (click)="changeTab('posters')"
+            >
+              Posters ({{ collection()?.posters.length }})
+            </button>
+          }
+
+          @if(collection().backdrops){
+            <button 
+              class="gallery__tabs-button" 
+              [class.gallery__tabs-button--active]="selectedTab() === 'backdrops'"
+              (click)="changeTab('backdrops')"
+            >
+              Backdrops ({{ collection()?.backdrops.length }})
+            </button>
+          }
+        </nav>
+
+        @if(selectedTab() === 'posters') {
+          <app-images-model [images]="collection().posters" [type]="selectedTab()"></app-images-model>
+        }@else {
+          <app-images-model [images]="collection().backdrops" [type]="selectedTab()"></app-images-model>
+        }
+      }@else if(mode() === 'cast'){
+        <app-cast-model [castData]="cast()" [crewData]="crew()" [crewLength]="crewLength()"></app-cast-model>
+      }
+    </div>
+    
+  </div>
 </section>

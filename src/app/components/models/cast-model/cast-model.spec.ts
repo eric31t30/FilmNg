@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MediaGallery } from './media-gallery';
+import { CastModel } from './cast-model';
 
-describe('MediaGallery', () => {
-  let component: MediaGallery;
-  let fixture: ComponentFixture<MediaGallery>;
+describe('CastModel', () => {
+  let component: CastModel;
+  let fixture: ComponentFixture<CastModel>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MediaGallery]
+      imports: [CastModel]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MediaGallery);
+    fixture = TestBed.createComponent(CastModel);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

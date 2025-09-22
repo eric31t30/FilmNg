@@ -11,5 +11,6 @@ export const galleryResolver: ResolveFn<any> = (route, state) => {
 
   return forkJoin({
     details: tmdb.getMediaDetails('movie', id, 'videos,credits'),
+    images: tmdb.getMediaImages('movie', id)
   });
 };

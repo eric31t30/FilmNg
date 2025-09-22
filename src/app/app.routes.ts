@@ -22,7 +22,7 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'gallery/:id',
+        path: 'gallery/:type/:id',
         loadComponent: () => import('./pages/gallery/gallery').then(m => m.Gallery),
         resolve: { data: galleryResolver},
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'

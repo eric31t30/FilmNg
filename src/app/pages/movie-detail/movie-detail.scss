@@ -417,6 +417,10 @@ $loader-animation: loader .7s linear alternate infinite;
         cursor: pointer;
     }
 
+    &__cast-slide--more{
+        @include flexbox();
+    }
+
     &__actor-image-container{
         @include flexbox();
         position: relative;

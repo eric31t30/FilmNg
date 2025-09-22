@@ -1,0 +1,122 @@
+@use '../../../styles/typography' as *;
+@use '../../../styles/flexbox' as *;
+@use '../../../styles/z-index' as *;
+@use '../../../styles/icons' as *;
+@use '../../../styles/colors' as *;
+
+$pic: 70px;
+
+.credits{
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+
+    &__cast,
+    &__crew{
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        justify-items: start;
+        width: 100%;
+        gap: 30px;
+    }
+
+    &__title{
+        @include text-style(
+            $size: calc(var(--font-size-medium)),
+        );
+    }
+
+    &__subtitle{
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .2rem),
+        );
+
+        font-weight: 400;
+    }
+
+    &__person{
+        @include flexbox(
+            $align: start,
+            $direction: row
+        );
+
+        gap: 15px;
+        cursor: pointer;
+    }
+
+    &__person-container{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 20px;
+    }
+
+    &__person-pic{
+        width: $pic;
+        height: $pic;
+        border-radius: 4px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    &__person-info{
+        @include flexbox(
+            $justify: flex-start,
+            $align: start
+        );
+
+        height: 100%;
+        gap: 10px;
+    }
+
+    &__person-name {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: var(--primary-color),
+            $line: 1.5
+        );
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__actor-character,
+    &__person-job {
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+            $line: 1.5
+        );
+        font-weight: 400;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__department{
+        @include flexbox(
+            $align: start
+        );
+
+        gap: 30px;
+    }
+
+    &__placeholder{
+        @include flexbox();
+
+        width: $pic;
+        height: $pic;
+        border-radius: 4px;
+        background-color: rgb(204, 202, 202);
+        flex-shrink: 0;
+    }
+
+    &__placeholder-pic{
+        width: calc($pic - 10px);
+        height: calc($pic - 10px);
+        border-radius: 4px;
+        object-fit: cover;
+    }
+
+}
