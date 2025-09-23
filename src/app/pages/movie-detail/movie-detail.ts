@@ -54,7 +54,6 @@ export class MovieDetail implements OnInit{
   requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
 
   isHovered = false;
-
  
   processData({ details, providers, similar, recommendations, images }: any): void {
     

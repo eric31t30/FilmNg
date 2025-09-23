@@ -805,6 +805,16 @@ $loader-animation: loader .7s linear alternate infinite;
         gap: 40px;
     }
 
+    &__media-container {
+        @include flexbox(
+            $align: start
+        );
+
+        width: 100%;
+        height: 100%;
+        gap: 20px;
+    }
+
     &__gallery-header{
         @include flexbox(
             $justify: space-between,
@@ -833,16 +843,6 @@ $loader-animation: loader .7s linear alternate infinite;
         cursor: pointer;
     }
 
-    &__media-container{
-        @include flexbox(
-            $align: start
-        );
-        
-        width: 100%;
-        height: 100%;
-        gap: 20px;
-    }
-
     &__media-slider{
         width: 100%;
         height: 100%;
@@ -856,7 +856,10 @@ $loader-animation: loader .7s linear alternate infinite;
     &__media-slide{
         @include flexbox();
         height: 100%;
-        margin-right: 20px;
+
+        &:active {
+            cursor: grabbing;
+        }
     }
 
     .movie-detail__media-slide--poster:last-child {
@@ -866,11 +869,13 @@ $loader-animation: loader .7s linear alternate infinite;
     &__media-slide--poster {
         width: 150px;
         height: 225px;
+        margin-right: 20px;
     }
 
     &__media-slide--backdrop {
-        width: $backdrop-400;
-        margin-right: 0px;
+        width: 100%;
+        height: auto;
+        margin-right: 0px !important;
 
         img{
             border-radius: 0px !important;

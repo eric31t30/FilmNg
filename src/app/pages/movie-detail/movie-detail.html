@@ -439,6 +439,11 @@
                                         class="movie-detail__media-slider movie-detail__media-slider--backdrops"
                                         slides-per-view="1"
                                         resistance-ratio="0"
+                                        breakpoints='{
+                                          "1024": {
+                                            "slidesPerView": 2
+                                          }
+                                        }'
                                         >
 
                                         @for (backdrop of backdrops(); track $index) {
