@@ -841,6 +841,13 @@ $loader-animation: loader .7s linear alternate infinite;
         text-decoration: none;
         font-weight: 400;
         cursor: pointer;
+        transition: all .3s ease;
+        padding: 4px 8px;
+        border-radius: 5px;
+
+        &:hover {
+            background-color: rgba(0, 255, 255, .07);
+        }
     }
 
     &__media-slider{
@@ -887,6 +894,7 @@ $loader-animation: loader .7s linear alternate infinite;
         height: 100%;
         object-fit: cover;
         border-radius: 10px;
+        cursor: pointer;
     }
 
     &__similar,

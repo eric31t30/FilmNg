@@ -43,7 +43,7 @@ export class Gallery implements OnInit {
 
   selectedTab = signal<'posters' | 'backdrops'>('posters');
   mode = signal<'images' | 'cast'>('images');
-
+  
 
   ngOnInit(): void {
     this.route.data.subscribe((data) => {

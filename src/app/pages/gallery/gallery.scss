@@ -68,6 +68,13 @@
         border: 1px solid var(--primary-color);
         border-radius: 5px;
         padding: 2px 7px;
+        transition: all .3s ease;
+        background-color: rgba(0, 0, 0, .1);
+        backdrop-filter: blur(3px);
+
+        &:hover{
+            box-shadow: 0px 0px 10px rgba(14, 236, 244, .6), inset 0px 0px 5px rgba(14, 236, 244, .6);
+        }
     }
 
     &__link {
@@ -142,6 +149,9 @@
         );
 
         gap: 12px;
+        border: 2px solid var(--secondary-color);
+        border-radius: 15px;
+        padding: 5px 8px;
     }
 
     &__tabs-button{
@@ -151,9 +161,9 @@
 
         font-weight: 400;
         background: transparent;
-        border: 2px solid var(--secondary-color);
-        border-radius: 5px;
-        padding: 5px 8px;
+        border: none;
+        border-radius: 10px;
+        padding: 3px 12px;
         cursor: pointer;
         transform: all .3s ease;
     }
@@ -223,15 +233,16 @@
         }
 
         &__tabs {
-            gap: 30px;
+            gap: 20px;
+            padding: 10px;
         }
 
         &__tabs-button {
             @include text-style(
                 $size: calc(var(--font-size-regular)),
             );
-
-            padding: 6px 10px;
+            
+            padding: 5px 12px;
         }
 
     }
@@ -294,7 +305,7 @@
         }
 
         &__tabs {
-            gap: 30px;
+            padding: 13px 10px;
         }
 
         &__tabs-button {
@@ -302,7 +313,7 @@
                 $size: calc(var(--font-size-regular) + .4rem),
             );
 
-            padding: 10px 18px;
+            padding: 7px 15px;
         }
     }
 }
@@ -326,7 +337,7 @@
     
         &__link {
             @include text-style(
-                $size: calc(var(--font-size-regular)),
+                $size: calc(var(--font-size-regular) - .2rem),
                 $color: var(--primary-color)
             );
             gap: 5px;
@@ -334,7 +345,7 @@
     
         &__icon {
             @include icon-size(
-                $size: calc(var(--font-size-medium)),
+                $size: calc(var(--font-size-medium) - .1rem),
                 $color: var(--primary-color)
             );
         }
@@ -363,12 +374,17 @@
             gap: 50px;
         }
 
+        &__tabs{
+            padding: 7px 10px;
+            border-radius: 20px;
+        }
+
         &__tabs-button {
             @include text-style(
                 $size: calc(var(--font-size-regular) - .1rem),
             );
 
-            padding: 6px 18px;
+            padding: 5px 10px;
         }
 
         &__deco {
@@ -409,16 +425,6 @@
         &__content {
             gap: 30px;
         }
-    
-        &__tabs {
-            gap: 30px;
-        }
-    
-        &__tabs-button {
-            @include text-style($size: calc(var(--font-size-regular) - .1rem),
-            );
-    
-            padding: 6px 18px;
-        }
+
     }
 }
