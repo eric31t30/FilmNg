@@ -227,6 +227,18 @@ export class TmdbService {
     );
   }
 
+  getMediaImages(type: 'movie' | 'tv', id: number) {
+    const url = `${this.baseUrl}/${type}/${id}/images?api_key=${this.apiKey}&include_image_language=es,null`;
+
+    return this.http.get<any>(url).pipe(
+      catchError(err => {
+        console.warn(`❌ Error en getMediaImages(${id}):`, err);
+        return of(null);
+      })
+    );;
+  }
+
+
   getPersonCredits(personId: number, mediaType: 'movie' | 'tv' = 'movie') {
     const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-MX`;
 
