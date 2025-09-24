@@ -9,14 +9,6 @@
     position: relative;
     width: 100%;
     background-color: var(--color-background);
-    padding: 100px 20px;
-
-    &__container{
-        @include flexbox();
-
-        width: 100%;
-        gap: 30px;
-    }
     
     &__header{
         @include flexbox(
@@ -26,35 +18,44 @@
 
         position: relative;
         width: 100%;
-        background-color: rgb(8, 17, 31);
-        border: 2px solid rgba(255, 255, 255, .1);
+        height: 40vh;
         border-radius: 8px;
-        padding: 10px;
-        gap: 20px;
+        padding: 20px;
+        gap: 0px 20px;
+        z-index: var(--z-index-3);
+        overflow: hidden;
     }
 
-    &__poster{
-        width: 20%;
+    &__banner{
+        position: absolute;
+        width: 100%;
         height: 100%;
+        top: 0px;
+        left: 0px;
         object-fit: cover;
-        box-shadow: 0 0 10px rgba(0,0,0,.5);
-        border-top-left-radius: 8px;
-        border-bottom-left-radius: 8px;
+        z-index: var(--z-index-1);
+        filter: brightness(.6);
     }
 
     &__header-content {
         @include flexbox(
             $justify: space-between,
+            $align: start
         );
 
-        gap: 5px;
+        position: relative;
+        top: 60px;
+        gap: 10px;
+        z-index: var(--z-index-4);
+
     }
 
     &__title{
         @include text-style(
-            $size: var(--font-size-medium),
+            $size: calc(var(--font-size-medium) + .2rem),
             $line: 1.5
         );
+
     }
 
     &__back {
@@ -63,30 +64,66 @@
             $direction: row,
         );
 
-        width: 100%;
         gap: 6px;
+        border: 1px solid var(--primary-color);
+        border-radius: 5px;
+        padding: 2px 7px;
     }
 
-    &__icon{
-        @include icon-size(
-            $size: calc(var(--font-size-regular) + .8rem),
-            $color: var(--primary-color)
-        );
-
-        position: relative;
-        transform: rotateY(180deg);
-    }
-
-    &__link{
+    &__link {
         @include flexbox(
             $direction: row,
         );
         @include text-style(
-            $size: var(--font-size-regular),
+            $size: calc(var(--font-size-regular) + .1rem),
             $color: var(--primary-color)
         );
         cursor: pointer;
         text-decoration: none;
+        gap: 3px;
+    }
+
+    &__icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .6rem),
+            $color: var(--primary-color)
+        );
+
+        position: relative;
+    }
+
+    &__gradient {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 40%;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, var(--color-background) 100%);
+        z-index: var(--z-index-3);
+    }
+
+    &__container {
+        @include flexbox(
+            $align: start,
+        );
+
+        width: 100%;
+        gap: 50px;
+        padding: 100px 20px;
+        padding-top: 60px;
+        z-index: var(--z-index-3);
+    }
+
+    &__mode-title {
+        @include text-style(
+            $size: calc((--font-size-medium) + .4rem),
+            $line: 1.5
+        );
+    }
+
+    &__mode-title--deco{
+        color: var(--primary-color) !important;
     }
 
     &__content{
@@ -124,5 +161,264 @@
     &__tabs-button--active{
         background: var(--secondary-color);
     }
+
+    &__deco {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        opacity: .3;
+        border-radius: 50%;
+        filter: blur(20px);
+        z-index: var(--z-index-1);
+    }
+
+    &__deco--1 {
+        left: -50px;
+        top: -50px;
+        background-color: var(--secondary-color);
+    }
+
+    &__deco--2 {
+        right: -50px;
+        bottom: -50px;
+        background-color: var(--primary-color);
+    }
     
+    app-cast-model{
+        width: 100%;
+    }
+}
+
+@media (min-width: 700px) {
+    .gallery {
+
+        &__header {
+            height: 40vh;
+            padding: 0px 50px;
+            gap: 50px;
+        }
+
+        &__header-content {
+            gap: 20px;
+        }
+
+        &__icon {
+            top: 1px;
+        }
+
+        &__container {
+            padding: 170px 50px;
+            padding-top: 40px;
+        } 
+        
+        &__mode-title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .8rem),
+                $line: 1.5
+            );
+        }
+
+        &__content{
+            gap: 40px;
+        }
+
+        &__tabs {
+            gap: 30px;
+        }
+
+        &__tabs-button {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+            );
+
+            padding: 6px 10px;
+        }
+
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery {
+
+        &__header {
+            gap: 40px;
+        }
+    
+        &__header-content {
+            gap: 30px;
+        }
+
+        &__back {
+            gap: 8px;
+            padding: 2px 10px;
+        }
+
+        &__link {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .6rem),
+                $color: var(--primary-color)
+            );
+
+            gap: 3px;
+        }
+
+        &__icon {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) + .6rem),
+                $color: var(--primary-color)
+            );
+            top: 0px;
+        }
+
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .8rem),
+                $line: 1.5
+            );
+        }
+    
+        &__container {
+            padding: 180px 50px;
+            padding-top: 40px;
+        }
+    
+        &__mode-title {
+            @include text-style(
+                $size: calc(var(--font-size-big)),
+                $line: 1.5
+            );
+        }
+
+        &__content {
+            gap: 60px;
+        }
+
+        &__tabs {
+            gap: 30px;
+        }
+
+        &__tabs-button {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
+
+            padding: 10px 18px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+
+    .gallery {
+
+        &__header {
+            height: 50vh;
+            padding: 0px 50px;
+        }
+    
+        &__header-content {
+            gap: 20px;
+        }
+    
+        &__back {
+            padding: 2px 10px;
+        }
+    
+        &__link {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: var(--primary-color)
+            );
+            gap: 5px;
+        }
+    
+        &__icon {
+            @include icon-size(
+                $size: calc(var(--font-size-medium)),
+                $color: var(--primary-color)
+            );
+        }
+    
+        &__title {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .2rem),
+                $line: 1.5
+            );
+        }
+    
+        &__container {
+            padding: 150px 50px;
+            padding-top: 40px;
+            gap: 40px;
+        }
+    
+        &__mode-title {
+            @include text-style(
+                $size: calc(var(--font-size-big) - .4rem),
+                $line: 1.5
+            );
+        }
+
+        &__content {
+            gap: 50px;
+        }
+
+        &__tabs-button {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+            );
+
+            padding: 6px 18px;
+        }
+
+        &__deco {
+            width: 300px;
+            height: 300px;
+            filter: blur(50px);
+        }
+
+        &__deco--1 {
+            left: -100px;
+            top: -100px;
+            background-color: var(--secondary-color);
+        }
+
+        &__deco--2 {
+            right: -50px;
+            bottom: -50px;
+            background-color: var(--primary-color);
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .gallery{
+
+        &__header {
+            height: 50vh;
+            padding: 0px 70px;
+            gap: 40px;
+        }
+
+        &__container {
+            padding: 150px 70px;
+            padding-top: 40px;
+            gap: 40px;
+        }
+        
+        &__content {
+            gap: 30px;
+        }
+    
+        &__tabs {
+            gap: 30px;
+        }
+    
+        &__tabs-button {
+            @include text-style($size: calc(var(--font-size-regular) - .1rem),
+            );
+    
+            padding: 6px 18px;
+        }
+    }
 }

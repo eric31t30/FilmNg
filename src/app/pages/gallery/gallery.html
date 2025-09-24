@@ -1,23 +1,37 @@
 <section class="gallery">
+    
+  <div class="gallery__header">
+      <img
+        class="gallery__banner"
+        [src]="'https://image.tmdb.org/t/p/original' + media()?.backdrop_path"
+        [alt]="media()?.title"
+        draggable="false"
+      >
+      <div class="gallery__header-content">
+        <div class="gallery__back">
+          <a class="gallery__link" (click)="goBack()">
+            <mat-icon class="gallery__icon">keyboard_double_arrow_left</mat-icon>
+            Volver
+          </a>
+        </div>
+
+        <h1 class="gallery__title">{{ media()?.title }}</h1>
+    
+      </div>
+
+      <div class="gallery__gradient"></div>
+      <div class="gallery__deco gallery__deco--1"></div>
+      <div class="gallery__deco gallery__deco--2"></div>
+  </div>
+
   <div class="gallery__container">
 
-    <div class="gallery__header">
-        <img
-          class="gallery__poster"
-          [src]="'https://image.tmdb.org/t/p/w154' + media()?.poster_path"
-          [alt]="media()?.title"
-        >
-        <div class="gallery__header-content">
-          <h1 class="gallery__title">{{ media()?.title }}</h1>
-          <div class="gallery__back">
-            <a class="gallery__link" (click)="goBack()">
-              <mat-icon class="gallery__icon">arrow_right_alt</mat-icon>
-              Volver
-            </a>
-          </div>
-        </div>
-    </div>
-
+    @if (mode() === 'images') {
+      <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Imág</span>enes</h1>
+    }@else {
+      <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Elenco</span> y Equipo</h1>
+    }
+    
     <div class="gallery__content">
 
       @if(mode() === 'images'){

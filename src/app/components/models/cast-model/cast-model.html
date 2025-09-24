@@ -1,30 +1,30 @@
 <div class="credits" >
     <div class="credits__cast">
         <h2 class="credits__title">Elenco ({{castData.length}})</h2>
-        <div class="credits__person-container">
-        @for (actor of castData; track $index) {
-            <div class="credits__person" [routerLink]="['/actor', actor.id]">
-                @if(actor.profile_path){
-                    <img
-                        class="credits__person-pic"
-                        [src]="'https://image.tmdb.org/t/p/w342' + actor.profile_path"
-                        loading="lazy"
-                    />
-                }@else{
-                    <div class="credits__placeholder">
+        <div class="credits__people-container">
+            @for (actor of castData; track $index) {
+                <div class="credits__person" [routerLink]="['/actor', actor.id]">
+                    @if(actor.profile_path){
                         <img
-                            class="credits__placeholder-pic"
-                            src="/icons/person.svg"
+                            class="credits__person-pic"
+                            [src]="'https://image.tmdb.org/t/p/w342' + actor.profile_path"
                             loading="lazy"
                         />
+                    }@else{
+                        <div class="credits__placeholder">
+                            <img
+                                class="credits__placeholder-pic"
+                                src="/icons/person.svg"
+                                loading="lazy"
+                            />
+                        </div>
+                    }
+                    <div class="credits__person-info"> 
+                        <p class="credits__person-name">{{actor.name}}</p>
+                        <p class="credits__actor-character">{{actor.character}}</p>
                     </div>
-                }
-                <div class="credits__person-info"> 
-                    <p class="credits__person-name">{{actor.name}}</p>
-                    <p class="credits__actor-character">{{actor.character}}</p>
                 </div>
-            </div>
-        }
+            }
         </div>
     </div>
 
@@ -34,7 +34,7 @@
             <div class="credits__department">
                 <h3 class="credits__subtitle">{{dept[0]}}</h3>
 
-                <div class="credits__person-container">
+                <div class="credits__people-container">
                     @for(person of dept[1]; track $index){
                         <div class="credits__person" [routerLink]="['/actor', person.id]">
                             @if(person.profile_path){

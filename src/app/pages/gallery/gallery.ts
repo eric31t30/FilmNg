@@ -52,7 +52,7 @@ export class Gallery implements OnInit {
       this.media.set(res.details);
       this.collection.set(res.images);
 
-      console.log(res.details.credits);
+      console.log(this.collection());
 
       this.cast.set(res.details.credits.cast);
       this.organizedCrew.set(this.groupCrewByDepartment(res.details.credits.crew));
@@ -89,9 +89,6 @@ export class Gallery implements OnInit {
       return acc;
     }, {} as Record<string, any[]>);
   }
-
-
-
 
   goBack() {
     if (window.history.length > 1) {
