@@ -54,7 +54,6 @@ export class MovieDetail implements OnInit{
   requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
 
   isHovered = false;
-
  
   processData({ details, providers, similar, recommendations, images }: any): void {
     
@@ -87,7 +86,7 @@ export class MovieDetail implements OnInit{
     const cast = details.credits.cast  
       .filter((c: any) => c.known_for_department === 'Acting' && c.profile_path && c.character)
       .sort((a: any, b: any) => a.order - b.order)
-      .slice(0, 30)
+      .slice(0, 10)
       .map((c: any)=>({
         ...c,
         mainCharacter: c.character.split('/')[0].trim(),
