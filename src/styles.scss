@@ -54,3 +54,9 @@ swiper-container::part(bullet-active) {
   width: 25px;
   background-color: rgb(250, 250, 250);
 }
+
+.no-scroll {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
