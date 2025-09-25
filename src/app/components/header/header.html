@@ -120,10 +120,10 @@
 
             </div>
 
-        <div class="nav__genres-container">
-            <h2>Generos</h2>
+        <div class="nav__list-container">
+            <h2 class="nav__list-title">Generos</h2>
             <span class="nav__separator"></span>
-            <div class="nav__genres">
+            <div class="nav__list-options">
                 @for (genre of genres(); track $index) {
                     <a  
                         [routerLink]="['/discover/movies']"  
@@ -131,6 +131,22 @@
                         (click)="openNavBar = !openNavBar"
                     >
                     {{genre.name}}
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="nav__list-container">
+            <h2 class="nav__list-title">Categorias</h2>
+            <span class="nav__separator"></span>
+            <div class="nav__list-options">
+                @for (category of categories; track $index) {
+                    <a  
+                        [routerLink]="['/discover/movies']"  
+                        [queryParams]="{ page: 1, category: category.endpoint}" 
+                        (click)="openNavBar = !openNavBar"
+                    >
+                    {{category.category}}
                     </a>
                 }
             </div>
