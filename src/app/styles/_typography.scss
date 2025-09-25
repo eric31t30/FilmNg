@@ -2,12 +2,12 @@
     --primary-font: "Inter", sans-serif;
     --secondary-font: 'Baloo Thambi 2', system-ui, sans-serif;
     --third-font: "Ubuntu", sans-serif;
+    --fourth-font: "Work Sans", sans-serif;
 
     --title-font: "Oswald", sans-serif;
 }
 
 $primary-font: 'Baloo Thambi 2', system-ui, sans-serif;
-$secondary-font: 'Aeonik-Variable', system-ui, sans-serif;
 
 @mixin text-style($family: var(--primary-font), $size, $color: var(--color-text), $line: 1) {
     font-family: $family;

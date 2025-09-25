@@ -7,7 +7,6 @@
 
 .header{
 
-
     &__container{
         position: fixed;
         width: 100%;
@@ -23,9 +22,30 @@
 
         width: 100%;
         height: 44px;
-        background: rgba(0, 0, 0, .5);
-        backdrop-filter: blur(5px);
+        background: transparent;
         padding: 5px 20px;
+
+        &::after{
+            content: '';
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgb(14, 237, 244, .1);
+            border-bottom: 2px solid rgb(14, 237, 244, .2);
+        }
+
+    }
+
+    &__content {
+        @include flexbox(
+            $direction: column
+        );
+        height: 100%;
+        z-index: var(--z-index-5);
     }
 
     &__logo-container {
@@ -43,6 +63,7 @@
         @include flexbox();
         
         height: 100%;
+        z-index: var(--z-index-5);
     }
 
     &__bar-icon{
@@ -52,10 +73,15 @@
         line-height: 1;
     }
 
-    //aparece cuando la resolucion es de 1024px
+    //aparecen cuando la resolucion es de 1280px
+    
+    &__dropdown{
+        display: none;
+    }
 
     &__search-container {
         display: none;
+        z-index: var(--z-index-5);
     }
 }
 
@@ -100,7 +126,7 @@
         background: rgba(255, 255, 255, .2);
     }
 
-    h2{
+    &__list-title{
         @include text-style(
             $size: var(--font-size-medium),
             $color: var(--primary-color)
@@ -160,7 +186,7 @@
     }
     
 
-    &__genres-container{
+    &__list-container{
         @include flexbox(
             $justify: flex-start,
             $align: start
@@ -170,13 +196,13 @@
         width: 100%;
     }
 
-    &__genres{
+    &__list-options{
         display: grid;
         grid-template-columns: repeat(2, 1fr);
 
 
         width: 100%;
-        gap: 8px 0px;
+        gap: 10px 0px;
 
         a{
             @include text-style(
@@ -189,22 +215,18 @@
             cursor: pointer;
 
             &:hover{
-                @include text-style(
-                    $size: var(--font-size-regular),
-                    $color: var(--primary-color),
-                );
+                color: var(--primary-color);
             }
         }
     }
 }
-
 
 //media queries
 
 @media (max-width: 399px) {
     .nav{
 
-        h2 {
+        &__list-title {
             @include text-style(
                 $size: calc(var(--font-size-medium) - .3rem),
                 $color: var(--primary-color)
@@ -243,7 +265,7 @@
             );
         }
 
-        &__genres {
+        &__list-options {
             gap: 5px 0px;
 
             a {
@@ -253,9 +275,7 @@
                 );
 
                 &:hover {
-                    @include text-style($size: calc(var(--font-size-regular) - .2rem),
-                        $color: var(--primary-color),
-                    );
+                    color: var(--primary-color);
                 }
             }
         }
@@ -295,7 +315,7 @@
 
         width: 70%;
         height: 100vh;
-        gap: 60px;
+        gap: 40px;
         padding: 150px 50px;
         padding-left: 60px;
         padding-top: 100px;
@@ -304,9 +324,9 @@
             transform: translateX(0%);
         }
 
-        h2 {
+        &__list-title {
             @include text-style(
-                $size: calc(var(--font-size-medium) + .3rem),
+                $size: calc(var(--font-size-medium)),
                 $color: var(--primary-color)
             );
 
@@ -344,12 +364,13 @@
             width: 80%;
         }
 
-        &__genres-container {
-            gap: 30px;
+        &__list-container {
+            gap: 20px;
+
         }
         
-        &__genres {
-            gap: 30px 0px;
+        &__list-options {
+            gap: 20px 20px;
 
             a {
                 @include text-style(
@@ -358,10 +379,7 @@
                 );
 
                 &:hover {
-                    @include text-style(
-                        $size: calc(var(--font-size-regular) + .2rem),
-                        $color: var(--primary-color),
-                    );
+                    color: var(--primary-color);
                 }
             }
         }
@@ -388,8 +406,155 @@
             width: 170px;
         }
 
-        &__bar-button {
-            display: none;
+        &__bar-icon {
+            @include icon-size(
+                $size: 2.8rem,
+            );
+        }
+    
+    }
+
+    .nav {
+        width: 60%;
+        gap: 60px;
+        padding: 150px 100px;
+        padding-left: 80px;
+        padding-top: 100px;
+
+
+        &__search-input {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+            width: 85%;
+        }
+
+        &__close-icon {
+            @include icon-size(
+                $size: 3.4rem,
+            );
+        }
+
+        &__list-options {
+            gap: 25px 0px;
+            
+            a {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .4rem),
+                    $color: rgba(255, 255, 255, .6),
+                );
+                
+                &:hover {
+                   color: var(--primary-color);
+                }
+            }
+        }
+    }
+    
+   
+}
+
+@media (min-width: 1280px) {
+    .header {
+
+        position: relative;
+
+        &__bar {
+            height: 66px;
+            padding: 10px 20px;
+        }
+
+        &__logo {
+            width: 160px;
+        }
+
+        &__content{
+            @include flexbox(
+                $direction: row
+            );
+
+            gap: 30px;
+        }
+
+        &__dropdown{
+            @include flexbox();
+            
+            position: relative;
+            height: 100%;
+            transform: translateY(3px);
+            z-index: var(--z-index-5);
+        }
+
+        &__title-dropdown{
+            @include text-style(
+                $family: var(--fourth-font),
+                $size: calc(var(--font-size-regular) + .1rem),
+            );  
+
+            transition: all .3s ease;
+            cursor: pointer;
+            font-weight: 300;
+
+            &:hover {
+                color: var(--primary-color);
+            }
+        }
+
+        &__title-dropdown--active{
+            color: var(--primary-color);
+        }
+
+        &__dropdown-container{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+            align-items: center;
+
+            gap: 10px 20px;
+            position: absolute;
+            top: 60px;
+            left: 0px;
+            border-radius: 10px;
+            padding: 20px ;
+            transition: all .3s ease;
+            opacity: 0;
+            pointer-events: none;
+            background: linear-gradient(30deg, 
+                rgba(60, 66, 185, .3) 0%, 
+                rgba(0, 0, 0, .4) 50%, 
+                rgba(60, 66, 185, .2) 100%
+            );
+            backdrop-filter: blur(5px); 
+            overflow: hidden;
+
+            box-shadow: inset 0px 0px 5px rgba(60, 66, 185, .5);
+        }
+
+        &__dropdown-container--genres{
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        &__dropdown-container--category{
+            grid-template-columns: 1fr;
+        }
+
+        &__open-dropdown {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        &__dropdown-option{
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+            );
+
+            transition: all .3s ease;
+            cursor: pointer;
+            text-decoration: none;
+
+            &:hover{
+                color: var(--primary-color);
+            }
         }
 
         &__search-container {
@@ -398,11 +563,11 @@
                 $direction: row
             );
 
-            width: 40%;
-            gap: 5px;
+            width: 25%;
+            gap: 2px;
             border-radius: 10px;
-            padding: 7px 20px;
-            border: 3px solid rgba(14, 236, 244, .5);
+            padding: 5px 15px;
+            border: 2px solid rgba(14, 236, 244, .5);
         }
 
         &__icon-container {
@@ -416,13 +581,12 @@
             transition: all 1s ease;
         }
 
-
         &__search-input {
             @include text-style(
-                $size: calc(var(--font-size-regular) + .2rem),
+                $size: var(--font-size-regular),
             );
 
-            width: 80%;
+            width: 85%;
             padding: 1px 0px;
             background: transparent;
             border: none;
@@ -431,54 +595,15 @@
             &:focus {
                 outline: none;
             }
+        }   
+        
+        &__bar-button {
+            display: none;
         }
     }
-    
-    .nav {
 
+    .nav{
         display: none;
-    }
-}
-
-@media (min-width: 1280px) {
-    .header {
-
-        position: relative;
-
-        &__bar {
-            height: 66px;
-            padding: 10px 20px;
-            background: rgba(0, 0, 0, .6);
-        }
-
-        &__logo {
-            width: 160px;
-        }
-
-        &__search-container {
-
-            width: 25%;
-            gap: 2px;
-            border-radius: 10px;
-            padding: 5px 15px;
-            border: 2px solid rgba(14, 236, 244, .5);
-        }
-
-        &__search-icon {
-            @include icon-size(
-                $size: 1.8rem,
-            );
-        }
-
-
-        &__search-input {
-            @include text-style(
-                $size: var(--font-size-regular),
-            );
-
-            width: 85%;
-            padding: 1px 0px;
-        }
     }
 }
 
@@ -491,7 +616,6 @@
         &__bar {
             height: 60px;
             padding: 10px 50px;
-            background: rgba(0, 0, 0, .6);
         }
 
         &__logo {
@@ -504,7 +628,7 @@
             gap: 5px;
             border-radius: 10px;
             padding: 3px 15px;
-            border: 3px solid rgba(14, 236, 244, .6);
+            border: 2px solid rgba(14, 236, 244, .6);
         }
 
         &__search-icon {

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, OnInit, Renderer2, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
@@ -17,13 +17,48 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class Header implements OnInit{
 
+  router = inject(Router)
+  tmdb = inject(TmdbService)
+  eRef = inject(ElementRef);
+  renderer = inject(Renderer2);
+
   searchControl = new FormControl('');
   openBar: boolean = false;
   openNavBar: boolean = false;
   genres = signal<any[]>([])
+  
+  openGenres = false
+  openCategories = false
 
-  constructor(private router: Router) {}
-  tmdb = inject(TmdbService)
+  categories = [
+    {
+      category: 'Proximamente', endpoint: 'upcoming'
+    },
+    {
+      category: 'Populares', endpoint: 'popular'
+    },
+    {
+      category: 'Mejor valoradas', endpoint: 'top_rated'
+    },
+    {
+      category: 'En cines', endpoint: 'now_playing'
+    }
+  ]
+
+  @HostListener('document:click', ['$event'])
+  handleClickOutside(event: Event) {
+    if (this.openGenres && !this.eRef.nativeElement.contains(event.target)) {
+      this.openGenres = false;
+    }
+
+    if (this.openCategories && !this.eRef.nativeElement.contains(event.target)) {
+      this.openCategories = false;
+    }
+  }
+
+  toggleGenres() {
+    this.openGenres = !this.openGenres;
+  }
 
   ngOnInit(): void {
     
