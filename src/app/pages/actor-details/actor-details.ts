@@ -87,7 +87,7 @@ export class ActorDetails implements OnInit{
     } else if (width >= 768) {
       return bio.length > 350 ? bio.substring(0, 350) + '...' : bio;
     }
-
+    
     return bio.length > 200 ? bio.substring(0, 200) + '...' : bio;
   }
 
