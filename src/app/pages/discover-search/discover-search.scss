@@ -1244,7 +1244,8 @@
         ::ng-deep .list {
             margin-top: 0px;
             .list__container {
-                gap: 60px 120px;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 40px 50px;
             }
 
             .list__title {
