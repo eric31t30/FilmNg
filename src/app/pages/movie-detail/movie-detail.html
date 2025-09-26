@@ -7,7 +7,7 @@
                 <div class="movie-detail__hero">
                     @if (movie().backdrop_path) {
                         <div class="movie-detail__banner-container">
-                            <div class="movie-detail__top-space"></div>
+                            
                             <img
                             class="movie-detail__banner"
                             [src]="'https://image.tmdb.org/t/p/original' + movie().backdrop_path"
@@ -17,7 +17,6 @@
                         </div>                        
                     }@else {
                         <div class="movie-detail__banner-container">
-                            <div class="movie-detail__top-space"></div>
                             <app-placeholder
                                 type="backdrop"
                                 message="Póster no disponible"
@@ -412,12 +411,18 @@
 
                                         @for (poster of posters(); track $index) {
                                             <swiper-slide class="movie-detail__media-slide movie-detail__media-slide--poster">
-                                                <img
-                                                    class="movie-detail__media-image"
-                                                    src="{{'https://image.tmdb.org/t/p/w780' + poster.file_path}}"
-                                                    alt="Poster de {{ movie().title }}"
-                                                    loading="lazy"
+                                                <a 
+                                                    [href]="'https://image.tmdb.org/t/p/original' + poster.file_path" 
+                                                    target="_blank" 
+                                                    rel="noopener noreferrer"
                                                 >
+                                                    <img
+                                                        class="movie-detail__media-image"
+                                                        src="{{'https://image.tmdb.org/t/p/w780' + poster.file_path}}"
+                                                        alt="Poster de {{ movie().title }}"
+                                                        loading="lazy"
+                                                    >
+                                                </a>
                                             </swiper-slide>
                                         }                              
                                     </swiper-container>
@@ -448,12 +453,19 @@
 
                                         @for (backdrop of backdrops(); track $index) {
                                             <swiper-slide class="movie-detail__media-slide movie-detail__media-slide--backdrop">
-                                                <img
-                                                    class="movie-detail__media-image"
-                                                    src="{{'https://image.tmdb.org/t/p/w1280' + backdrop.file_path}}"
-                                                    alt="Backdrop de {{ movie().title }}"
-                                                    loading="lazy"
+                                                
+                                                <a
+                                                    [href]="'https://image.tmdb.org/t/p/original' + backdrop.file_path" 
+                                                    target="_blank" 
+                                                    rel="noopener noreferrer"
                                                 >
+                                                    <img
+                                                        class="movie-detail__media-image"
+                                                        src="{{'https://image.tmdb.org/t/p/w1280' + backdrop.file_path}}"
+                                                        alt="Backdrop de {{ movie().title }}"
+                                                        loading="lazy"
+                                                    >
+                                                </a>
                                             </swiper-slide>
                                         }
                                     </swiper-container>

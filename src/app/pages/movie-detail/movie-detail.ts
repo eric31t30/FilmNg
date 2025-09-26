@@ -13,7 +13,6 @@ import { Placeholder } from '../../shared/placeholder/placeholder';
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
-import { forkJoin } from 'rxjs';
 
 
 @Component({
