@@ -42,7 +42,13 @@
             <div class="top-container__top-list">
                 <app-top-list [details]="thisWeek()"></app-top-list>
             </div>
-            <img class="top-container__background" src="/assets/background/wave.svg" alt="imagen de fondo">
+            <img 
+                class="top-container__background" 
+                src="/assets/background/wave.svg" 
+                alt="imagen de fondo"
+                loading="lazy"
+                draggable="false"
+            >
         </div>
 
         <app-recommendations></app-recommendations>

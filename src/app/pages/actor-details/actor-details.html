@@ -91,7 +91,9 @@
                             }
                             @else if (!showAllBiography) {
                                 {{ cutBiography }}
-                                <button class="actor__biography-further" (click)="showAllBiography = true">ver más</button>
+                                @if( cutBiography.length < actor().biography.length){
+                                    <button class="actor__biography-further" (click)="showAllBiography = true">ver más</button>
+                                }
                             } @else {
                                 {{ actor()?.biography }}
                                 <button class="actor__biography-further" (click)="showAllBiography = false">ver menos</button>

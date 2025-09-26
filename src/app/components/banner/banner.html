@@ -27,6 +27,7 @@
             class="banner__image banner__image-poster"
             [src]="movie.poster_path ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path : 'assets/placeholder.jpg'"
             [alt]="movie.title || 'Imagen de la película'"
+            draggable="false"
           />
         </picture>
         <div class="banner__gradient"></div>
