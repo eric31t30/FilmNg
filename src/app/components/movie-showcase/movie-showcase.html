@@ -17,6 +17,7 @@
                                 class="showcase__backdrop"
                                 [src]="'https://image.tmdb.org/t/p/original' + movie.backdrop_path"
                                 [alt]="movie.title || 'Póster de la película'"
+                                loading="lazy"
                             />
                         }@else {
                             <app-placeholder
