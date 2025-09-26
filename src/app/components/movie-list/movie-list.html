@@ -21,6 +21,7 @@
                             />
                         }@else {
                             <app-placeholder
+                                class="movie-list__poster-placeholder"
                                 type="poster"
                                 message="Póster no disponible"
                                 icon="/icons/sad.svg"
@@ -28,7 +29,7 @@
                         }
                     </div>
                     <div class="movie-list__info">
-                        <p class="movie-list__title">{{ movie.title }}</p>
+                        <p class="movie-list__title" [routerLink]="['/movie', movie.id]">{{ movie.title }}</p>
                         <div class="movie-list__date">{{movie.release_date.split('-')[0]}} • {{movie.runtime | runtimeFormat}}</div>
                         <p class="movie-list__rating"><mat-icon class="movie-list__icon">star</mat-icon> {{ movie.vote_average.toFixed(1) }}</p>
                     </div>
