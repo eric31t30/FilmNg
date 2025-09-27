@@ -20,6 +20,7 @@
             $direction: row
         );
 
+        position: relative;
         width: 100%;
         height: 44px;
         background: transparent;
@@ -37,7 +38,22 @@
             box-shadow: 0 4px 10px rgb(14, 237, 244, .1);
             border-bottom: 2px solid rgb(14, 237, 244, .2);
         }
+    }
 
+    &__loader-bar{
+        @include flexbox(
+            $justify:flex-end,
+            $align: end,
+            $direction: row
+        );
+        
+        position: absolute;
+        top: 100%;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        pointer-events: none;
     }
 
     &__content {

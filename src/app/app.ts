@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { Footer } from './components/footer/footer';
 import { Header } from './components/header/header';
+
+import { LoaderBar } from './core/services/loader-bar';
 
 
 
@@ -15,5 +17,7 @@ import { Header } from './components/header/header';
 })
 export class App{
   protected title = 'filmng';
+
+  loader = inject(LoaderBar)
   
 }
