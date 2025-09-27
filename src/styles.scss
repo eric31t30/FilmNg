@@ -2,6 +2,8 @@
 @use '@angular/material' as mat;
 @use './app/styles/player' as player;
 @use '../src/app/styles/z-index' as *;
+@use '../src/app/styles/loader-bar' as *;
+
 
 html {
   @include mat.theme((
