@@ -7,7 +7,7 @@ import { RouterModule } from '@angular/router';
 
 import { MovieDetailPlaceholder } from '../../shared/movie-detail-placeholder/movie-detail-placeholder';
 
-import { MovieList } from '../../components/movie-list/movie-list';
+import { MediaList } from '../../components/media-list/media-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
@@ -18,7 +18,7 @@ import { MatIcon } from '@angular/material/icon';
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, MovieList, Placeholder, RuntimeFormatPipe, YouTubePlayer, MatIcon, RouterModule, MovieDetailPlaceholder],
+  imports: [CommonModule, MediaList, Placeholder, RuntimeFormatPipe, YouTubePlayer, MatIcon, RouterModule, MovieDetailPlaceholder],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -123,6 +123,8 @@ export class MovieDetail implements OnInit{
     // Related movies
 
     this.similarMovies.set(similar);
+    console.log(this.similarMovies());
+    
     this.recommendedMovies.set(recommendations);
 
     // images

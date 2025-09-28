@@ -4,14 +4,14 @@ import { RouterModule } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { CommonModule } from '@angular/common';
 
-import { MovieList } from '../../components/movie-list/movie-list';
+import { MediaList } from '../../components/media-list/media-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 import { ActorDetailPlaceholder } from '../../shared/actor-detail-placeholder/actor-detail-placeholder';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-actor-details',
-  imports: [Placeholder, DatePipe, MatIcon, MovieList, CommonModule, RouterModule, ActorDetailPlaceholder],
+  imports: [Placeholder, DatePipe, MatIcon, MediaList, CommonModule, RouterModule, ActorDetailPlaceholder],
   templateUrl: './actor-details.html',
   styleUrl: './actor-details.scss'
 })
