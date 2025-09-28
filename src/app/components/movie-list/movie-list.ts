@@ -16,6 +16,23 @@ import { Placeholder } from '../../shared/placeholder/placeholder';
 })
 export class MovieList {
 
+  @Input() type: 'movie' | 'tv' = 'movie'
   @Input() category:string = ''
   @Input() movieList:any[] = []
+
+  getItemTitle(item: any): string {
+    return this.type === 'movie' ? item.title : item.name;
+  }
+  
+  getItemDate(item: any): string {
+    const date = this.type === 'movie' ? item.release_date : item.first_air_date;
+    return date ? date.split('-')[0] : '';
+  }
+
+  getItemRuntime(item: any): any {
+    if (this.type === 'movie') return item.runtime;
+    if (this.type === 'tv') return item.episode_run_time?.[0] || null;
+    return null;
+  }
+
 }

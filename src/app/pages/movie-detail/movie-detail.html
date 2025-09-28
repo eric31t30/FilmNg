@@ -479,13 +479,13 @@
 
                     @if (hasItems(similarMovies())) {
                         <div class="movie-detail__similar">
-                            <app-movie-list category="Similares" [movieList]="similarMovies() ?? []" [autoPlay]="false"></app-movie-list>
+                            <app-media-list category="Similares" [mediaList]="similarMovies() ?? []" [autoPlay]="false"></app-media-list>
                         </div>
                     }
 
                     @if (hasItems(recommendedMovies())) {
                         <div class="movie-detail__recommendations">
-                            <app-movie-list category="recomendaciones" [movieList]="recommendedMovies() ?? []" [autoPlay]="false"></app-movie-list>
+                            <app-media-list category="recomendaciones" [mediaList]="recommendedMovies() ?? []" [autoPlay]="false"></app-media-list>
                         </div>
                     }
 

@@ -4,7 +4,7 @@ import { inject } from '@angular/core';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
 
-import { MovieList } from '../../components/movie-list/movie-list';
+import { MediaList } from '../../components/media-list/media-list';
 import { MovieShowcase } from '../../components/movie-showcase/movie-showcase';
 import { TopList } from '../../components/top-list/top-list';
 import { Recommendations } from '../../components/recommendations/recommendations';
@@ -14,7 +14,7 @@ import { forkJoin } from 'rxjs';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MovieList, MovieShowcase, TopList, Recommendations],
+  imports: [CommonModule, Banner, MediaList, MovieShowcase, TopList, Recommendations],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -30,6 +30,8 @@ export class Home implements OnInit{
   popularMovies = signal<any[]>([]);
   upcomingMovies = signal<any[]>([]);
   thisWeek = signal<any[]>([]);
+
+  popularTv = signal<any[]>([]);
   
   ngOnInit(): void {
     
@@ -42,14 +44,15 @@ export class Home implements OnInit{
       return array;
     }
     
-     
     forkJoin({
       banner: this.tmdb.getMediaList('movie', 'popular', undefined, ['backdrop_path']),
       popular: this.tmdb.getMediaList('movie', 'popular', undefined, ['title', 'poster_path']),
       upcoming: this.tmdb.getMediaList('movie', 'upcoming', undefined, ['title', 'poster_path']),
-      thisWeek: this.tmdb.getMediaList('movie', 'week', undefined, ['title', 'poster_path'], true)
+      thisWeek: this.tmdb.getMediaList('movie', 'week', undefined, ['title', 'poster_path'], true),
+      popularTv: this.tmdb.getMediaList('tv', 'popular', undefined, ['name', 'poster_path']),
+
     }).subscribe({
-      next: ({ banner, popular, upcoming, thisWeek }) => {
+      next: ({ banner, popular, upcoming, thisWeek, popularTv }) => {
 
         const bannerMovies = banner.filter((m: any) => m.backdrop_path);
         shuffleArray(bannerMovies);
@@ -61,6 +64,9 @@ export class Home implements OnInit{
         
         this.upcomingMovies.set(upcoming);
         this.thisWeek.set(thisWeek);
+        this.popularTv.set(popularTv);
+        console.log(this.popularTv());
+        
 
         this.loading.set(false)
       },

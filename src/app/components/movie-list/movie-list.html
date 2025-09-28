@@ -11,7 +11,7 @@
             >
             @for (movie of movieList.slice(0, 10); track $index){
                 <swiper-slide class="movie-list__card">
-                    <div class="movie-list__poster-container" [routerLink]="['/movie', movie.id]">
+                    <div class="movie-list__poster-container" [routerLink]="['/', type, movie.id]">
                         @if(movie.poster_path){
                             <img
                                 class="movie-list__poster"
@@ -29,10 +29,18 @@
                         }
                     </div>
                     <div class="movie-list__info">
-                        <p class="movie-list__title" [routerLink]="['/movie', movie.id]">{{ movie.title }}</p>
-                        <div class="movie-list__date">{{movie.release_date.split('-')[0]}} • {{movie.runtime | runtimeFormat}}</div>
+                        <p class="movie-list__title" [routerLink]="['/', type, movie.id]">{{getItemTitle(movie)}}</p>
+                        <div class="movie-list__date">
+                            {{ getItemDate(movie) }}
+                            @if(getItemRuntime(movie)){
+                                <ng-container>
+                                    • {{ getItemRuntime(movie) | runtimeFormat }}
+                                </ng-container>
+                            }
+                        </div>
                         <p class="movie-list__rating"><mat-icon class="movie-list__icon">star</mat-icon> {{ movie.vote_average.toFixed(1) }}</p>
                     </div>
+
 
                     <div class="movie-list__genres" *ngIf="movie.genres?.length">
                         @for (genre of movie.genres.slice(0, 2); track genre.id){
