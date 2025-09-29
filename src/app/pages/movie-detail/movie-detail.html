@@ -107,44 +107,7 @@
                 <article class="movie-detail__information">
                     
                     <app-media-synopsis [media]="movie()" [mediaDirector]="movieDirector()" [mediaWriter]="movieWriter()"></app-media-synopsis>
-
-                    <div class="movie-detail__trailer-section">
-
-                        <h2 class="movie-detail__trailer-title movie-detail__info-title">Trailer</h2>
-                      
-                        @if (movieTrailer().length > 0) {
-                            <div class="movie-detail__trailer-container">
-                                @for (item of movieTrailer(); track $index) {
-                                
-                                    <div class="movie-detail__trailer-wrapper">
-                                        <youtube-player
-                                            class="movie-detail__trailer"
-                                            [videoId]="item.key"
-                                            [height]="null"
-                                            [width]="null"
-                                            [autoplay]="true"
-                                            [suggestedQuality]="'hd1080'"
-                                            [playerVars]="{
-                                              controls: 1,
-                                              rel: 0,
-                                              modestbranding: 1,
-                                              fs: 1,
-                                              playsinline: 0
-                                            }">
-                                        </youtube-player>
-                                        <div class="movie-detail__trailer-placeholder"></div>
-                                    </div>
-                                }
-                            </div>
-                        } @else {
-                            <div class="movie-detail__trailer-wrapper movie-detail__empty-wrapper">
-                                <div class="movie-detail__trailer-empty">
-                                    <img src="/icons/sad.svg" alt="no-trailer" loading="lazy">
-                                    <p>No hay trailer disponible</p>
-                                </div>
-                            </div>
-                        }
-                    </div>
+                    <app-media-trailer [mediaTrailer]="movieTrailer()"></app-media-trailer>
 
                     @if (hasItems(movieCast())) {
                         <div class="movie-detail__cast" >

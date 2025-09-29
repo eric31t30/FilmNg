@@ -327,6 +327,11 @@ $loader-animation: loader .7s linear alternate infinite;
             );
         }
     }
+    
+    app-media-trailer {
+        width: 100%;
+        height: 100%;
+    }
 
     &__trailer-section{
         @include flexbox(

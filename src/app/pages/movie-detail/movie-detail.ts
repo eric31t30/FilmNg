@@ -11,19 +11,19 @@ import { MediaList } from '../../components/media-list/media-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
-import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
 
 import { MediaDetail } from '../../core/config/media-details-type';
 import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
+import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
   imports: [CommonModule, MediaList, Placeholder, 
-    RuntimeFormatPipe, YouTubePlayer, MatIcon, 
+    RuntimeFormatPipe, MatIcon, 
     RouterModule, MovieDetailPlaceholder,
-    MediaSynopsis
+    MediaSynopsis, MediaTrailer
   ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
@@ -83,8 +83,8 @@ export class MovieDetail implements OnInit{
       credits: details.credits,
       videos: details.videos,
       production_companies: details.production_companies ?? [],
-      director: details.credits.crew.find((p: any) => p.job === 'Director').name,
-      writer: details.credits.crew.find((p: any) => p.job === 'Writer').name
+      director: details.credits.crew.find((p: any) => p.job === 'Director')?.name,
+      writer: details.credits.crew.find((p: any) => p.job === 'Writer')?.name
     };
   }
 
@@ -115,9 +115,7 @@ export class MovieDetail implements OnInit{
   processData({ type, details, providers, similar, recommendations, images }: any): void {
 
     this.mediaType.set(type);
-    console.log(this.mediaType());
-    
-    
+
     // Details
     const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
     this.movie.set(adapted);
@@ -160,11 +158,8 @@ export class MovieDetail implements OnInit{
     
   
     // Crew
-    
-
-    console.log(this.movie().director);
-    this.movieDirector.set(this.movie().director)
-    
+  
+    this.movieDirector.set(this.movie().director) 
     this.movieWriter.set(this.movie().writer)
 
     // Idioma original
@@ -209,7 +204,6 @@ export class MovieDetail implements OnInit{
 
   ngOnInit(): void {
     this.route.data.subscribe(({ mediaData }) => {
-      console.log(mediaData);
       
       if (mediaData) {
         this.processData(mediaData);
