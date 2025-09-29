@@ -21,6 +21,23 @@
     }
 }
 
+.see-more {
+    @include text-style($size: calc(var(--font-size-regular) + .1rem),
+        $color: var(--primary-color),
+    );
+
+    text-decoration: none;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all .3s ease;
+    padding: 4px 8px;
+    border-radius: 5px;
+
+    &:hover {
+        background-color: rgba(0, 255, 255, .07);
+    }
+}
+
 
 @media (min-width: 700px) {
     .info-title {
@@ -30,6 +47,13 @@
             bottom: -12px;
             height: 3px;
         }
+    }
+
+    .see-more {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+            $color: var(--primary-color),
+        );
     }
 }
 
@@ -42,6 +66,13 @@
             height: 4px;
         }
     }
+
+    .see-more {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .8rem),
+            $color: var(--primary-color),
+        );
+    }
 }
 
 @media (min-width: 1280px) {
@@ -52,6 +83,15 @@
             bottom: -16px;
             height: 3px;
         }
+    }
+
+    .see-more {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+            $color: var(--primary-color),
+        );
+    
+        padding: 4px 14px;
     }
 }
 

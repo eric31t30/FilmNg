@@ -328,7 +328,8 @@ $loader-animation: loader .7s linear alternate infinite;
         }
     }
     
-    app-media-trailer {
+    app-media-trailer,
+    app-media-cast{
         width: 100%;
         height: 100%;
     }

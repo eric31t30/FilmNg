@@ -108,50 +108,11 @@
                     
                     <app-media-synopsis [media]="movie()" [mediaDirector]="movieDirector()" [mediaWriter]="movieWriter()"></app-media-synopsis>
                     <app-media-trailer [mediaTrailer]="movieTrailer()"></app-media-trailer>
-
                     @if (hasItems(movieCast())) {
-                        <div class="movie-detail__cast" >
-                            <h2 class="movie-detail__cast-title movie-detail__info-title">Elenco</h2>
-
-                            <swiper-container class="movie-detail__cast-container"
-                                slides-per-view="auto"
-                            >
-                                @for (actor of movieCast(); track $index) {
-
-                                    <swiper-slide class="movie-detail__cast-slide" [routerLink]="['/actor', actor.id]">
-                                        <div class="movie-detail__actor-image-container">
-                                            <div class="movie-detail__actor-portrait">
-                                                <img
-                                                    class="movie-detail__actor-image"
-                                                    src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholders/person.webp'}}"
-                                                    alt="Foto de {{ actor.name }}"
-                                                    loading="lazy"
-                                                >
-                                            </div>
-                                        </div>
-
-                                        <div class="movie-detail__actor-text">
-                                            <p class="movie-detail__actor-character">{{ actor.mainCharacter }}</p>
-                                            <p class="movie-detail__actor-name">{{ actor.name }}</p>
-                                        </div>
-                                    </swiper-slide>
-
-                                }
-                                <swiper-slide 
-                                    class="movie-detail__cast-slide movie-detail__cast-slide--more"
-                                    [routerLink]="['/gallery', 'cast', movie().id]" 
-                                >
-                                    <div class="movie-detail__actor-image-container">
-                                        <a  
-                                            class="movie-detail__see-more"
-                                        >
-                                            Ver más
-                                        </a>
-                                    </div>
-                                </swiper-slide>
-                            </swiper-container>
-                        </div>
+                        <app-media-cast [media]="movie()" [mediaCast]="movieCast()"></app-media-cast>
                     }
+
+  
 
                     @if (hasValidWatchProviders()) {
                         <div class="movie-detail__watch">

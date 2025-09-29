@@ -16,6 +16,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MediaDetail } from '../../core/config/media-details-type';
 import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
 import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
+import { MediaCast } from '../../components/media-subcomponents/media-cast/media-cast';
 
 @Component({
   selector: 'app-movie-detail',
@@ -23,7 +24,8 @@ import { MediaTrailer } from '../../components/media-subcomponents/media-trailer
   imports: [CommonModule, MediaList, Placeholder, 
     RuntimeFormatPipe, MatIcon, 
     RouterModule, MovieDetailPlaceholder,
-    MediaSynopsis, MediaTrailer
+    MediaSynopsis, MediaTrailer,
+    MediaCast
   ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
