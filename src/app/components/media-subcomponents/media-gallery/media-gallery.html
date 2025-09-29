@@ -1,0 +1,85 @@
+<div class="gallery">
+    <h2 class="gallery__title info-title">Galería</h2>
+
+    @if (posters.length > 0) {
+        <div class="gallery__media-container">
+            <div class="gallery__header">
+                <h3 class="gallery__subtitle">Posters</h3>
+                <a
+                    class="see-more"
+                    [routerLink]="['/gallery', 'images', media.id]"
+                >
+                    Ver más
+                </a>
+            </div>
+      
+            <swiper-container
+                class="gallery__media-slider gallery__media-slider--posters"
+                slides-per-view="auto"
+                resistance-ratio="0"
+            >
+                @for (poster of posters; track $index) {
+                    <swiper-slide
+                        class="gallery__media-slide gallery__media-slide--poster"
+                    >
+                        <a
+                            [href]="'https://image.tmdb.org/t/p/original' + poster.file_path"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img
+                                class="gallery__media-image"
+                                src="{{'https://image.tmdb.org/t/p/w780' + poster.file_path}}"
+                                alt="Poster de {{ media.title }}"
+                                loading="lazy"
+                            />
+                        </a>
+                    </swiper-slide>
+                }
+            </swiper-container>
+        </div>
+    } 
+    
+    @if (backdrops.length > 0) {
+        <div class="gallery__media-container">
+            <div class="gallery__header">
+                <h3 class="gallery__subtitle">Backdrops</h3>
+                <a
+                    class="see-more"
+                    [routerLink]="['/gallery', 'images', media.id]"
+                >
+                    Ver más
+                </a>
+            </div>
+            <swiper-container
+                class="gallery__media-slider gallery__media-slider--backdrops"
+                slides-per-view="1"
+                resistance-ratio="0"
+                breakpoints='{
+                    "1024": {
+                      "slidesPerView": 2
+                    }
+                }'
+            >
+                @for (backdrop of backdrops; track $index) {
+                    <swiper-slide
+                        class="gallery__media-slide gallery__media-slide--backdrop"
+                    >
+                        <a
+                            [href]="'https://image.tmdb.org/t/p/original' + backdrop.file_path"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img
+                              class="gallery__media-image"
+                              src="{{'https://image.tmdb.org/t/p/w1280' + backdrop.file_path}}"
+                              alt="Backdrop de {{ media.title }}"
+                              loading="lazy"
+                            />
+                        </a>
+                    </swiper-slide>
+                }
+            </swiper-container>
+        </div>
+    }
+</div>

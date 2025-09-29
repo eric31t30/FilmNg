@@ -107,103 +107,21 @@
                 <article class="movie-detail__information">
                     
                     <app-media-synopsis [media]="movie()" [mediaDirector]="movieDirector()" [mediaWriter]="movieWriter()"></app-media-synopsis>
+                    
                     <app-media-trailer [mediaTrailer]="movieTrailer()"></app-media-trailer>
+                    
                     @if (hasItems(movieCast())) {
                         <app-media-cast [media]="movie()" [mediaCast]="movieCast()"></app-media-cast>
                     }  
                     @if (hasValidWatchProviders()) {
                         <app-media-watch [mediaProviders]="watchProviders()" [tabOptions]="tabOptions" [tabType]="tabType"></app-media-watch>
                     }
+                    
                     <app-media-info [media]="movie()" [mediaType]="mediaType()" [originalLanguage]="originalLanguage()" [stars]="stars()"></app-media-info>
                     
                     @if(hasItems(posters()) || hasItems(backdrops())){
-
-                        <div class="movie-detail__gallery">
-                            <h2 class="movie-detail__gallery-title movie-detail__info-title">Galería</h2>
-
-                            @if (hasItems(posters())) {
-                                <div class="movie-detail__media-container">
-                                    <div class="movie-detail__gallery-header">
-                                        <h3 class="movie-detail__gallery-subtitle">Posters</h3>
-                                        <a  
-                                            class="movie-detail__see-more"
-                                            [routerLink]="['/gallery', 'images', movie().id]" 
-                                        >
-                                            Ver más
-                                        </a>
-                                    </div>
-
-                                    <swiper-container 
-                                        class="movie-detail__media-slider movie-detail__media-slider--posters"
-                                        slides-per-view="auto"
-                                        resistance-ratio="0"
-                                        >
-
-                                        @for (poster of posters(); track $index) {
-                                            <swiper-slide class="movie-detail__media-slide movie-detail__media-slide--poster">
-                                                <a 
-                                                    [href]="'https://image.tmdb.org/t/p/original' + poster.file_path" 
-                                                    target="_blank" 
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    <img
-                                                        class="movie-detail__media-image"
-                                                        src="{{'https://image.tmdb.org/t/p/w780' + poster.file_path}}"
-                                                        alt="Poster de {{ movie().title }}"
-                                                        loading="lazy"
-                                                    >
-                                                </a>
-                                            </swiper-slide>
-                                        }                              
-                                    </swiper-container>
-                                </div>
-                            }
-
-                            @if (hasItems(backdrops())) {
-                                <div class="movie-detail__media-container">
-                                    <div class="movie-detail__gallery-header">
-                                        <h3 class="movie-detail__gallery-subtitle">Backdrops</h3>
-                                        <a  
-                                            class="movie-detail__see-more"
-                                            [routerLink]="['/gallery', 'images', movie().id]" 
-                                        >
-                                            Ver más
-                                        </a>
-                                    </div>
-                                    <swiper-container 
-                                        class="movie-detail__media-slider movie-detail__media-slider--backdrops"
-                                        slides-per-view="1"
-                                        resistance-ratio="0"
-                                        breakpoints='{
-                                          "1024": {
-                                            "slidesPerView": 2
-                                          }
-                                        }'
-                                        >
-
-                                        @for (backdrop of backdrops(); track $index) {
-                                            <swiper-slide class="movie-detail__media-slide movie-detail__media-slide--backdrop">
-                                                
-                                                <a
-                                                    [href]="'https://image.tmdb.org/t/p/original' + backdrop.file_path" 
-                                                    target="_blank" 
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    <img
-                                                        class="movie-detail__media-image"
-                                                        src="{{'https://image.tmdb.org/t/p/w1280' + backdrop.file_path}}"
-                                                        alt="Backdrop de {{ movie().title }}"
-                                                        loading="lazy"
-                                                    >
-                                                </a>
-                                            </swiper-slide>
-                                        }
-                                    </swiper-container>
-                                </div>
-                            }
-
-                        </div>
-                    }
+                        <app-media-gallery [media]="movie()" [posters]="posters()" [backdrops]="backdrops()"></app-media-gallery>
+                    }          
 
                     @if (hasItems(similarMovies())) {
                         <div class="movie-detail__similar">
