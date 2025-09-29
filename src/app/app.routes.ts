@@ -7,6 +7,7 @@ import { genreSearchResolver } from './core/resolvers/genre-search-resolver';
 import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
 import { discoverSearchResolver } from './core/resolvers/discover-search-resolver';
 import { galleryResolver } from './core/resolvers/gallery-resolver';
+import { tvShowDetailsResolver } from './core/resolvers/tv-show-details-resolver';
 
 export const routes: Routes = [
     {
@@ -18,6 +19,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
         resolve: {
             mediaData: movieDetailsResolver
+        },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'tv/:id',
+        loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
+        resolve: {
+            mediaData: tvShowDetailsResolver
         },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },

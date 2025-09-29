@@ -61,7 +61,10 @@
                                 }
 
                                 <p class="movie-detail__date">
-                                  {{ movie().release_date.split('-')[0] }} • {{ movie().runtime | runtimeFormat }}
+                                    {{ movie().releaseYear.split('-')[0] }} 
+                                    @if(movie().runtime){
+                                        • {{ movie().runtime | runtimeFormat }}
+                                    }
                                 </p>
                             </div>
 
@@ -73,7 +76,7 @@
                                             [routerLink]="['/discover/movies']"  
                                             [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
                                         >
-                                        {{ genre.name }}
+                                        {{ getGenre(genre.name) }}
                                         </li>
                                     }
                                 </ul>
@@ -130,7 +133,7 @@
                     
                         @if (movieDirector()) {
                             <p class="movie-detail__director">
-                                Director: <span>{{ movieDirector().name }}</span>
+                                Director: <span>{{ movieDirector() }}</span>
                             </p>
                         }
                         @if (movieWriter()) {
@@ -280,11 +283,17 @@
 
                                 <div class="movie-detail__details-text">
                                     <div class="movie-detail__details-separator">
-                                        <p>Fecha de lanzamiento:</p> <p class="movie-detail__side-info">{{ movie().release_date | date:'mediumDate' }}</p>
+                                        <p>Fecha de lanzamiento:</p> <p class="movie-detail__side-info">{{ movie().releaseYear | date:'mediumDate' }}</p>
                                     </div>
-                                    <div class="movie-detail__details-separator">
-                                        <p>Duración: </p><p class="movie-detail__side-info">{{ movie().runtime | runtimeFormat }}</p>
-                                    </div>
+                                    @if(mediaType() == 'movie') {
+                                        <div class="movie-detail__details-separator">
+                                            <p>Duración: </p><p class="movie-detail__side-info">{{ movie().runtime | runtimeFormat }}</p>
+                                        </div>
+                                    }@else{
+                                        <div class="movie-detail__details-separator">
+                                            <p>Estado: </p><p class="movie-detail__side-info">{{ movie().status }}</p>
+                                        </div>
+                                    }
                                     <div class="movie-detail__details-separator">
                                         <p>Idioma original: </p><p class="movie-detail__side-info">{{ originalLanguage() }}</p>
                                     </div>
@@ -479,13 +488,13 @@
 
                     @if (hasItems(similarMovies())) {
                         <div class="movie-detail__similar">
-                            <app-media-list category="Similares" [mediaList]="similarMovies() ?? []" [autoPlay]="false"></app-media-list>
+                            <app-media-list category="Similares" [type]="mediaType()" [mediaList]="similarMovies() ?? []" [autoPlay]="false"></app-media-list>
                         </div>
                     }
 
                     @if (hasItems(recommendedMovies())) {
                         <div class="movie-detail__recommendations">
-                            <app-media-list category="recomendaciones" [mediaList]="recommendedMovies() ?? []" [autoPlay]="false"></app-media-list>
+                            <app-media-list category="recomendaciones" [type]="mediaType()" [mediaList]="recommendedMovies() ?? []" [autoPlay]="false"></app-media-list>
                         </div>
                     }
 

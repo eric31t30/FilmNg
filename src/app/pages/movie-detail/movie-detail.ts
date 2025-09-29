@@ -14,6 +14,7 @@ import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
 
+import { MediaDetail } from '../../core/config/media-details-type';
 
 @Component({
   selector: 'app-movie-detail',
@@ -28,6 +29,8 @@ export class MovieDetail implements OnInit{
   route = inject(ActivatedRoute)
   tmdb = inject(TmdbService)
   scroller = inject(ViewportScroller);
+
+  mediaType = signal<'movie' | 'tv'>('movie');
 
   movie = signal<any | null>(null);
   movieTrailer = signal<any | null>(null);
@@ -53,12 +56,69 @@ export class MovieDetail implements OnInit{
   requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
 
   isHovered = false;
+
+  adaptMovie(details: any): MediaDetail {
+    return {
+      budget: details.budget,
+      id: details.id,
+      type: 'movie',
+      title: details.title,
+      tagline: details.tagline,
+      overview: details.overview,
+      releaseYear: details.release_date ?? '',
+      revenue: details.revenue,
+      runtime: details.runtime,
+      genres: details.genres ?? [],
+      poster_path: details.poster_path,
+      backdrop_path: details.backdrop_path,
+      vote_average: details.vote_average,
+      vote_count: details.vote_count,
+      original_language: details.original_language,
+      homepage: details.homepage,
+      credits: details.credits,
+      videos: details.videos,
+      production_companies: details.production_companies ?? [],
+      director: details.credits.crew.find((p: any) => p.job === 'Director').name,
+      writer: details.credits.crew.find((p: any) => p.job === 'Writer')
+    };
+  }
+
+  adaptTv(details: any): MediaDetail {
+    return {
+      id: details.id,
+      type: 'tv',
+      title: details.name,
+      tagline: details.tagline,
+      overview: details.overview,
+      releaseYear: details.first_air_date ?? '',
+      runtime: details.episode_run_time?.[0] ?? null,
+      genres: details.genres ?? [],
+      poster_path: details.poster_path,
+      backdrop_path: details.backdrop_path,
+      vote_average: details.vote_average,
+      vote_count: details.vote_count,
+      original_language: details.original_language,
+      homepage: details.homepage,
+      credits: details.credits,
+      videos: details.videos,
+      production_companies: details.production_companies ?? [],
+      director: details.created_by?.[0]?.name ?? null,
+      status:  this.setStatus(details.status),
+    };
+  }
  
-  processData({ details, providers, similar, recommendations, images }: any): void {
+  processData({ type, details, providers, similar, recommendations, images }: any): void {
+
+    this.mediaType.set(type);
+    console.log(this.mediaType());
+    
     
     // Details
-    this.movie.set(details);
-    console.log(this.movie());
+    const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
+    this.movie.set(adapted);
+    console.log(details);
+
+    console.log(this.movie())
     
     // Trailer
     let trailer = details.videos.results.filter((video: any) => 
@@ -95,11 +155,12 @@ export class MovieDetail implements OnInit{
     
   
     // Crew
+    
 
-    const director = details.credits.crew.find((p: any) => p.job === 'Director');
-    const writer = details.credits.crew.find((p: any) => p.job === 'Writer');
-    this.movieDirector.set(director);
-    this.movieWriter.set(writer);
+    console.log(this.movie().director);
+    this.movieDirector.set(this.movie().director)
+    
+    this.movieWriter.set(this.movie().writer)
 
     // Idioma original
 
@@ -123,19 +184,14 @@ export class MovieDetail implements OnInit{
     // Related movies
 
     this.similarMovies.set(similar);
-    console.log(this.similarMovies());
     
     this.recommendedMovies.set(recommendations);
 
     // images
 
-    console.log(images);
-
     this.posters.set(images.posters.filter((poster: any) => poster.iso_639_1 === null).slice(0, 9));
-    console.log(this.posters());
 
     this.backdrops.set(images.backdrops.filter((backdrop: any) => backdrop.iso_639_1 === null).slice(0, 9));
-    console.log(this.backdrops());
     
     this.scroller.scrollToPosition([0, 0]);
 
@@ -143,12 +199,13 @@ export class MovieDetail implements OnInit{
     this.stars.set(starsArr) 
 
     this.loading.set(false);
+    
   };
-  
-
 
   ngOnInit(): void {
     this.route.data.subscribe(({ mediaData }) => {
+      console.log(mediaData);
+      
       if (mediaData) {
         this.processData(mediaData);
       } 
@@ -170,5 +227,46 @@ export class MovieDetail implements OnInit{
     const img = event.target as HTMLImageElement;
     img.src = 'no-image.svg';
   }
+
+  setStatus(status: string):string {
+
+    switch (status) {
+      case 'Returning Series':
+        return 'En emisión';
+      case 'Planned':
+        return 'Planeada';
+      case 'In Production':
+        return 'En producción';
+      case 'Ended':
+        return 'Finalizada';
+      case 'Canceled':
+        return 'Cancelada';
+      case 'Pilot':
+        return 'Piloto';
+      default:
+        return 'Desconocido';
+    }
+  }
+
+  getGenre(genre:any){
+    
+    switch (genre) {
+      case 'Sci-Fi & Fantasy':
+        return 'Ciencia Ficción y Fantasia';
+      case 'Action & Adventure':
+        return 'accion y aventura';
+      case 'Kids':
+        return 'Infantil';
+      case 'News':
+        return 'Noticias';
+      case 'Talk':
+        return 'Talk Show';
+      case 'Reality':
+        return 'Reality Show';
+      default:
+        return genre;
+    }
+  }
+
 
 }
