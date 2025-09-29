@@ -87,7 +87,7 @@
                         <div class="movie-detail__action-buttons">
                             <button 
                                 class="movie-detail__arrow-button"
-                                onclick="document.getElementById('sinopsis').scrollIntoView({ behavior: 'smooth', block: 'center' });"
+                                onclick="document.getElementById('synopsis').scrollIntoView({ behavior: 'smooth', block: 'center' });"
                                 [ngClass]="{'is-focused': isHovered}"
                                 >
                                 <mat-icon class="movie-detail__action-icon">keyboard_double_arrow_down</mat-icon>
@@ -106,43 +106,7 @@
 
                 <article class="movie-detail__information">
                     
-                    <div class="movie-detail__sinopsis-container" id="sinopsis">
-                        
-                        <h2 class="movie-detail__sinopsis-title movie-detail__info-title">Sinopsis</h2>  
-                        @if (movie().overview) {
-                            <p class="movie-detail__sinopsis">
-                                {{ movie().overview }}
-                            </p>
-                        }@else {
-                            <p class="movie-detail__no-sinopsis">No hay Sinopsis</p>
-                        }
-                        @if (hasItems(movie()?.genres)) {
-                            <ul class="movie-detail__genres movie-detail__genres--sinopsis">
-                                @for (genre of movie().genres; track genre.id) {
-                                    <li 
-                                        class="movie-detail__genre movie-detail__genre--sinopsis" 
-                                        [ngClass]="'movie-detial__genre-badge--' + genre.id"
-                                        [routerLink]="['/discover/movies']"  
-                                        [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
-                                    >
-                                    {{ genre.name }}
-                                    </li>
-                                }
-                            </ul>
-                        }
-                    
-                        @if (movieDirector()) {
-                            <p class="movie-detail__director">
-                                Director: <span>{{ movieDirector() }}</span>
-                            </p>
-                        }
-                        @if (movieWriter()) {
-                            <p class="movie-detail__writer">
-                                Escritor: <span>{{ movieWriter().name }}</span>
-                            </p>
-                        }
-                    </div>
-
+                    <app-media-synopsis [media]="movie()" [mediaDirector]="movieDirector()" [mediaWriter]="movieWriter()"></app-media-synopsis>
 
                     <div class="movie-detail__trailer-section">
 

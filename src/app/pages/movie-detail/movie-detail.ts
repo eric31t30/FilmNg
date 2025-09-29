@@ -15,11 +15,16 @@ import { YouTubePlayer } from '@angular/youtube-player';
 import { MatIcon } from '@angular/material/icon';
 
 import { MediaDetail } from '../../core/config/media-details-type';
+import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, MediaList, Placeholder, RuntimeFormatPipe, YouTubePlayer, MatIcon, RouterModule, MovieDetailPlaceholder],
+  imports: [CommonModule, MediaList, Placeholder, 
+    RuntimeFormatPipe, YouTubePlayer, MatIcon, 
+    RouterModule, MovieDetailPlaceholder,
+    MediaSynopsis
+  ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -79,7 +84,7 @@ export class MovieDetail implements OnInit{
       videos: details.videos,
       production_companies: details.production_companies ?? [],
       director: details.credits.crew.find((p: any) => p.job === 'Director').name,
-      writer: details.credits.crew.find((p: any) => p.job === 'Writer')
+      writer: details.credits.crew.find((p: any) => p.job === 'Writer').name
     };
   }
 
