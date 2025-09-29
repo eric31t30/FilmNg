@@ -1,0 +1,39 @@
+<div class="watch">
+
+    <h2 class="watch__title info-title">Ver ahora</h2>
+    <div class="watch__container">
+        
+        <div class="watch__tab">
+            @for(option of tabOptions; track $index) {
+                <p
+                    class="watch__tab-option"
+                    [ngClass]="{'watch__tab-option--active': tabType === option}"
+                    (click)="tabType = option">
+                    @if (option == 'flatrate') {
+                        Streaming
+                    }@else if (option == 'buy') {
+                        Comprar
+                    }@else if (option == 'rent') {
+                        Alquilar
+                    }
+                </p>
+            }
+        </div>
+        @if(mediaProviders?.[tabType]) {
+            @for (provider of mediaProviders[tabType]; track $index) {
+                <div
+                class="watch__provider"
+                [ngClass]="{'watch__tab-option--white': $index % 2 !== 0}"
+                >
+                    <img
+                    [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
+                    [alt]="provider.provider_name || 'Logo de la productora'"
+                    loading="lazy"
+                    />
+                    <p>{{ provider.provider_name }}</p>
+                </div>
+            }
+        }
+    </div>
+
+</div>

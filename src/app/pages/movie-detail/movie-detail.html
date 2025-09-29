@@ -110,52 +110,9 @@
                     <app-media-trailer [mediaTrailer]="movieTrailer()"></app-media-trailer>
                     @if (hasItems(movieCast())) {
                         <app-media-cast [media]="movie()" [mediaCast]="movieCast()"></app-media-cast>
-                    }
-
-  
-
+                    }  
                     @if (hasValidWatchProviders()) {
-                        <div class="movie-detail__watch">
-
-                            <h2 class="movie-detail__watch-title movie-detail__info-title">Ver ahora</h2>
-
-                            <div class="movie-detail__watch-container">
-                                
-                                <div class="movie-detail__watch-tab">
-                                    @for(option of tabOptions; track $index) {
-                                        <p
-                                            class="movie-detail__watch-tab-option"
-                                            [ngClass]="{'movie-detail__watch-tab-option--active': tabType === option}"
-                                            (click)="tabType = option">
-                                            @if (option == 'flatrate') {
-                                                Streaming
-                                            }@else if (option == 'buy') {
-                                                Comprar
-                                            }@else if (option == 'rent') {
-                                                Alquilar
-                                            }
-                                        </p>
-                                    }
-                                </div>
-
-                                @if(hasItems(watchProviders()?.[tabType])) {
-                                    @for (provider of watchProviders()[tabType]; track $index) {
-                                        <div
-                                        class="movie-detail__watch-provider"
-                                        [ngClass]="{'movie-detail__watch-tab-option--white': $index % 2 !== 0}"
-                                        >
-                                            <img
-                                            [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                                            [alt]="provider.provider_name || 'Logo de la productora'"
-                                            loading="lazy"
-                                            />
-                                            <p>{{ provider.provider_name }}</p>
-                                        </div>
-                                    }
-                                }
-                            </div>
-
-                        </div>
+                        <app-media-watch [mediaProviders]="watchProviders()" [tabOptions]="tabOptions" [tabType]="tabType"></app-media-watch>
                     }
 
                     <div class="movie-detail__details">

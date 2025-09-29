@@ -17,6 +17,7 @@ import { MediaDetail } from '../../core/config/media-details-type';
 import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
 import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
 import { MediaCast } from '../../components/media-subcomponents/media-cast/media-cast';
+import { MediaWatch } from '../../components/media-subcomponents/media-watch/media-watch';
 
 @Component({
   selector: 'app-movie-detail',
@@ -25,7 +26,7 @@ import { MediaCast } from '../../components/media-subcomponents/media-cast/media
     RuntimeFormatPipe, MatIcon, 
     RouterModule, MovieDetailPlaceholder,
     MediaSynopsis, MediaTrailer,
-    MediaCast
+    MediaCast, MediaWatch
   ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
