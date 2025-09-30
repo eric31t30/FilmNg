@@ -8,12 +8,8 @@ import { RouterModule } from '@angular/router';
 import { MovieDetailPlaceholder } from '../../shared/movie-detail-placeholder/movie-detail-placeholder';
 
 import { MediaList } from '../../components/media-list/media-list';
-import { Placeholder } from '../../shared/placeholder/placeholder';
 
-import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
-import { MatIcon } from '@angular/material/icon';
-
-import { MediaDetail } from '../../core/config/media-details-type';
+import { MediaDetailType } from '../../core/config/media-details-type';
 import { MediaHero } from '../../components/media-subcomponents/media-hero/media-hero';
 import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
 import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
@@ -25,8 +21,7 @@ import { MediaGallery } from '../../components/media-subcomponents/media-gallery
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, MediaList, Placeholder, 
-    RuntimeFormatPipe, MatIcon, 
+  imports: [CommonModule, MediaList,
     RouterModule, MovieDetailPlaceholder,
     MediaHero, MediaSynopsis, 
     MediaTrailer, MediaCast, 
@@ -44,14 +39,14 @@ export class MovieDetail implements OnInit{
 
   mediaType = signal<'movie' | 'tv'>('movie');
 
-  movie = signal<any | null>(null);
-  movieTrailer = signal<any | null>(null);
-  movieCast = signal<any | null>(null);
+  media = signal<any | null>(null);
+  mediaTrailer = signal<any | null>(null);
+  mediaCast = signal<any | null>(null);
   actorCharacter: any;
-  movieDirector = signal<any | null>(null);
-  movieWriter = signal<any | null>(null);
-  similarMovies = signal<any | null>(null);
-  recommendedMovies = signal<any | null>(null);
+  mediaDirector = signal<any | null>(null);
+  mediaWriter = signal<any | null>(null);
+  similarMedia = signal<any | null>(null);
+  recommendedMedia = signal<any | null>(null);
   posters = signal<any | null>(null);
   backdrops = signal<any | null>(null);
 
@@ -69,7 +64,7 @@ export class MovieDetail implements OnInit{
 
   isHovered = false;
 
-  adaptMovie(details: any): MediaDetail {
+  adaptMovie(details: any): MediaDetailType {
     return {
       budget: details.budget,
       id: details.id,
@@ -95,7 +90,7 @@ export class MovieDetail implements OnInit{
     };
   }
 
-  adaptTv(details: any): MediaDetail {
+  adaptTv(details: any): MediaDetailType {
     return {
       id: details.id,
       type: 'tv',
@@ -125,10 +120,10 @@ export class MovieDetail implements OnInit{
 
     // Details
     const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
-    this.movie.set(adapted);
+    this.media.set(adapted);
     console.log(details);
 
-    console.log(this.movie())
+    console.log(this.media())
     
     // Trailer
     let trailer = details.videos.results.filter((video: any) => 
@@ -149,7 +144,7 @@ export class MovieDetail implements OnInit{
       }
       return acc;
     }, []);
-    this.movieTrailer.set(uniqueByPrefix);
+    this.mediaTrailer.set(uniqueByPrefix);
     
     // Cast
     const cast = details.credits.cast  
@@ -161,13 +156,13 @@ export class MovieDetail implements OnInit{
         mainCharacter: c.character.split('/')[0].trim(),
         allCharacters: c.character.split('/').length
       }))
-    this.movieCast.set(cast);
+    this.mediaCast.set(cast);
     
   
     // Crew
   
-    this.movieDirector.set(this.movie().director) 
-    this.movieWriter.set(this.movie().writer)
+    this.mediaDirector.set(this.media().director) 
+    this.mediaWriter.set(this.media().writer)
 
     // Idioma original
 
@@ -190,9 +185,9 @@ export class MovieDetail implements OnInit{
 
     // Related movies
 
-    this.similarMovies.set(similar);
+    this.similarMedia.set(similar);
     
-    this.recommendedMovies.set(recommendations);
+    this.recommendedMedia.set(recommendations);
 
     // images
 
@@ -202,7 +197,7 @@ export class MovieDetail implements OnInit{
     
     this.scroller.scrollToPosition([0, 0]);
 
-    const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
+    const starsArr = Array.from({ length: Math.round(this.media().vote_average / 2) });
     this.stars.set(starsArr) 
 
     this.loading.set(false);
@@ -229,11 +224,6 @@ export class MovieDetail implements OnInit{
     return Array.isArray(arr) && arr.length > 0;
   }
 
-  handleImageError(event: Event) {
-    const img = event.target as HTMLImageElement;
-    img.src = 'no-image.svg';
-  }
-
   setStatus(status: string):string {
 
     switch (status) {
@@ -253,26 +243,4 @@ export class MovieDetail implements OnInit{
         return 'Desconocido';
     }
   }
-
-  getGenre(genre:any){
-    
-    switch (genre) {
-      case 'Sci-Fi & Fantasy':
-        return 'Ciencia Ficción y Fantasia';
-      case 'Action & Adventure':
-        return 'accion y aventura';
-      case 'Kids':
-        return 'Infantil';
-      case 'News':
-        return 'Noticias';
-      case 'Talk':
-        return 'Talk Show';
-      case 'Reality':
-        return 'Reality Show';
-      default:
-        return genre;
-    }
-  }
-
-
 }

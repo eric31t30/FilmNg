@@ -1,40 +1,40 @@
-<section class="movie-detail">
+<section class="media-detail">
     @if (loading()) {
         <app-movie-detail-placeholder></app-movie-detail-placeholder>
     }@else {
-        @if (movie()) {
-            <div class="movie-detail__container">
-                
-                <app-media-hero [media]="movie()" [isHovered]="isHovered"></app-media-hero>
+        @if (media()) {
+            <div class="media-detail__container">
 
-                <article class="movie-detail__information">
+                <app-media-hero [media]="media()" [isHovered]="isHovered"></app-media-hero>
+
+                <article class="media-detail__information">
                     
-                    <app-media-synopsis [media]="movie()" [mediaDirector]="movieDirector()" [mediaWriter]="movieWriter()"></app-media-synopsis>
+                    <app-media-synopsis [media]="media()" [mediaDirector]="mediaDirector()" [mediaWriter]="mediaWriter()"></app-media-synopsis>
                     
-                    <app-media-trailer [mediaTrailer]="movieTrailer()"></app-media-trailer>
+                    <app-media-trailer [mediaTrailer]="mediaTrailer()"></app-media-trailer>
                     
-                    @if (hasItems(movieCast())) {
-                        <app-media-cast [media]="movie()" [mediaCast]="movieCast()"></app-media-cast>
+                    @if (hasItems(mediaCast())) {
+                        <app-media-cast [media]="media()" [mediaCast]="mediaCast()"></app-media-cast>
                     }  
                     @if (hasValidWatchProviders()) {
                         <app-media-watch [mediaProviders]="watchProviders()" [tabOptions]="tabOptions" [tabType]="tabType"></app-media-watch>
                     }
                     
-                    <app-media-info [media]="movie()" [mediaType]="mediaType()" [originalLanguage]="originalLanguage()" [stars]="stars()"></app-media-info>
+                    <app-media-info [media]="media()" [mediaType]="mediaType()" [originalLanguage]="originalLanguage()" [stars]="stars()"></app-media-info>
                     
                     @if(hasItems(posters()) || hasItems(backdrops())){
-                        <app-media-gallery [media]="movie()" [posters]="posters()" [backdrops]="backdrops()"></app-media-gallery>
+                        <app-media-gallery [media]="media()" [posters]="posters()" [backdrops]="backdrops()"></app-media-gallery>
                     }          
 
-                    @if (hasItems(similarMovies())) {
-                        <div class="movie-detail__similar">
-                            <app-media-list category="Similares" [type]="mediaType()" [mediaList]="similarMovies() ?? []" [autoPlay]="false"></app-media-list>
+                    @if (hasItems(similarMedia())) {
+                        <div class="media-detail__similar">
+                            <app-media-list category="Similares" [type]="mediaType()" [mediaList]="similarMedia() ?? []" [autoPlay]="false"></app-media-list>
                         </div>
                     }
 
-                    @if (hasItems(recommendedMovies())) {
-                        <div class="movie-detail__recommendations">
-                            <app-media-list category="recomendaciones" [type]="mediaType()" [mediaList]="recommendedMovies() ?? []" [autoPlay]="false"></app-media-list>
+                    @if (hasItems(recommendedMedia())) {
+                        <div class="media-detail__recommendations">
+                            <app-media-list category="recomendaciones" [type]="mediaType()" [mediaList]="recommendedMedia() ?? []" [autoPlay]="false"></app-media-list>
                         </div>
                     }
 

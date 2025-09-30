@@ -16,7 +16,7 @@ export const routes: Routes = [
     },
     {
         path: 'movie/:id',
-        loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
+        loadComponent: () => import('./pages/media-detail/media-detail').then(m => m.MediaDetail),
         resolve: {
             mediaData: movieDetailsResolver
         },
@@ -24,7 +24,7 @@ export const routes: Routes = [
     },
     {
         path: 'tv/:id',
-        loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
+        loadComponent: () => import('./pages/media-detail/media-detail').then(m => m.MediaDetail),
         resolve: {
             mediaData: tvShowDetailsResolver
         },

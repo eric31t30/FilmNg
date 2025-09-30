@@ -1,4 +1,4 @@
-export interface MediaDetail {
+export interface MediaDetailType {
     budget?: number;
     id: number;
     type: 'movie' | 'tv';
