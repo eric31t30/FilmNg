@@ -15,4 +15,26 @@ export class MediaInfo {
   @Input() mediaType: any;
   @Input() originalLanguage: any;
   @Input() stars: any;
+
+
+  getShowType(type: any) {
+    switch(type){
+      case 'Scripted': 
+        return 'Serie guionizada';
+      case 'Miniseries': 
+        return 'Miniserie';
+      case 'Documentary': 
+        return 'Documental';
+      case 'News': 
+        return 'Noticias';
+      case 'Reality': 
+        return 'Reality show';
+      case 'Talk Show': 
+        return 'Talk Show';
+      case 'Video': 
+        return 'Especial';
+      default: return type;
+    }
+  }
+
 }

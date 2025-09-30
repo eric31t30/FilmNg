@@ -27,7 +27,9 @@
     &__details,
     &__details-finances,
     &__details-rating,
-    &__details-production {
+    &__details-production,
+    &__details-show {
+        width: 100%;
 
         @include flexbox(
             $justify: space-evenly,
@@ -137,6 +139,13 @@
     &__details-finances {
         mat-icon {
             color: rgb(30, 213, 67);
+        }
+    }
+
+    &__details-show {
+
+        mat-icon {
+            color: rgb(189, 75, 230);
         }
     }
 
@@ -268,7 +277,8 @@
         &__details,
         &__details-finances,
         &__details-rating,
-        &__details-production {
+        &__details-production,
+        &__details-show {
             min-height: 320px;
             padding: 40px 40px;
             gap: 20px;
@@ -317,7 +327,8 @@
         &__details,
         &__details-finances,
         &__details-rating,
-        &__details-production {
+        &__details-production,
+        &__details-show {
             width: 100%;
             min-height: 400px;
             padding: 40px 60px;
@@ -413,7 +424,8 @@
         &__details,
         &__details-finances,
         &__details-rating,
-        &__details-production {
+        &__details-production,
+        &__details-show {
             min-height: 300px;
             padding: 40px;
             gap: 20px;

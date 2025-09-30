@@ -111,6 +111,9 @@ export class MediaDetail implements OnInit{
       production_companies: details.production_companies ?? [],
       director: details.created_by?.[0]?.name ?? null,
       status:  this.setStatus(details.status),
+      number_of_seasons: details.number_of_seasons,
+      number_of_episodes: details.number_of_episodes,
+      showType: details.type
     };
   }
  

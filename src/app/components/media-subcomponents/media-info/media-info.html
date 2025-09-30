@@ -36,33 +36,54 @@
             </div>
         </div>
 
-        <div class="info__details-finances">
-            <div class="info__sub-title">
-                <mat-icon class="info__icon">attach_money</mat-icon>
-                <h3>Información financiera</h3>
-            </div>
+        @if(mediaType == 'movie') {
+            <div class="info__details-finances">
+                <div class="info__sub-title">
+                    <mat-icon class="info__icon">attach_money</mat-icon>
+                    <h3>Información financiera</h3>
+                </div>
 
-           <div class="info__details-text">
-               @if(media.budget){
-                  <div class="info__separator">
-                      <p>Presupuesto:</p><p>{{ media.budget | currency:'USD':'symbol':'1.0-0' }}</p>
-                  </div>
-                } @else {
-                  <div class="info__separator">
-                      <p>Presupuesto:</p><p>No hay datos</p>
-                  </div>
-                }
-                @if(media.revenue){
+               <div class="info__details-text">
+                   @if(media.budget){
+                      <div class="info__separator">
+                          <p>Presupuesto:</p><p>{{ media.budget | currency:'USD':'symbol':'1.0-0' }}</p>
+                      </div>
+                    } @else {
+                      <div class="info__separator">
+                          <p>Presupuesto:</p><p>No hay datos</p>
+                      </div>
+                    }
+                    @if(media.revenue){
+                        <div class="info__separator">
+                           <p>Recaudación</p><p>{{ media.revenue | currency:'USD':'symbol':'1.0-0' }}</p>
+                        </div>
+                    } @else {
+                        <div class="info__separator">
+                            <p>Recaudación</p><p>No hay datos</p>
+                        </div>
+                    }
+               </div>
+            </div>
+        }@else if( mediaType == 'tv') {
+            <div class="info__details-show">
+                <div class="info__sub-title">
+                    <mat-icon class="info__icon">tv</mat-icon>
+                    <h3>Sobre el show</h3>
+                </div>
+            
+               <div class="info__details-text">
                     <div class="info__separator">
-                       <p>Recaudación</p><p>{{ media.revenue | currency:'USD':'symbol':'1.0-0' }}</p>
+                        <p>Numero de temporadas:</p> <p class="info__side-info">{{ media.number_of_seasons }}</p>
                     </div>
-                } @else {
                     <div class="info__separator">
-                        <p>Recaudación</p><p>No hay datos</p>
+                        <p>Numero de episodios:</p> <p class="info__side-info">{{ media.number_of_episodes }}</p>
                     </div>
-                }
-           </div>
-        </div>
+                    <div class="info__separator">
+                        <p>Tipo:</p> <p class="info__side-info">{{ getShowType(media.showType) }}</p>
+                    </div>
+                </div>
+            </div>
+        }
 
         <div class="info__details-rating">
             <div class="info__sub-title">
