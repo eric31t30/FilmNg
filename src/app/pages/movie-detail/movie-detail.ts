@@ -14,6 +14,7 @@ import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { MatIcon } from '@angular/material/icon';
 
 import { MediaDetail } from '../../core/config/media-details-type';
+import { MediaHero } from '../../components/media-subcomponents/media-hero/media-hero';
 import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
 import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
 import { MediaCast } from '../../components/media-subcomponents/media-cast/media-cast';
@@ -27,9 +28,9 @@ import { MediaGallery } from '../../components/media-subcomponents/media-gallery
   imports: [CommonModule, MediaList, Placeholder, 
     RuntimeFormatPipe, MatIcon, 
     RouterModule, MovieDetailPlaceholder,
-    MediaSynopsis, MediaTrailer,
-    MediaCast, MediaWatch,
-    MediaInfo, MediaGallery
+    MediaHero, MediaSynopsis, 
+    MediaTrailer, MediaCast, 
+    MediaWatch, MediaInfo, MediaGallery
   ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
