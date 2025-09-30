@@ -1,0 +1,35 @@
+<div class="trailer">
+    <h2 class="trailer__title info-title">Trailer</h2>
+  
+    @if (mediaTrailer.length > 0) {
+        <div class="trailer__container">
+            @for (item of mediaTrailer; track $index) {
+            
+                <div class="trailer__wrapper">
+                    <youtube-player
+                        class="trailer__video"
+                        [videoId]="item.key"
+                        [height]="null"
+                        [width]="null"
+                        [suggestedQuality]="'hd1080'"
+                        [playerVars]="{
+                          controls: 1,
+                          rel: 0,
+                          modestbranding: 1,
+                          fs: 1,
+                          playsinline: 0
+                        }">
+                    </youtube-player>
+                    <div class="trailer-placeholder"></div>
+                </div>
+            }
+        </div>
+    } @else {
+        <div class="trailer__wrapper trailer__empty-wrapper">
+            <div class="trailer__empty">
+                <img src="/icons/sad.svg" alt="no-trailer" loading="lazy">
+                <p>No hay trailer disponible</p>
+            </div>
+        </div>
+    }
+</div>

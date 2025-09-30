@@ -1,0 +1,256 @@
+@use '../../../styles/typography' as *;
+@use '../../../styles/icons' as *;
+@use '../../../styles/flexbox' as *;
+@use '../../../styles/z-index' as *;
+@use '../../../styles/colors' as *;
+@use '../../../styles/genres-color' as *;
+@use '../../../styles/media-detail' as *;
+
+.synopsis{
+    
+    @include flexbox(
+        $align: start
+    );
+
+    width: 100%;
+    gap: 40px;
+    
+
+    &__description, &__no-description {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: rgba(255, 255, 255, .8),
+            $line: 1.2
+        );
+        
+        font-weight: 300;
+    }
+
+    &__genres {
+        @include flexbox(
+            $direction: row
+        );
+
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 10px;
+        list-style: none;
+    }
+
+    &__genre {
+        @include text-style(
+            $size: calc(var(--font-size-regular) - .1rem),
+        );
+
+        border: 1px solid rgba(255, 255, 255, .5);
+        padding: 8px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all .3s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+    }
+    
+    &__genres--synopsis {
+        @include flexbox(
+            $justify: flex-start,
+            $align: start,
+            $direction: row
+        );
+    }
+
+    &__genre--synopsis {
+        padding: 6px 12px;
+        border: 1px solid;
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+    }
+
+    &__director, &__writer{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+        );
+
+        font-weight: 500;
+        opacity: .9;
+
+        span{
+            @include text-style(
+                $size: var(--font-size-regular),
+                $color: rgb(75, 201, 230)
+            );
+        }
+    }
+}
+
+@media (min-width: 700px) {
+    .synopsis{
+  
+        &__description,
+        &__no-description {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgba(255, 255, 255, .8),
+                $line: 1.4
+            );
+        }
+
+        &__genres {
+            gap: 20px;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .synopsis{
+
+        width: 100%;
+        gap: 60px;
+
+        &__genres {
+            @include flexbox(
+                $justify: flex-start,
+                $align: start,
+                $direction: row
+            );
+    
+            gap: 20px;
+        }
+    
+        &__genre {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+    
+            border: 3px solid rgba(255, 255, 255, .6);
+            padding: 8px 16px;
+            border-radius: 10px;
+    
+            &:hover {
+                transform: translateY(-6px);
+            }
+        }
+    
+        &__genre--synopsis {
+            border: 2px solid;
+            border-radius: 12px;
+        }
+
+        &__description,
+        &__no-description {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .5rem),
+                $color: rgba(255, 255, 255, .8),
+                $line: 1.4
+            );
+
+            font-weight: 500;
+        }
+
+        &__director,
+        &__writer {
+            @include text-style($size: calc(var(--font-size-regular) + .5rem),
+            );
+
+            span {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .4rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .synopsis{
+
+        gap: 50px;
+        
+        &__genres {
+            @include flexbox(
+                $justify: flex-start,
+                $align: start,
+                $direction: row
+            );
+    
+            gap: 15px;
+        }
+    
+        &__genre {
+            @include text-style($size: calc(var(--font-size-regular) - .2rem),
+            );
+    
+            border: 2px solid rgba(255, 255, 255, .6);
+            padding: 6px 12px;
+            border-radius: 10px;
+    
+            &:hover {
+                transform: translateY(-6px);
+            }
+        }
+    
+        &__genre--synopsis {
+            border: 1px solid;
+            border-radius: 12px;
+        }
+
+        &__description,
+        &__no-description {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgba(255, 255, 255, .8),
+                $line: 1.4
+            );
+            width: 80%;
+        }
+
+        &__director,
+        &__writer {
+            @include text-style(
+                $size: calc(var(--font-size-regular)  + .1rem),
+            );
+            span {
+                @include text-style(
+                    $size: calc(var(--font-size-regular)  + .1rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .synopsis{
+        &__genre--synopsis {
+            border: 1px solid;
+            border-radius: 12px;
+        }
+
+        &__description,
+        &__no-description {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgba(255, 255, 255, .8),
+                $line: 1.4
+            );
+            width: 70%;
+        }
+
+        &__director,
+        &__writer {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+            );
+
+            span {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .1rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    }
+}
