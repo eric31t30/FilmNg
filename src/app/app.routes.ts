@@ -37,6 +37,12 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
+        path: 'seasons/:type/:id',
+        loadComponent: () => import('./pages/gallery/gallery').then(m => m.Gallery),
+        resolve: { data: galleryResolver},
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
         path: 'project',
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },

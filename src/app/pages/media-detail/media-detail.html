@@ -12,6 +12,10 @@
                     <app-media-synopsis [media]="media()" [mediaDirector]="mediaDirector()" [mediaWriter]="mediaWriter()"></app-media-synopsis>
                     
                     <app-media-trailer [mediaTrailer]="mediaTrailer()"></app-media-trailer>
+
+                    @if (mediaType() == 'tv') {
+                        <app-media-seasons [media]="media()"></app-media-seasons>
+                    }
                     
                     @if (hasItems(mediaCast())) {
                         <app-media-cast [media]="media()" [mediaCast]="mediaCast()"></app-media-cast>

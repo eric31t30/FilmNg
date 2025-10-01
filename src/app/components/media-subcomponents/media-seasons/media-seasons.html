@@ -1,0 +1,45 @@
+<section class="seasons">
+    <h2 class="seasons__title info-title">Temporadas</h2>
+
+    <div class="seasons__container">
+        @for (season of mainSeasons.slice().reverse(); track season.season_number) {
+            <div class="seasons__season" [routerLink]="['/seasons', 'images', media.id]">
+                <div class="seasons__poster-container">
+                    <img
+                        class="seasons__season-poster"
+                        [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
+                        [alt]="season.name"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="seasons__season-info">
+                    
+                    <p class="seasons__season-name">
+                        {{season.name}}
+                    </p>
+                    
+                    <div class="seasons__season-data">
+                        <p class="seasons__season-release">
+                            {{season.air_date | date:'yyyy'}}
+                        </p>
+                        •
+                        <p class="seasons__season-episodes">
+                            {{season.episode_count}} episodios
+                        </p>
+                    </div>
+                    
+                    <p class="seasons__season-rate">
+                        {{season.vote_average.toFixed(1)}}
+                    </p>
+
+                    <p>
+                        <mat-icon class="seasons__arrow">arrow_forward</mat-icon>
+                    </p>
+              
+                </div>
+            </div>
+        }
+    
+    </div>
+
+</section>
