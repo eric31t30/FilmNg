@@ -1,0 +1,37 @@
+<div class="cast" >
+    <h2 class="cast__title info-title">Elenco</h2>
+    <swiper-container class="cast__container"
+        slides-per-view="auto"
+    >
+        @for (actor of mediaCast; track actor.id) {
+            <swiper-slide class="cast__slide" [routerLink]="['/actor', actor.id]">
+                <div class="cast__actor-image-container">
+                    <div class="cast__actor-portrait">
+                        <img
+                            class="cast__actor-image"
+                            src="{{actor.profile_path ? 'https://image.tmdb.org/t/p/w185' + actor.profile_path : 'assets/placeholders/person.webp'}}"
+                            alt="Foto de {{ actor.name }}"
+                            loading="lazy"
+                        >
+                    </div>
+                </div>
+                <div class="cast__actor-text">
+                    <p class="cast__actor-character">{{ actor.mainCharacter }}</p>
+                    <p class="cast__actor-name">{{ actor.name }}</p>
+                </div>
+            </swiper-slide>
+        }
+        <swiper-slide 
+            class="cast__slide cast__slide--more"
+            [routerLink]="['/gallery', media.type, 'cast', media.id]" 
+        >
+            <div class="cast__actor-image-container">
+                <a  
+                    class="see-more"
+                >
+                    Ver más
+                </a>
+            </div>
+        </swiper-slide>
+    </swiper-container>
+</div>
