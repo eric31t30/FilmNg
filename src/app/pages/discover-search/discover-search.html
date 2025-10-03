@@ -1,7 +1,7 @@
 <section class="discover">
 
   <div class="discover__info">
-    <h1 class="discover__title"><span>Explora</span> películas a tu manera</h1>
+    <h1 class="discover__title"><span>Explora</span> {{mediaType() === 'movie'  ? 'peliculas' : 'series'}} a tu manera</h1>
 
     @if(isCategory){
       <h2 class="discover__search-info">{{categoryType(categoryTitle())}}</h2>
@@ -10,7 +10,7 @@
         <h2 class="discover__search-info">Géneros seleccionados:</h2>
         <div class="discover__show-genres">
           @for (item of withGenres(); track $index) {
-            <p class="discover__genre-selected">{{getGenreName(item)}}</p>
+            <p class="discover__genre-selected">{{ getGenreName(item) }}</p>
           }
         </div>
       </div>
@@ -103,15 +103,16 @@
                       <div class="discover__option discover__filter-value discover__genre-option discover__option--selected"
                         (click)="setGenres(item.id)"
                       >
-                      {{item.name}}
+                      {{ getGenre(item.name) }}
                       </div>
                     }@else{
-                      <div class="discover__option discover__filter-value discover__genre-option" (click)="setGenres(item.id)">{{item.name}}</div>
+                      <div class="discover__option discover__filter-value discover__genre-option" (click)="setGenres(item.id)">{{ getGenre(item.name) }}</div>
                     }
                   }
                 </div>
               </mat-expansion-panel>
             </mat-accordion>
+            
             <div class="discover__options discover__release-container">
               <h2 class="discover__filter-label">Fecha de salida</h2>
               <div class="discover__inputs">
@@ -147,6 +148,7 @@
                 </div>
               </div>
             </div>
+            
             <div class="discover__options discover__bar-container">
               <div class="discover__header">
                 <h2 class="discover__filter-label">Puntuacion</h2>
@@ -164,25 +166,20 @@
               </div>
     
             </div>
-            <div class="discover__options discover__bar-container">
-              <div class="discover__header">
-                <h2 class="discover__filter-label">Duracion</h2>
-                <p class="discover__show-rating discover__filter-value">{{selectedRuntime()}} - 240</p>
+            @if( mediaType() === 'movie'){
+              <div class="discover__options discover__bar-container">
+                <div class="discover__header">
+                  <h2 class="discover__filter-label">Duracion</h2>
+                  <p class="discover__show-rating discover__filter-value">{{selectedRuntime()}} - 240</p>
+                </div>
+              
+                <div class="discover__bar">
+                  <mat-slider class="discover__range-input" min="0" max="240" step="20" (input)="setRuntime($event)">
+                    <input matSliderThumb value={{selectedRuntime()}}>
+                  </mat-slider>
+                </div>
               </div>
-    
-              <div class="discover__bar">
-                <mat-slider
-                  class="discover__range-input"
-                  min="0"
-                  max="240"
-                  step="20"
-                  (input)="setRuntime($event)"
-                >
-                  <input matSliderThumb value={{selectedRuntime()}} >
-                </mat-slider>
-    
-              </div>
-            </div>
+            }
             <div class="discover__options discover__bar-container">
               <div class="discover__header">
                 <h2 class="discover__filter-label">Cantidad de votos</h2>
@@ -202,15 +199,15 @@
     
               </div>
             </div>
-            <div class="discover__switch">
-              <div class="discover__switch-button"
-                  (click)="setIncludeAdult()"
-                  [class.discover__switch-button--active]="includeAdult"
-                >
+            @if(mediaType() === 'movie'){
+              <div class="discover__switch">
+                <div class="discover__switch-button" (click)="setIncludeAdult()"
+                  [class.discover__switch-button--active]="includeAdult">
                   <div class="discover__switch-circle" [class.discover__switch-circle--active]="includeAdult"></div>
+                </div>
+                <p class="discover__filter-value">Incluir adultos</p>
               </div>
-              <p class="discover__filter-value">Incluir adultos</p>
-            </div>
+            }
             <div class="discover__switch">
               <button class="discover__reset discover__filter-value" (click)="clearFilters()">Reiniciar</button>
             </div>
@@ -229,7 +226,8 @@
     @if(loading()){
       <app-skeleton-list [count]="20"></app-skeleton-list>
     }@else if(list().length > 0){
-      <app-paginated-list 
+      <app-paginated-list
+        [type]="mediaType()" 
         [list]="list()"
         [currentPage]="currentPage"
         [totalPages]="totalPages"

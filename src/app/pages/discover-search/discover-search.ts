@@ -188,33 +188,34 @@ export class DiscoverSearch implements OnInit{
     );
   }
 
-  filters(event?: Event){
+  filters(event?: Event) {
+  event?.preventDefault();
 
-    event?.preventDefault();
-
-    const gte = this.selectedYearFrom() ? `${this.selectedYearFrom()}-01-01` : undefined;
-    const lte = this.touchedYearTo && this.selectedYearTo()
+  const gte = this.selectedYearFrom() ? `${this.selectedYearFrom()}-01-01` : undefined;
+  const lte = this.touchedYearTo && this.selectedYearTo()
     ? `${this.selectedYearTo()}-12-31`
     : undefined;
 
-    const params: any = {
-      page: 1,
-      sort_by: this.selectedSort() || undefined,
-      with_genres: this.selectedGenres().length ? this.selectedGenres().join(",") : undefined,
-      'primary_release_date.gte': gte,
-      'primary_release_date.lte': lte,
-      'vote_average.gte': (this.selectedRate() ?? 0) > 0 ? this.selectedRate() : undefined,
-      'with_runtime.gte': (this.selectedRuntime() ?? 0) > 0 ? this.selectedRuntime() : undefined,
-      'vote_count.gte' : (this.selectedVoteCount() ?? 0) > 0 ? this.selectedVoteCount() : undefined,
-      include_adult: this.includeAdult == true ? this.includeAdult : undefined,
-      category: undefined 
-    };
-    
-    this.router.navigate(
-      ['discover/', this.mediaType()],
-      { queryParams: params, queryParamsHandling: 'merge', state: { skipScroll: true } }
-    ); 
-  }
+  const dateField = this.mediaType() === 'movie' ? 'primary_release_date' : 'first_air_date';
+
+  const params: any = {
+    page: 1,
+    sort_by: this.selectedSort() || undefined,
+    with_genres: this.selectedGenres().length ? this.selectedGenres().join(",") : undefined,
+    [`${dateField}.gte`]: gte,
+    [`${dateField}.lte`]: lte,
+    'vote_average.gte': (this.selectedRate() ?? 0) > 0 ? this.selectedRate() : undefined,
+    'with_runtime.gte': this.mediaType() === 'movie' && (this.selectedRuntime() ?? 0) > 0 ? this.selectedRuntime() : undefined,
+    'vote_count.gte': (this.selectedVoteCount() ?? 0) > 0 ? this.selectedVoteCount() : undefined,
+    include_adult: this.mediaType() === 'movie' && this.includeAdult == true ? this.includeAdult : undefined,
+    category: undefined
+  };
+
+  this.router.navigate(
+    ['discover', this.mediaType()],
+    { queryParams: params, queryParamsHandling: 'merge', state: { skipScroll: true } }
+  );
+}
 
   clearFilters(){
     this.selectedSort.set(undefined);
@@ -298,6 +299,31 @@ export class DiscoverSearch implements OnInit{
 
   getGenreName(id: number): string {
     const genre = this.genreList().find((g:any) => g.id === id);
-    return genre ? genre.name : 'Desconocido';
+    if (!genre) return 'Desconocido';
+    return this.getGenre(genre.name);
+  }
+
+  getGenre(genre:any){
+    
+    switch (genre) {
+      case 'Sci-Fi & Fantasy':
+        return 'Ciencia Ficción y Fantasia';
+      case 'Action & Adventure':
+        return 'accion y aventura';
+      case 'Kids':
+        return 'Infantil';
+      case 'News':
+        return 'Noticias';
+      case 'Talk':
+        return 'Talk Show';
+      case 'Reality':
+        return 'Reality Show';
+      case 'War & Politics':
+        return 'Guerra y política';
+      case 'Soap':
+        return 'Telenovela';
+      default:
+        return genre;
+    }
   }
 }
