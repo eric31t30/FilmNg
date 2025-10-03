@@ -19,6 +19,8 @@ export class DiscoverSearch implements OnInit{
   route = inject(ActivatedRoute)
   router = inject(Router)
 
+  mediaType = signal<'movie' | 'tv'>('movie');
+
   list = signal<any[]>([])
   currentPage: number = 0;
   totalPages: number = 0;
@@ -46,16 +48,31 @@ export class DiscoverSearch implements OnInit{
   selectedVoteCount = signal<number | null>(0);
   includeAdult: boolean = false;
 
-  sortOptions = [
-    { label: 'Más populares',   value: 'popularity.desc',   },
-    { label: 'Menos populares', value: 'popularity.asc',    },
-    { label: 'Más recientes',   value: 'release_date.desc', },
-    { label: 'Más antiguas',    value: 'release_date.asc',  },
-    { label: 'Mejor puntuadas', value: 'vote_average.desc', },
-    { label: 'Peor puntuadas',  value: 'vote_average.asc',  },
-    { label: 'Título A-Z',      value: 'original_title.asc' },
-    { label: 'Título Z-A',      value: 'original_title.desc' },
-  ];
+  sortOptions = computed(() => {
+    if (this.mediaType() === 'movie') {
+      return [
+        { label: 'Más populares',   value: 'popularity.desc' },
+        { label: 'Menos populares', value: 'popularity.asc' },
+        { label: 'Más recientes',   value: 'release_date.desc' },
+        { label: 'Más antiguas',    value: 'release_date.asc' },
+        { label: 'Mejor puntuadas', value: 'vote_average.desc' },
+        { label: 'Peor puntuadas',  value: 'vote_average.asc' },
+        { label: 'Título A-Z',      value: 'original_title.asc' },
+        { label: 'Título Z-A',      value: 'original_title.desc' },
+      ];
+    } else {
+      return [
+        { label: 'Más populares',   value: 'popularity.desc' },
+        { label: 'Menos populares', value: 'popularity.asc' },
+        { label: 'Más recientes',   value: 'first_air_date.desc' },
+        { label: 'Más antiguas',    value: 'first_air_date.asc' },
+        { label: 'Mejor puntuadas', value: 'vote_average.desc' },
+        { label: 'Peor puntuadas',  value: 'vote_average.asc' },
+        { label: 'Nombre A-Z',      value: 'name.asc' },
+        { label: 'Nombre Z-A',      value: 'name.desc' },
+      ];
+    }
+  });
 
   touchedYearTo:boolean = false;
 
@@ -71,6 +88,7 @@ export class DiscoverSearch implements OnInit{
       this.loading.set(true)
       const res = data['data']
       
+      this.mediaType.set(res.mediaType);
       this.list.set(res.results)
       this.totalPages = res.total_pages
       this.genreList.set(res.genres);  
@@ -124,7 +142,7 @@ export class DiscoverSearch implements OnInit{
       
       if (sortBy) {
         this.selectedSort.set(sortBy);
-        const match = this.sortOptions.find(opt => opt.value === sortBy);
+        const match = this.sortOptions().find(opt => opt.value === sortBy);
         if (match) this.currentSort.set(match.label);
       }
 
@@ -165,7 +183,7 @@ export class DiscoverSearch implements OnInit{
   
   onPageChange(page: number){
     this.router.navigate(
-      ['discover/movies'],
+      ['discover/', this.mediaType()],
       { queryParams: { page }, queryParamsHandling: 'merge' }
     );
   }
@@ -193,7 +211,7 @@ export class DiscoverSearch implements OnInit{
     };
     
     this.router.navigate(
-      ['discover/movies'],
+      ['discover/', this.mediaType()],
       { queryParams: params, queryParamsHandling: 'merge', state: { skipScroll: true } }
     ); 
   }
@@ -258,18 +276,23 @@ export class DiscoverSearch implements OnInit{
     this.includeAdult = !this.includeAdult;
   }
 
-  categoryType(value: string){
-    switch(value){
-      case 'popular': 
-        return 'Películas populares';
-      case 'top_rated': 
-        return 'Películas mejor valoradas';
-      case 'upcoming': 
-        return 'Próximas películas';
-      case 'now_playing': 
-        return 'Películas en cines';
-      
-      default: return 'no disponible'; 
+  categoryType(value: string): string {
+    if (this.mediaType() === 'movie') {
+      switch (value) {
+        case 'popular':     return 'Películas populares';
+        case 'top_rated':   return 'Películas mejor valoradas';
+        case 'upcoming':    return 'Próximas películas';
+        case 'now_playing': return 'Películas en cines';
+        default: return 'No disponible';
+      }
+    } else {
+      switch (value) {
+        case 'popular':      return 'Series populares';
+        case 'top_rated':    return 'Series mejor valoradas';
+        case 'on_the_air':   return 'Series en emisión';
+        case 'airing_today': return 'Series que se emiten hoy';
+        default: return 'No disponible';
+      }
     }
   }
 
@@ -277,6 +300,4 @@ export class DiscoverSearch implements OnInit{
     const genre = this.genreList().find((g:any) => g.id === id);
     return genre ? genre.name : 'Desconocido';
   }
-
-  
 }

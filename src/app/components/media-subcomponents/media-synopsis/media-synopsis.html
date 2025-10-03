@@ -14,7 +14,7 @@
                 <li 
                     class="synopsis__genre synopsis__genre--synopsis" 
                     [ngClass]="'genre-badge--' + genre.id"
-                    [routerLink]="['/discover/movies']"  
+                    [routerLink]="['/discover/', media.type]"  
                     [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
                 >
                 {{ getGenre(genre.name) }}

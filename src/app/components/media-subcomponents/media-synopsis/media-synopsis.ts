@@ -14,7 +14,7 @@ export class MediaSynopsis {
   @Input() media:any;
   @Input() mediaDirector = '';
   @Input() mediaWriter = '';
-
+  
   getGenre(genre:any){
     
     switch (genre) {

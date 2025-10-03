@@ -64,7 +64,7 @@
                         </mat-icon>
                       </mat-expansion-panel-header >
                       <div class="discover__options discover__sort-options">
-                        @for (item of sortOptions; track $index) {
+                        @for (item of sortOptions(); track $index) {
                           @if (currentSort() === item.label) {
                             <div
                               class="discover__option discover__sort-option discover__filter-value discover__option--selected"
