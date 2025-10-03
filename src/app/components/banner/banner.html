@@ -82,7 +82,7 @@
       @for (genre of moviesDataBanner[currentIndex]?.genres.slice(0, 3); track genre.id) {
         <p 
           class="banner__genre" 
-          [routerLink]="['discover/movies']"  
+          [routerLink]="['discover/movie']"  
           [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
         >
           {{ genre.name }}

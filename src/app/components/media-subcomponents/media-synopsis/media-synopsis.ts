@@ -14,7 +14,7 @@ export class MediaSynopsis {
   @Input() media:any;
   @Input() mediaDirector = '';
   @Input() mediaWriter = '';
-
+  
   getGenre(genre:any){
     
     switch (genre) {
@@ -30,6 +30,10 @@ export class MediaSynopsis {
         return 'Talk Show';
       case 'Reality':
         return 'Reality Show';
+      case 'War & Politics':
+        return 'Guerra y política';
+      case 'Soap':
+        return 'Telenovela';
       default:
         return genre;
     }

@@ -8,6 +8,8 @@ import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
 import { discoverSearchResolver } from './core/resolvers/discover-search-resolver';
 import { galleryResolver } from './core/resolvers/gallery-resolver';
 import { tvShowDetailsResolver } from './core/resolvers/tv-show-details-resolver';
+import { discoverMoviesResolver } from './core/resolvers/discover-movie-search-resolver';
+import { discoverTvResolver } from './core/resolvers/discover-tv-search-resolver';
 
 export const routes: Routes = [
     {
@@ -58,14 +60,16 @@ export const routes: Routes = [
       pathMatch: 'full'
     },
     {
-        path: 'discover/movies',
+        path: 'discover/movie',
         loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
-        resolve: { data: discoverSearchResolver },
+        resolve: { data: discoverMoviesResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
      {
         path: 'discover/tv',
         loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
+        resolve: { data: discoverTvResolver },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
         path: 'actor/:id',

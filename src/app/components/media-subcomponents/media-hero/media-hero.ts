@@ -32,6 +32,10 @@ export class MediaHero {
         return 'Talk Show';
       case 'Reality':
         return 'Reality Show';
+      case 'War & Politics':
+        return 'Guerra y política';
+      case 'Soap':
+        return 'Telenovela';
       default:
         return genre;
     }
