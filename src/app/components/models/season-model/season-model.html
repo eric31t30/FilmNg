@@ -1,0 +1,137 @@
+<section class="season">
+
+    <div class="season__info">
+
+        <h2 class="season__title">{{season.name}}</h2>
+        
+        <div class="season__data">
+            @if (season.air_date) {
+                <p class="season__release">
+                    {{season.air_date | date:'dd/MM/yyyy'}}
+                </p>
+            }
+            @if(season.air_date && season.episodes) {
+                •
+            }
+            <p class="season__episodes">
+                {{season.episodes.length}} episodios
+            </p>
+        </div>
+
+        <div class="season__rate">
+            Calificacion: <span>{{season.vote_average.toFixed(1)}}</span>
+        </div>
+
+        @if (season.overview) {
+            <p class="season__overview">
+                {{season.overview}}
+            </p>
+        }  
+    </div>
+
+    <div class="season__episodes-container">
+        @for (episode of season.episodes; track episode.episode_number) {
+            <div class="season__episode">
+                <div class="season__rate-container">
+                    {{episode.vote_average.toFixed(1)}}
+                </div>
+                @if(episode.still_path){
+                    <div class="season__poster-container">
+                            <img 
+                                class="season__episode-poster" 
+                                [src]="'https://image.tmdb.org/t/p/w780' + episode.still_path" 
+                                [alt]="episode.name"
+                                loading="lazy" 
+                            />
+                        <div class="season__episode-number season__poster-data">
+                            episodio {{episode.episode_number}}
+                        </div>
+                        <div class="season__episode-rate season__poster-data season__rate-poster">
+                            {{episode.vote_average.toFixed(1)}}
+                        </div>
+                    </div>
+                }
+                <div class="season__episode-info">
+                    @if (getEpisodeStatus(episode) === 'upcoming') {
+                        <p class="season__episode-title">
+                            {{episode.name}} (aún no disponible)
+                        </p>
+                        <div class="season__episode-data">
+                            <p class="season__episode-date">
+                                Estreno: {{episode.air_date | date:'dd/MM/yyyy'}}
+                            </p>
+                        </div>
+                        @if (episode.episode_type == 'finale') {
+                            <p class="season__episode-overview">Fin de temporada</p>
+                        }
+                        <p class="season__episode-overview">Información no disponible</p>
+                    }@else {
+                        <p class="season__episode-title">
+                            @if (episode.name) {
+                            {{episode.name}}
+                            } @else {
+                                Información no disponible
+                            }
+                        </p>
+                        <div class="season__episode-data">
+                            @if(episode.runtime){
+                                <p class="season__episode-runtime">
+                                    <mat-icon class="season__icon">access_time</mat-icon>
+                                    {{episode.runtime | runtimeFormat}}
+                                </p>
+                            }
+                            @if(episode.runtime && episode.air_date) {
+                                •
+                            }
+                            @if (episode.air_date) {
+                                <p class="season__episode-date">
+                                    {{episode.air_date | date:'dd/MM/yyyy'}}
+                                </p>
+                            }
+                        </div>
+                        <p class="season__episode-overview">
+                            @if (episode.overview) {
+                                {{episode.overview}}
+                            } @else {
+                                Información no disponible
+                            }
+                        </p>
+                        @if (episode.episode_type == 'finale') {
+                         <p class="season__episode-overview">Final de temporada</p>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div class="season__seasons">
+        <h2 class="season__title">Temporadas</h2>
+    
+        <swiper-container class="season__swiper" slides-per-view="auto" resistance-ratio="0">
+            @for (season of media.seasons; track season.name){
+            <swiper-slide class="season__slide" (click)="goToSeason(season.season_number, media.id)">
+    
+                <div class="season__slider-poster-container">
+                    @if(season.poster_path){
+                    <img class="season__slider-poster" [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
+                        [alt]="media.title" loading="lazy" />
+                    }@else {
+                    <app-placeholder type="poster" message="Póster no disponible" icon="/icons/sad.svg" />
+                    }
+                </div>
+    
+                <div class="season__slide-info">
+                    <p class="season__slide-name">
+                        {{season.name}}
+                    </p>
+                    <p class="season__slide-episodes">
+                        {{season.episode_count}} Episodios
+                    </p>
+    
+                </div>
+            </swiper-slide>
+            }
+        </swiper-container>
+    </div>
+    
+</section>

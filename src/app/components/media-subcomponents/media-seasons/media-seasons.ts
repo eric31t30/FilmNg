@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { MatIcon } from '@angular/material/icon';
+import { Placeholder } from '../../../shared/placeholder/placeholder';
 
 @Component({
   selector: 'app-media-seasons',
-  imports: [ CommonModule, RouterModule, MatIcon ],
+  imports: [ CommonModule, RouterModule, MatIcon, Placeholder ],
   templateUrl: './media-seasons.html',
   styleUrl: './media-seasons.scss'
 })

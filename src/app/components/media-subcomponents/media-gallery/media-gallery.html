@@ -1,13 +1,13 @@
 <div class="gallery">
     <h2 class="gallery__title info-title">Galería</h2>
-
+    <p>{{media.type}}</p>
     @if (posters.length > 0) {
         <div class="gallery__media-container">
             <div class="gallery__header">
                 <h3 class="gallery__subtitle">Posters</h3>
                 <a
                     class="see-more"
-                    [routerLink]="['/gallery', 'images', media.id]"
+                    [routerLink]="['/gallery', media.type, 'images', media.id]"
                 >
                     Ver más
                 </a>
@@ -46,7 +46,7 @@
                 <h3 class="gallery__subtitle">Backdrops</h3>
                 <a
                     class="see-more"
-                    [routerLink]="['/gallery', 'images', media.id]"
+                    [routerLink]="['/gallery', media.type, 'images', media.id]"
                 >
                     Ver más
                 </a>

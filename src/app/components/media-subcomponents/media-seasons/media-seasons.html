@@ -3,14 +3,20 @@
 
     <div class="seasons__container">
         @for (season of mainSeasons.slice().reverse(); track season.season_number) {
-            <div class="seasons__season" [routerLink]="['/seasons', 'images', media.id]">
+            <div class="seasons__season" [routerLink]="['/gallery', media.type, 'season', season.season_number, media.id]">
                 <div class="seasons__poster-container">
-                    <img
-                        class="seasons__season-poster"
-                        [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
-                        [alt]="season.name"
-                        loading="lazy"
-                    />
+                    @if(season.poster_path){
+                        <img
+                            class="seasons__season-poster"
+                            [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
+                            [alt]="season.name"
+                            loading="lazy"
+                        />
+                    }@else {
+                        <div class="seasons__placeholder">
+                            <p class="seasons__placeholder-text">FilmNg</p>
+                        </div>
+                    }
                 </div>
                 <div class="seasons__season-info">
                     

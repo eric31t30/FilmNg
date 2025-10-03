@@ -5,9 +5,11 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 
+import { RouterModule } from '@angular/router';
+
 import { ImagesModel } from '../../components/models/images-model/images-model';
 import { CastModel } from '../../components/models/cast-model/cast-model';
-import { RouterModule } from '@angular/router';
+import { SeasonModel } from '../../components/models/season-model/season-model';
 
 
 export interface Crew {
@@ -20,7 +22,8 @@ export interface Crew {
 
 @Component({
   selector: 'app-gallery',
-  imports: [CommonModule, ImagesModel,CastModel, MatIcon, RouterModule],
+  standalone: true,
+  imports: [CommonModule, ImagesModel, CastModel, SeasonModel, MatIcon, RouterModule],
   templateUrl: './gallery.html',
   styleUrl: './gallery.scss'
 })
@@ -32,6 +35,7 @@ export class Gallery implements OnInit {
 
   media = signal<any | null>(null);
   collection = signal<any | null>(null);
+  season = signal<any | null>(null);
 
   cast = signal<any[]>([]);
 
@@ -42,7 +46,7 @@ export class Gallery implements OnInit {
   crewLength = signal<number>(0)
 
   selectedTab = signal<'posters' | 'backdrops'>('posters');
-  mode = signal<'images' | 'cast'>('images');
+  mode = signal<'images' | 'cast' | 'season'>('images');
   
 
   ngOnInit(): void {
@@ -51,8 +55,10 @@ export class Gallery implements OnInit {
       
       this.media.set(res.details);
       this.collection.set(res.images);
+      this.season.set(res.season);
 
-      console.log(this.collection());
+      console.log(this.season());
+      console.log(this.media());
 
       this.cast.set(res.details.credits.cast);
       this.organizedCrew.set(this.groupCrewByDepartment(res.details.credits.crew));
