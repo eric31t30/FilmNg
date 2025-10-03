@@ -5,15 +5,21 @@ import { TmdbService } from '../services/tmdb';
 import { inject } from '@angular/core';
 
 export const galleryResolver: ResolveFn<any> = (route, state) => {
-  
-  const tmdb = inject(TmdbService)
+  const tmdb = inject(TmdbService);
   const id = Number(route.paramMap.get('id'));
   const media = route.paramMap.get('media') as 'movie' | 'tv';
-  const season = Number(route.paramMap.get('season')) || 1;
+  const type = route.paramMap.get('type'); // images, cast, seasons, etc.
+  const seasonParam = route.paramMap.get('season');
 
-  return forkJoin({
+  const requests: any = {
     details: tmdb.getMediaDetails(media, id, 'videos,credits'),
     images: tmdb.getMediaImages(media, id),
-    season: tmdb.getSeason(id, season)
-  });
+  };
+
+  if (seasonParam) {
+    const season = Number(seasonParam);
+    requests.season = tmdb.getSeason(id, season);
+  }
+
+  return forkJoin(requests);
 };

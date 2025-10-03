@@ -126,7 +126,7 @@ export class MediaDetail implements OnInit{
     // Details
     const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
     this.media.set(adapted);
-    console.log(details);
+    console.log(images);
 
     console.log(this.media())
     
@@ -196,9 +196,21 @@ export class MediaDetail implements OnInit{
 
     // images
 
-    this.posters.set(images.posters.filter((poster: any) => poster.iso_639_1 === null).slice(0, 9));
+    let posters = images.posters.filter((p: any) => p.iso_639_1 === null || p.iso_639_1 === 'xx');
+    if (posters.length === 0) {
+      posters = images.posters; // fallback a todos
+    }
+    this.posters.set(posters.slice(0, 9));
+    
+    let backdrops = images.backdrops.filter((b: any) => b.iso_639_1 === null || b.iso_639_1 === 'xx');
+    if (backdrops.length === 0) {
+      backdrops = images.backdrops;
+    }
+    this.backdrops.set(backdrops.slice(0, 9));
 
-    this.backdrops.set(images.backdrops.filter((backdrop: any) => backdrop.iso_639_1 === null).slice(0, 9));
+    console.log(this.posters());
+    console.log(this.backdrops());
+    
     
     this.scroller.scrollToPosition([0, 0]);
 
