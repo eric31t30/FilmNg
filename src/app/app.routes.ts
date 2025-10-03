@@ -31,7 +31,13 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'gallery/:type/:id',
+        path: 'gallery/:media/:type/:id',
+        loadComponent: () => import('./pages/gallery/gallery').then(m => m.Gallery),
+        resolve: { data: galleryResolver},
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'gallery/:media/:type/:season/:id',
         loadComponent: () => import('./pages/gallery/gallery').then(m => m.Gallery),
         resolve: { data: galleryResolver},
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'

@@ -13,6 +13,7 @@ import { MediaDetailType } from '../../core/config/media-details-type';
 import { MediaHero } from '../../components/media-subcomponents/media-hero/media-hero';
 import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
 import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
+import { MediaSeasons } from '../../components/media-subcomponents/media-seasons/media-seasons';
 import { MediaCast } from '../../components/media-subcomponents/media-cast/media-cast';
 import { MediaWatch } from '../../components/media-subcomponents/media-watch/media-watch';
 import { MediaInfo } from '../../components/media-subcomponents/media-info/media-info';
@@ -24,7 +25,7 @@ import { MediaGallery } from '../../components/media-subcomponents/media-gallery
   imports: [CommonModule, MediaList,
     RouterModule, MovieDetailPlaceholder,
     MediaHero, MediaSynopsis, 
-    MediaTrailer, MediaCast, 
+    MediaTrailer,MediaSeasons, MediaCast, 
     MediaWatch, MediaInfo, MediaGallery
   ],
   templateUrl: './media-detail.html',
@@ -113,7 +114,8 @@ export class MediaDetail implements OnInit{
       status:  this.setStatus(details.status),
       number_of_seasons: details.number_of_seasons,
       number_of_episodes: details.number_of_episodes,
-      showType: details.type
+      showType: details.type,
+      seasons: details.seasons
     };
   }
  

@@ -298,4 +298,9 @@ export class TmdbService {
     return this.http.get(`${this.baseUrl}/discover/${type}`, { params });
   }
 
+  getSeason(id: number, season: number): Observable<any> {
+    const url = `${this.baseUrl}/tv/${id}/season/${season}?api_key=${this.apiKey}&language=es-MX`;
+    return this.http.get<any>(url);
+  }
+
 }

@@ -25,5 +25,6 @@ export interface MediaDetailType {
     number_of_seasons?: number;
     number_of_episodes?: number;
     showType?: any;
+    seasons?: any;
 }
 
