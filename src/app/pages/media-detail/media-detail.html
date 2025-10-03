@@ -26,7 +26,7 @@
                     
                     <app-media-info [media]="media()" [mediaType]="mediaType()" [originalLanguage]="originalLanguage()" [stars]="stars()"></app-media-info>
                     
-                    @if(hasItems(posters()) || hasItems(backdrops())){
+                    @if(hasItems(posters()) && hasItems(backdrops())){
                         <app-media-gallery [media]="media()" [posters]="posters()" [backdrops]="backdrops()"></app-media-gallery>
                     }          
 
