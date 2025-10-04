@@ -49,9 +49,9 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
     {
-        path: 'search/page/:page',
+        path: 'search/page/:mediaType/:page',
         loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
-        resolve: { moviesData: searchResultResolver},
+        resolve: { mediaData: searchResultResolver},
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {

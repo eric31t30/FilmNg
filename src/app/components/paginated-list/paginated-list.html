@@ -23,7 +23,12 @@
                         />
                     }
                     <div class="list__title-container">
-                        <p class="list__title" [routerLink]="['/', type, item.id]">{{ this.getTitle(item) | truncate: 50}}</p>
+                        <p 
+                            class="list__title" 
+                            [routerLink]="['/', type, item.id]"
+                        >
+                            {{ getTitle(item) || '' | truncate: 50 }}
+                        </p>
                     </div>
                 </div>
             }

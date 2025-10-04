@@ -88,7 +88,7 @@
                     class="header__search-input"
                     type="text"
                     [formControl]="searchControl"
-                    placeholder="Buscar películas..."
+                    placeholder="Buscar películas o series"
                     (keyup.enter)="onSearch()"
                 />
             </div>
@@ -111,20 +111,20 @@
                 </svg>
             </div>
 
-         <div class="nav__search">
-                <div class="nav__icon-container">
-                    <mat-icon class="nav__search-icon">search</mat-icon>
-                </div>
-
-                <input
-                    class="nav__search-input"
-                    type="text"
-                    [formControl]="searchControl"
-                    placeholder="Buscar películas..."
-                    (keyup.enter)="onSearch()"
-                />
-
+        <div class="nav__search">
+            <div class="nav__icon-container">
+                <mat-icon class="nav__search-icon">search</mat-icon>
             </div>
+            
+            <input
+                class="nav__search-input"
+                type="text"
+                [formControl]="searchControl"
+                placeholder="Buscar películas o series"
+                (keyup.enter)="onSearch()"
+            />
+
+        </div>
 
         <div class="nav__list-container">
             <h2 class="nav__list-title">Peliculas</h2>
