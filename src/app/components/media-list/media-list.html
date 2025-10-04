@@ -47,7 +47,7 @@
                         <div class="media-list__genres">
                             @for (genre of media.genres.slice(0, 2); track genre.id){
                                 <span class="media-list__genre">
-                                    {{ genre.name }}
+                                    {{ getMappedGenre(genre.name) }}
                                     @if($index === 0 && media.genres.length > 1){
                                         <ng-container > • </ng-container>
                                     }
