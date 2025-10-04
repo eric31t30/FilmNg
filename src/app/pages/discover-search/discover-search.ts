@@ -19,6 +19,8 @@ export class DiscoverSearch implements OnInit{
   route = inject(ActivatedRoute)
   router = inject(Router)
 
+  mediaType = signal<'movie' | 'tv'>('movie');
+
   list = signal<any[]>([])
   currentPage: number = 0;
   totalPages: number = 0;
@@ -46,16 +48,31 @@ export class DiscoverSearch implements OnInit{
   selectedVoteCount = signal<number | null>(0);
   includeAdult: boolean = false;
 
-  sortOptions = [
-    { label: 'Más populares',   value: 'popularity.desc',   },
-    { label: 'Menos populares', value: 'popularity.asc',    },
-    { label: 'Más recientes',   value: 'release_date.desc', },
-    { label: 'Más antiguas',    value: 'release_date.asc',  },
-    { label: 'Mejor puntuadas', value: 'vote_average.desc', },
-    { label: 'Peor puntuadas',  value: 'vote_average.asc',  },
-    { label: 'Título A-Z',      value: 'original_title.asc' },
-    { label: 'Título Z-A',      value: 'original_title.desc' },
-  ];
+  sortOptions = computed(() => {
+    if (this.mediaType() === 'movie') {
+      return [
+        { label: 'Más populares',   value: 'popularity.desc' },
+        { label: 'Menos populares', value: 'popularity.asc' },
+        { label: 'Más recientes',   value: 'release_date.desc' },
+        { label: 'Más antiguas',    value: 'release_date.asc' },
+        { label: 'Mejor puntuadas', value: 'vote_average.desc' },
+        { label: 'Peor puntuadas',  value: 'vote_average.asc' },
+        { label: 'Título A-Z',      value: 'original_title.asc' },
+        { label: 'Título Z-A',      value: 'original_title.desc' },
+      ];
+    } else {
+      return [
+        { label: 'Más populares',   value: 'popularity.desc' },
+        { label: 'Menos populares', value: 'popularity.asc' },
+        { label: 'Más recientes',   value: 'first_air_date.desc' },
+        { label: 'Más antiguas',    value: 'first_air_date.asc' },
+        { label: 'Mejor puntuadas', value: 'vote_average.desc' },
+        { label: 'Peor puntuadas',  value: 'vote_average.asc' },
+        { label: 'Nombre A-Z',      value: 'name.asc' },
+        { label: 'Nombre Z-A',      value: 'name.desc' },
+      ];
+    }
+  });
 
   touchedYearTo:boolean = false;
 
@@ -71,6 +88,7 @@ export class DiscoverSearch implements OnInit{
       this.loading.set(true)
       const res = data['data']
       
+      this.mediaType.set(res.mediaType);
       this.list.set(res.results)
       this.totalPages = res.total_pages
       this.genreList.set(res.genres);  
@@ -124,7 +142,7 @@ export class DiscoverSearch implements OnInit{
       
       if (sortBy) {
         this.selectedSort.set(sortBy);
-        const match = this.sortOptions.find(opt => opt.value === sortBy);
+        const match = this.sortOptions().find(opt => opt.value === sortBy);
         if (match) this.currentSort.set(match.label);
       }
 
@@ -165,38 +183,39 @@ export class DiscoverSearch implements OnInit{
   
   onPageChange(page: number){
     this.router.navigate(
-      ['discover/movies'],
+      ['discover/', this.mediaType()],
       { queryParams: { page }, queryParamsHandling: 'merge' }
     );
   }
 
-  filters(event?: Event){
+  filters(event?: Event) {
+  event?.preventDefault();
 
-    event?.preventDefault();
-
-    const gte = this.selectedYearFrom() ? `${this.selectedYearFrom()}-01-01` : undefined;
-    const lte = this.touchedYearTo && this.selectedYearTo()
+  const gte = this.selectedYearFrom() ? `${this.selectedYearFrom()}-01-01` : undefined;
+  const lte = this.touchedYearTo && this.selectedYearTo()
     ? `${this.selectedYearTo()}-12-31`
     : undefined;
 
-    const params: any = {
-      page: 1,
-      sort_by: this.selectedSort() || undefined,
-      with_genres: this.selectedGenres().length ? this.selectedGenres().join(",") : undefined,
-      'primary_release_date.gte': gte,
-      'primary_release_date.lte': lte,
-      'vote_average.gte': (this.selectedRate() ?? 0) > 0 ? this.selectedRate() : undefined,
-      'with_runtime.gte': (this.selectedRuntime() ?? 0) > 0 ? this.selectedRuntime() : undefined,
-      'vote_count.gte' : (this.selectedVoteCount() ?? 0) > 0 ? this.selectedVoteCount() : undefined,
-      include_adult: this.includeAdult == true ? this.includeAdult : undefined,
-      category: undefined 
-    };
-    
-    this.router.navigate(
-      ['discover/movies'],
-      { queryParams: params, queryParamsHandling: 'merge', state: { skipScroll: true } }
-    ); 
-  }
+  const dateField = this.mediaType() === 'movie' ? 'primary_release_date' : 'first_air_date';
+
+  const params: any = {
+    page: 1,
+    sort_by: this.selectedSort() || undefined,
+    with_genres: this.selectedGenres().length ? this.selectedGenres().join(",") : undefined,
+    [`${dateField}.gte`]: gte,
+    [`${dateField}.lte`]: lte,
+    'vote_average.gte': (this.selectedRate() ?? 0) > 0 ? this.selectedRate() : undefined,
+    'with_runtime.gte': this.mediaType() === 'movie' && (this.selectedRuntime() ?? 0) > 0 ? this.selectedRuntime() : undefined,
+    'vote_count.gte': (this.selectedVoteCount() ?? 0) > 0 ? this.selectedVoteCount() : undefined,
+    include_adult: this.mediaType() === 'movie' && this.includeAdult == true ? this.includeAdult : undefined,
+    category: undefined
+  };
+
+  this.router.navigate(
+    ['discover', this.mediaType()],
+    { queryParams: params, queryParamsHandling: 'merge', state: { skipScroll: true } }
+  );
+}
 
   clearFilters(){
     this.selectedSort.set(undefined);
@@ -258,25 +277,53 @@ export class DiscoverSearch implements OnInit{
     this.includeAdult = !this.includeAdult;
   }
 
-  categoryType(value: string){
-    switch(value){
-      case 'popular': 
-        return 'Películas populares';
-      case 'top_rated': 
-        return 'Películas mejor valoradas';
-      case 'upcoming': 
-        return 'Próximas películas';
-      case 'now_playing': 
-        return 'Películas en cines';
-      
-      default: return 'no disponible'; 
+  categoryType(value: string): string {
+    if (this.mediaType() === 'movie') {
+      switch (value) {
+        case 'popular':     return 'Películas populares';
+        case 'top_rated':   return 'Películas mejor valoradas';
+        case 'upcoming':    return 'Próximas películas';
+        case 'now_playing': return 'Películas en cines';
+        default: return 'No disponible';
+      }
+    } else {
+      switch (value) {
+        case 'popular':      return 'Series populares';
+        case 'top_rated':    return 'Series mejor valoradas';
+        case 'on_the_air':   return 'Series en emisión';
+        case 'airing_today': return 'Series que se emiten hoy';
+        default: return 'No disponible';
+      }
     }
   }
 
   getGenreName(id: number): string {
     const genre = this.genreList().find((g:any) => g.id === id);
-    return genre ? genre.name : 'Desconocido';
+    if (!genre) return 'Desconocido';
+    return this.getGenre(genre.name);
   }
 
-  
+  getGenre(genre:any){
+    
+    switch (genre) {
+      case 'Sci-Fi & Fantasy':
+        return 'Ciencia Ficción y Fantasia';
+      case 'Action & Adventure':
+        return 'accion y aventura';
+      case 'Kids':
+        return 'Infantil';
+      case 'News':
+        return 'Noticias';
+      case 'Talk':
+        return 'Talk Show';
+      case 'Reality':
+        return 'Reality Show';
+      case 'War & Politics':
+        return 'Guerra y política';
+      case 'Soap':
+        return 'Telenovela';
+      default:
+        return genre;
+    }
+  }
 }

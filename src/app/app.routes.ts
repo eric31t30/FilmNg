@@ -7,6 +7,9 @@ import { genreSearchResolver } from './core/resolvers/genre-search-resolver';
 import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
 import { discoverSearchResolver } from './core/resolvers/discover-search-resolver';
 import { galleryResolver } from './core/resolvers/gallery-resolver';
+import { tvShowDetailsResolver } from './core/resolvers/tv-show-details-resolver';
+import { discoverMoviesResolver } from './core/resolvers/discover-movie-search-resolver';
+import { discoverTvResolver } from './core/resolvers/discover-tv-search-resolver';
 
 export const routes: Routes = [
     {
@@ -15,14 +18,28 @@ export const routes: Routes = [
     },
     {
         path: 'movie/:id',
-        loadComponent: () => import('./pages/movie-detail/movie-detail').then(m => m.MovieDetail),
+        loadComponent: () => import('./pages/media-detail/media-detail').then(m => m.MediaDetail),
         resolve: {
             mediaData: movieDetailsResolver
         },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'gallery/:type/:id',
+        path: 'tv/:id',
+        loadComponent: () => import('./pages/media-detail/media-detail').then(m => m.MediaDetail),
+        resolve: {
+            mediaData: tvShowDetailsResolver
+        },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'gallery/:media/:type/:id',
+        loadComponent: () => import('./pages/gallery/gallery').then(m => m.Gallery),
+        resolve: { data: galleryResolver},
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
+    },
+    {
+        path: 'gallery/:media/:type/:season/:id',
         loadComponent: () => import('./pages/gallery/gallery').then(m => m.Gallery),
         resolve: { data: galleryResolver},
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
@@ -32,9 +49,9 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/about-project/about-project').then(m => m.AboutProject),
     },
     {
-        path: 'search/page/:page',
+        path: 'search/page/:mediaType/:page',
         loadComponent: () => import('./pages/search-results/search-results').then(m => m.SearchResults),
-        resolve: { moviesData: searchResultResolver},
+        resolve: { mediaData: searchResultResolver},
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
@@ -43,14 +60,16 @@ export const routes: Routes = [
       pathMatch: 'full'
     },
     {
-        path: 'discover/movies',
+        path: 'discover/movie',
         loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
-        resolve: { data: discoverSearchResolver },
+        resolve: { data: discoverMoviesResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
      {
         path: 'discover/tv',
         loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
+        resolve: { data: discoverTvResolver },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
         path: 'actor/:id',

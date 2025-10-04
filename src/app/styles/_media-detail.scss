@@ -1,0 +1,100 @@
+@use './typography' as *;
+@use './colors' as *;
+
+.info-title {
+    @include text-style($size: calc(var(--font-size-medium) + .4rem));
+    position: relative;
+    width: 100%;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0px;
+        bottom: -8px;
+        width: 100%;
+        height: 2px;
+        border-radius: 20px;
+        background: linear-gradient(to right,
+            rgba(var(--primary-color-rgb) / .5),
+            rgba(var(--primary-color-rgb) / .0)
+        );
+    }
+}
+
+.see-more {
+    @include text-style($size: calc(var(--font-size-regular) + .1rem),
+        $color: var(--primary-color),
+    );
+
+    text-decoration: none;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all .3s ease;
+    padding: 4px 8px;
+    border-radius: 5px;
+
+    &:hover {
+        background-color: rgba(0, 255, 255, .07);
+    }
+}
+
+
+@media (min-width: 700px) {
+    .info-title {
+        @include text-style($size: calc(var(--font-size-medium) + .6rem));
+    
+        &::after {
+            bottom: -12px;
+            height: 3px;
+        }
+    }
+
+    .see-more {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+            $color: var(--primary-color),
+        );
+    }
+}
+
+@media (min-width: 1024px) {
+    .info-title {
+        @include text-style($size: calc(var(--font-size-medium) + 1rem));
+
+        &::after {
+            bottom: -16px;
+            height: 4px;
+        }
+    }
+
+    .see-more {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .8rem),
+            $color: var(--primary-color),
+        );
+    }
+}
+
+@media (min-width: 1280px) {
+    .info-title {
+        @include text-style($size: calc(var(--font-size-medium) + .6rem));
+
+        &::after {
+            bottom: -16px;
+            height: 3px;
+        }
+    }
+
+    .see-more {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+            $color: var(--primary-color),
+        );
+    
+        padding: 4px 14px;
+    }
+}
+
+@media (min-width: 1920px) {
+
+}

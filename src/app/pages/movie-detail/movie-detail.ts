@@ -7,18 +7,26 @@ import { RouterModule } from '@angular/router';
 
 import { MovieDetailPlaceholder } from '../../shared/movie-detail-placeholder/movie-detail-placeholder';
 
-import { MovieList } from '../../components/movie-list/movie-list';
-import { Placeholder } from '../../shared/placeholder/placeholder';
+import { MediaList } from '../../components/media-list/media-list';
 
-import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
-import { YouTubePlayer } from '@angular/youtube-player';
-import { MatIcon } from '@angular/material/icon';
-
+import { MediaDetailType } from '../../core/config/media-details-type';
+import { MediaHero } from '../../components/media-subcomponents/media-hero/media-hero';
+import { MediaSynopsis } from '../../components/media-subcomponents/media-synopsis/media-synopsis';
+import { MediaTrailer } from '../../components/media-subcomponents/media-trailer/media-trailer';
+import { MediaCast } from '../../components/media-subcomponents/media-cast/media-cast';
+import { MediaWatch } from '../../components/media-subcomponents/media-watch/media-watch';
+import { MediaInfo } from '../../components/media-subcomponents/media-info/media-info';
+import { MediaGallery } from '../../components/media-subcomponents/media-gallery/media-gallery';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [CommonModule, MovieList, Placeholder, RuntimeFormatPipe, YouTubePlayer, MatIcon, RouterModule, MovieDetailPlaceholder],
+  imports: [CommonModule, MediaList,
+    RouterModule, MovieDetailPlaceholder,
+    MediaHero, MediaSynopsis, 
+    MediaTrailer, MediaCast, 
+    MediaWatch, MediaInfo, MediaGallery
+  ],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -29,14 +37,16 @@ export class MovieDetail implements OnInit{
   tmdb = inject(TmdbService)
   scroller = inject(ViewportScroller);
 
-  movie = signal<any | null>(null);
-  movieTrailer = signal<any | null>(null);
-  movieCast = signal<any | null>(null);
+  mediaType = signal<'movie' | 'tv'>('movie');
+
+  media = signal<any | null>(null);
+  mediaTrailer = signal<any | null>(null);
+  mediaCast = signal<any | null>(null);
   actorCharacter: any;
-  movieDirector = signal<any | null>(null);
-  movieWriter = signal<any | null>(null);
-  similarMovies = signal<any | null>(null);
-  recommendedMovies = signal<any | null>(null);
+  mediaDirector = signal<any | null>(null);
+  mediaWriter = signal<any | null>(null);
+  similarMedia = signal<any | null>(null);
+  recommendedMedia = signal<any | null>(null);
   posters = signal<any | null>(null);
   backdrops = signal<any | null>(null);
 
@@ -53,12 +63,67 @@ export class MovieDetail implements OnInit{
   requiredFields: string[] = ['title', 'release_date', 'runtime', 'genres', 'vote_average', 'poster_path'];
 
   isHovered = false;
+
+  adaptMovie(details: any): MediaDetailType {
+    return {
+      budget: details.budget,
+      id: details.id,
+      type: 'movie',
+      title: details.title,
+      tagline: details.tagline,
+      overview: details.overview,
+      releaseYear: details.release_date ?? '',
+      revenue: details.revenue,
+      runtime: details.runtime,
+      genres: details.genres ?? [],
+      poster_path: details.poster_path,
+      backdrop_path: details.backdrop_path,
+      vote_average: details.vote_average,
+      vote_count: details.vote_count,
+      original_language: details.original_language,
+      homepage: details.homepage,
+      credits: details.credits,
+      videos: details.videos,
+      production_companies: details.production_companies ?? [],
+      director: details.credits.crew.find((p: any) => p.job === 'Director')?.name,
+      writer: details.credits.crew.find((p: any) => p.job === 'Writer')?.name
+    };
+  }
+
+  adaptTv(details: any): MediaDetailType {
+    return {
+      id: details.id,
+      type: 'tv',
+      title: details.name,
+      tagline: details.tagline,
+      overview: details.overview,
+      releaseYear: details.first_air_date ?? '',
+      runtime: details.episode_run_time?.[0] ?? null,
+      genres: details.genres ?? [],
+      poster_path: details.poster_path,
+      backdrop_path: details.backdrop_path,
+      vote_average: details.vote_average,
+      vote_count: details.vote_count,
+      original_language: details.original_language,
+      homepage: details.homepage,
+      credits: details.credits,
+      videos: details.videos,
+      production_companies: details.production_companies ?? [],
+      director: details.created_by?.[0]?.name ?? null,
+      status:  this.setStatus(details.status),
+    };
+  }
  
-  processData({ details, providers, similar, recommendations, images }: any): void {
-    
+  processData({ type, details, providers, similar, recommendations, images }: any): void {
+
+    this.mediaType.set(type);
+
     // Details
-    this.movie.set(details);
-    console.log(this.movie());
+    const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
+    this.media.set(adapted);
+    console.log(details);
+
+    console.log(this.media())
     
     // Trailer
     let trailer = details.videos.results.filter((video: any) => 
@@ -79,7 +144,7 @@ export class MovieDetail implements OnInit{
       }
       return acc;
     }, []);
-    this.movieTrailer.set(uniqueByPrefix);
+    this.mediaTrailer.set(uniqueByPrefix);
     
     // Cast
     const cast = details.credits.cast  
@@ -91,15 +156,13 @@ export class MovieDetail implements OnInit{
         mainCharacter: c.character.split('/')[0].trim(),
         allCharacters: c.character.split('/').length
       }))
-    this.movieCast.set(cast);
+    this.mediaCast.set(cast);
     
   
     // Crew
-
-    const director = details.credits.crew.find((p: any) => p.job === 'Director');
-    const writer = details.credits.crew.find((p: any) => p.job === 'Writer');
-    this.movieDirector.set(director);
-    this.movieWriter.set(writer);
+  
+    this.mediaDirector.set(this.media().director) 
+    this.mediaWriter.set(this.media().writer)
 
     // Idioma original
 
@@ -122,31 +185,28 @@ export class MovieDetail implements OnInit{
 
     // Related movies
 
-    this.similarMovies.set(similar);
-    this.recommendedMovies.set(recommendations);
+    this.similarMedia.set(similar);
+    
+    this.recommendedMedia.set(recommendations);
 
     // images
 
-    console.log(images);
-
     this.posters.set(images.posters.filter((poster: any) => poster.iso_639_1 === null).slice(0, 9));
-    console.log(this.posters());
 
     this.backdrops.set(images.backdrops.filter((backdrop: any) => backdrop.iso_639_1 === null).slice(0, 9));
-    console.log(this.backdrops());
     
     this.scroller.scrollToPosition([0, 0]);
 
-    const starsArr = Array.from({ length: Math.round(this.movie().vote_average / 2) });
+    const starsArr = Array.from({ length: Math.round(this.media().vote_average / 2) });
     this.stars.set(starsArr) 
 
     this.loading.set(false);
+    
   };
-  
-
 
   ngOnInit(): void {
     this.route.data.subscribe(({ mediaData }) => {
+      
       if (mediaData) {
         this.processData(mediaData);
       } 
@@ -164,9 +224,23 @@ export class MovieDetail implements OnInit{
     return Array.isArray(arr) && arr.length > 0;
   }
 
-  handleImageError(event: Event) {
-    const img = event.target as HTMLImageElement;
-    img.src = 'no-image.svg';
-  }
+  setStatus(status: string):string {
 
+    switch (status) {
+      case 'Returning Series':
+        return 'En emisión';
+      case 'Planned':
+        return 'Planeada';
+      case 'In Production':
+        return 'En producción';
+      case 'Ended':
+        return 'Finalizada';
+      case 'Canceled':
+        return 'Cancelada';
+      case 'Pilot':
+        return 'Piloto';
+      default:
+        return 'Desconocido';
+    }
+  }
 }

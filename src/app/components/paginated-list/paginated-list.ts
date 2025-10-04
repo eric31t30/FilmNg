@@ -16,10 +16,18 @@ import { MatIcon } from '@angular/material/icon';
 export class PaginatedList{
 
 
+  @Input() type: 'movie' | 'tv' = 'movie'
   @Input() list: any;
   @Input() currentPage = 1;
   @Input() totalPages = 0;
   @Output() pageChange = new EventEmitter<number>();
+
+  getTitle(item: any): string {
+    if (!item) return '';
+    return this.type === 'movie'
+      ? item.title || item.name || ''
+      : item.name || item.title || '';
+  }
 
   changePage(page: number | string) {
 

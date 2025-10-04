@@ -28,8 +28,10 @@
 
     @if (mode() === 'images') {
       <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Imág</span>enes</h1>
-    }@else {
+    }@else if (mode() === 'cast') {
       <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Elenco</span> y Equipo</h1>
+    }@else if (mode() === 'season') {
+      <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Temporadas</span> y Episodios</h1>
     }
     
     <div class="gallery__content">
@@ -65,6 +67,8 @@
         }
       }@else if(mode() === 'cast'){
         <app-cast-model [castData]="cast()" [crewData]="crew()" [crewLength]="crewLength()"></app-cast-model>
+      }@else if (mode() === 'season'){
+        <app-season-model [media]="media()" [season]="season()"></app-season-model>
       }
     </div>
     

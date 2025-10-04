@@ -1,0 +1,66 @@
+@if (mediaList) {
+
+    <section class="media-list">
+
+        <h1 class="media-list__category">{{category}}</h1>
+
+        <div class="media-list__container">
+        
+            <swiper-container 
+                class="media-list__swiper"
+                slides-per-view="auto"
+            >
+            @for (media of mediaList.slice(0, 10); track media.id){
+                <swiper-slide class="media-list__card">
+                    <div class="media-list__poster-container" [routerLink]="['/', type, media.id]">
+                        @if(media.poster_path){
+                            <img
+                                class="media-list__poster"
+                                [src]="media.poster_path ? 'https://image.tmdb.org/t/p/w780' + media.poster_path : 'assets/placeholder.jpg'"
+                                [alt]="media.title || 'Póster de la película'"
+                                loading="lazy"
+                            />
+                        }@else {
+                            <app-placeholder
+                                class="media-list__poster-placeholder"
+                                type="poster"
+                                message="Póster no disponible"
+                                icon="/icons/sad.svg"
+                            />
+                        }
+                    </div>
+                    <div class="media-list__info">
+                        <p class="media-list__title" [routerLink]="['/', type, media.id]">{{getItemTitle(media)}}</p>
+                        <div class="media-list__date">
+                            {{ getItemDate(media) }}
+                            @if(getItemRuntime(media)){
+                                <ng-container>
+                                    • {{ getItemRuntime(media) | runtimeFormat }}
+                                </ng-container>
+                            }
+                        </div>
+                        <p class="media-list__rating"><mat-icon class="media-list__icon">star</mat-icon> {{ media.vote_average.toFixed(1) }}</p>
+                    </div>
+
+
+                    @if(media.genres?.length){
+                        <div class="media-list__genres">
+                            @for (genre of media.genres.slice(0, 2); track genre.id){
+                                <span class="media-list__genre">
+                                    {{ genre.name }}
+                                    @if($index === 0 && media.genres.length > 1){
+                                        <ng-container > • </ng-container>
+                                    }
+                                </span>
+                            }
+                        </div>
+                    }
+                </swiper-slide>
+            }
+            </swiper-container>
+
+        </div>
+
+
+    </section>
+}

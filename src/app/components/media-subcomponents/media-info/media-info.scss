@@ -1,0 +1,487 @@
+@use '../../../styles/typography' as *;
+@use '../../../styles/icons' as *;
+@use '../../../styles/flexbox' as *;
+@use '../../../styles/colors' as *;
+@use '../../../styles/media-detail' as *;
+
+.info{
+ 
+    @include flexbox($align: start);
+
+    width: 100%;
+    gap: 40px;
+
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        width: 100%;
+        align-items: stretch;
+
+        p {
+            @include text-style($size: calc(var(--font-size-regular) + .1rem));
+        }
+    }
+
+    &__details,
+    &__details-finances,
+    &__details-rating,
+    &__details-production,
+    &__details-show {
+        width: 100%;
+
+        @include flexbox(
+            $justify: space-evenly,
+            $align: start
+        );
+
+        min-height: 250px;
+        height: 100%;
+        border: 1px solid rgba(255, 255, 255, .2);
+        background: var(--bg-contrast);
+        border-radius: 10px;
+        padding: 20px 20px;
+        padding-top: 40px;
+        gap: 30px;
+        transition: all .5s ease;
+
+        &:hover{
+            background-color: #0c1b30;
+        }
+    }
+
+    &__details-rating,
+    &__details-production {
+        @include flexbox(
+            $justify: space-evenly,
+        );
+    }
+
+    &__details-rating{
+        .info__details-text {
+            @include flexbox(
+                $justify: space-around
+            );
+            gap: 20px;
+        }
+    }
+
+    &__details-production {
+        .info__details-text {
+            @include flexbox(
+                $justify: space-evenly,
+            );
+        }
+    }
+
+    &__details-text {
+        @include flexbox(
+            $justify: space-evenly,
+            $align: start
+        );
+
+        width: 100%;
+        height: 100%;
+    }
+
+    &__sub-title {
+        @include flexbox(
+            $align: start,
+            $direction: row
+        );
+
+        gap: 6px;
+
+        h3 {
+            @include text-style($size: calc(var(--font-size-regular) + .6rem));
+        }
+    }
+
+
+    &__icon {
+
+        @include icon-size($size: calc(var(--font-size-regular) + .7rem));
+    }
+
+    &__details {
+        mat-icon {
+            color: rgb(75, 201, 230);
+        }
+    }
+
+    &__url-page {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem),
+            $color: rgb(75, 201, 230)
+        );
+    }
+
+    &__separator {
+        @include flexbox(
+            $justify: space-between,
+            $align: start,
+            $direction: row
+        );
+
+        width: 100%;
+        gap: 10px;
+
+        p {
+            text-align: start;
+        }
+    }
+
+    &__side-info {
+        text-align: end !important;
+    }
+
+    &__details-finances {
+        mat-icon {
+            color: rgb(30, 213, 67);
+        }
+    }
+
+    &__details-show {
+
+        mat-icon {
+            color: rgb(189, 75, 230);
+        }
+    }
+
+    &__details-rating {
+        mat-icon {
+            color: rgb(237, 221, 45);
+        }
+    }
+
+    &__rating-container{
+        @include flexbox(
+            $justify: space-evenly,
+            $direction: row
+        );
+
+        width: 100%;
+    }
+
+    &__rate-container{
+        @include flexbox();
+        gap: 8px;
+    }
+
+    &__stars{
+        @include flexbox(
+            $direction: row
+        );
+
+        gap: 5px;
+    }
+
+    &__star{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .4rem),
+            $color: rgb(237, 221, 45)
+        );
+    }
+
+    &__rating-rate{
+        @include text-style(
+            $size: calc(var(--font-size-medium) + .4rem) !important,
+            $color: rgb(237, 221, 45) !important,
+        );
+        
+        font-weight: 700;
+        text-shadow: 0px 0px 40px rgba(237, 221, 45, 1);
+        padding: 5px 20px;
+        border-radius: 3px;
+    }
+
+    &__votes-container{
+        @include flexbox();
+
+        border: 2px solid rgba(255, 255, 255, .1);
+        border-radius: 50%;
+        padding: 20px;
+        aspect-ratio: 1 / 1;
+    }
+
+    &__votes{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem)
+        );
+    }
+
+    &__rating-bar {
+        @include flexbox($align: start);
+
+        width: 80%;
+        border-radius: 10px;
+        background: #555b62;
+
+        span {
+            background-color: rgb(237, 221, 45);
+            height: 5px;
+            border-radius: 10px;
+        }
+    }
+
+    &__details-production {
+
+        mat-icon {
+            color: rgb(230, 145, 75);
+        }
+
+        &:hover{
+            .info__production-company{
+                background-color: rgb(14, 32, 58);
+            }
+        }
+    }
+
+    &__production-company{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+
+        background-color: rgb(11, 26, 47);
+        padding: 5px 20px;
+        border-radius: 5px;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, .07);
+        transition: all .5s ease;
+    }
+
+    &__company-icon{   
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .4rem),
+            $color: rgba(255, 255, 255, .4) !important
+        );
+        margin-right: 10px;
+    }
+}
+
+@media (min-width: 700px) {
+    .info{
+        
+        gap: 60px;
+
+        &__container {
+            gap: 50px;
+            
+            p {
+                @include text-style($size: calc(var(--font-size-regular) + .1rem));
+            }
+        }
+
+        &__details,
+        &__details-finances,
+        &__details-rating,
+        &__details-production,
+        &__details-show {
+            min-height: 320px;
+            padding: 40px 40px;
+            gap: 20px;
+        }
+        
+        &__sub-title {
+            gap: 10px;
+            h3 {
+                @include text-style($size: calc(var(--font-size-regular) + .8rem));
+            }
+        }
+
+        &__icon {
+            @include icon-size($size: calc(var(--font-size-regular) + .9rem));
+        }
+
+        &__details-text {
+            gap: 10px;
+        }
+
+        &__rating-rate {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .6rem) !important,
+                $color: rgb(237, 221, 45) !important,
+            );
+            padding: 10px 30px;
+            border-radius: 5px;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .info{
+
+        gap: 80px;
+
+        &__container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            p {
+                @include text-style($size: calc(var(--font-size-regular) + .8rem));
+            }
+        }
+
+        &__details,
+        &__details-finances,
+        &__details-rating,
+        &__details-production,
+        &__details-show {
+            width: 100%;
+            min-height: 400px;
+            padding: 40px 60px;
+            gap: 20px;
+        }
+
+        &__sub-title {
+            gap: 10px;
+            h3 {
+                @include text-style(
+                    $size: calc(var(--font-size-big) - .2rem)
+                );
+            }
+        }
+
+        &__icon {
+            @include icon-size(
+                $size: calc(var(--font-size-big))
+            );
+        }
+
+        &__details-text {
+            gap: 10px;
+        }
+
+        &__url-page {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .8rem),
+                $color: rgb(75, 201, 230)
+            );
+        }
+
+        &__rating-rate {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + 1.6rem) !important,
+                $color: rgb(237, 221, 45) !important,
+            );
+            text-shadow: 0px 0px 60px rgba(237, 221, 45, 1);
+            padding: 15px 30px;
+            border-radius: 10px;
+        }
+
+        &__stars {
+            gap: 10px;
+        }
+
+        &__star {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + 1rem),
+                $color: rgb(237, 221, 45)
+            );
+        }
+
+        &__votes-container {
+            @include flexbox();
+            padding: 30px;
+            gap: 5px;
+        }
+
+        &__votes {
+            @include text-style($size: calc(var(--font-size-regular) + .2rem));
+        }
+
+        &__production-company {
+            padding: 10px 20px;
+        }
+
+        &__company-icon {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) + .2rem),
+                $color: rgba(255, 255, 255, .4) !important
+            );
+            margin-right: 15px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .info{
+
+        gap: 60px;
+        
+        &__container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+        
+            p {
+                @include text-style($size: calc(var(--font-size-regular) + .1rem));
+            }
+        }
+        
+        &__details,
+        &__details-finances,
+        &__details-rating,
+        &__details-production,
+        &__details-show {
+            min-height: 300px;
+            padding: 40px;
+            gap: 20px;
+        }
+        
+        &__sub-title {
+            gap: 10px;
+        
+            h3 {
+                @include text-style($size: calc(var(--font-size-medium)));
+            }
+        }
+        
+        &__icon {
+            @include icon-size($size: calc(var(--font-size-medium) + .2rem));
+        }
+        
+        &__details-text {
+            gap: 20px;
+        }
+        
+        &__url-page {
+            @include text-style($size: calc(var(--font-size-regular) + .1rem),
+                $color: rgb(75, 201, 230));
+        }
+        
+        &__rate-container {
+            @include flexbox();
+            gap: 4px;
+        }
+        
+        &__rating-rate {
+            @include text-style($size: calc(var(--font-size-regular) + 1rem) !important,
+                $color: rgb(237, 221, 45) !important,
+            );
+        
+            padding: 10px 30px;
+        }
+        
+        &__stars {
+            gap: 5px;
+        }
+        
+        &__star {
+            @include icon-size($size: calc(var(--font-size-regular) + .5rem),
+                $color: rgb(237, 221, 45));
+        }
+        
+        &__votes-container {
+            @include flexbox();
+            padding: 20px;
+            gap: 5px;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+
+}

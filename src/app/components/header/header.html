@@ -20,24 +20,26 @@
 
                 <!-- aparecen en 1280 -->
 
-                <div class="header__dropdown header__dropdown--genres">
+                <div class="header__dropdown header__dropdown--category">
                     <h2 
                         class="header__title-dropdown" 
-                        [class.header__title-dropdown--active]="openGenres"  
-                        (click)="openGenres = !openGenres; openCategories = false"
+                        [class.header__title-dropdown--active]="openMovie" 
+                        (click)="openMovie = !openMovie; openTv = false"
                     >
-                        Generos
+                        Peliculas
                     </h2>
-                   
-                    <div class="header__dropdown-container header__dropdown-container--genres" [class.header__open-dropdown]="openGenres">
-                        @for (genre of genres(); track genre.id) {
+                    <div 
+                        class="header__dropdown-container header__dropdown-container--category" 
+                        [class.header__open-dropdown]="openMovie"
+                    >
+                        @for (category of category('movie'); track $index) {
                             <a 
-                                class="header__dropdown-option" 
-                                [routerLink]="['discover/movies']" 
-                                [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
-                                (click)="openGenres = false"
+                                class="header__dropdown-option"
+                                [routerLink]="['discover/movie']" 
+                                [queryParams]="{ page: 1, category: category.endpoint}"
+                                (click)="openMovie = false"
                             >
-                                {{genre.name}}
+                                {{category.category}}
                             </a>
                         }
                     </div>
@@ -46,18 +48,21 @@
                 <div class="header__dropdown header__dropdown--category">
                     <h2 
                         class="header__title-dropdown" 
-                        [class.header__title-dropdown--active]="openCategories" 
-                        (click)="openCategories = !openCategories; openGenres = false"
+                        [class.header__title-dropdown--active]="openTv"
+                        (click)="openTv = !openTv; openMovie = false"
                     >
-                        Categorias
+                        Series
                     </h2>
-                    <div class="header__dropdown-container header__dropdown-container--category" [class.header__open-dropdown]="openCategories">
-                        @for (category of categories; track $index) {
+                    <div 
+                        class="header__dropdown-container header__dropdown-container--category"
+                        [class.header__open-dropdown]="openTv"
+                    >
+                        @for (category of category('tv'); track $index) {
                             <a 
-                                class="header__dropdown-option"
-                                [routerLink]="['discover/movies']" 
-                                [queryParams]="{ page: 1, category: category.endpoint}"
-                                (click)="openCategories = false"
+                                class="header__dropdown-option" 
+                                [routerLink]="['discover/tv']"
+                                [queryParams]="{ page: 1, category: category.endpoint}" 
+                                (click)="openTv = false"
                             >
                                 {{category.category}}
                             </a>
@@ -83,7 +88,7 @@
                     class="header__search-input"
                     type="text"
                     [formControl]="searchControl"
-                    placeholder="Buscar películas..."
+                    placeholder="Buscar películas o series"
                     (keyup.enter)="onSearch()"
                 />
             </div>
@@ -106,44 +111,44 @@
                 </svg>
             </div>
 
-         <div class="nav__search">
-                <div class="nav__icon-container">
-                    <mat-icon class="nav__search-icon">search</mat-icon>
-                </div>
-
-                <input
-                    class="nav__search-input"
-                    type="text"
-                    [formControl]="searchControl"
-                    placeholder="Buscar películas..."
-                    (keyup.enter)="onSearch()"
-                />
-
+        <div class="nav__search">
+            <div class="nav__icon-container">
+                <mat-icon class="nav__search-icon">search</mat-icon>
             </div>
+            
+            <input
+                class="nav__search-input"
+                type="text"
+                [formControl]="searchControl"
+                placeholder="Buscar películas o series"
+                (keyup.enter)="onSearch()"
+            />
+
+        </div>
 
         <div class="nav__list-container">
-            <h2 class="nav__list-title">Generos</h2>
+            <h2 class="nav__list-title">Peliculas</h2>
             <span class="nav__separator"></span>
             <div class="nav__list-options">
-                @for (genre of genres(); track $index) {
+                @for (category of category('movie'); track $index) {
                     <a  
-                        [routerLink]="['/discover/movies']"  
-                        [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}" 
+                        [routerLink]="['/discover/movie']"  
+                        [queryParams]="{ page: 1, category: category.endpoint}" 
                         (click)="openNavBar = !openNavBar"
                     >
-                    {{genre.name}}
+                    {{category.category}}
                     </a>
                 }
             </div>
         </div>
 
         <div class="nav__list-container">
-            <h2 class="nav__list-title">Categorias</h2>
+            <h2 class="nav__list-title">Series</h2>
             <span class="nav__separator"></span>
             <div class="nav__list-options">
-                @for (category of categories; track $index) {
+                @for (category of category('tv'); track $index) {
                     <a  
-                        [routerLink]="['/discover/movies']"  
+                        [routerLink]="['/discover/tv']"  
                         [queryParams]="{ page: 1, category: category.endpoint}" 
                         (click)="openNavBar = !openNavBar"
                     >
@@ -154,3 +159,34 @@
         </div>
     </nav>
 </section>
+
+
+<!-- <div class="header__dropdown header__dropdown--genres">
+    <h2 class="header__title-dropdown" [class.header__title-dropdown--active]="openGenres"
+        (click)="openGenres = !openGenres; openCategories = false">
+        Peliculas
+    </h2>
+
+    <div class="header__dropdown-container header__dropdown-container--genres"
+        [class.header__open-dropdown]="openGenres">
+        @for (genre of genres(); track genre.id) {
+        <a class="header__dropdown-option" [routerLink]="['discover/movies']"
+            [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}" (click)="openGenres = false">
+            {{genre.name}}
+        </a>
+        }
+    </div>
+</div> -->
+
+<!-- <div class="nav__list-container">
+    <h2 class="nav__list-title">Generos</h2>
+    <span class="nav__separator"></span>
+    <div class="nav__list-options">
+        @for (genre of genres(); track $index) {
+        <a [routerLink]="['/discover/movies']" [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
+            (click)="openNavBar = !openNavBar">
+            {{genre.name}}
+        </a>
+        }
+    </div>
+</div> -->

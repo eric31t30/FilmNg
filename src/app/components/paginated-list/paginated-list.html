@@ -5,7 +5,7 @@
             @for (item of list; track $index) {
                 <div class="list__card">
                     @if(item.poster_path){
-                        <div class="list__poster-container" [routerLink]="['/movie', item.id]">
+                        <div class="list__poster-container" [routerLink]="['/', type, item.id]">
                             <img 
                             class="list__poster"
                             [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path" 
@@ -23,7 +23,12 @@
                         />
                     }
                     <div class="list__title-container">
-                        <p class="list__title" [routerLink]="['/movie', item.id]">{{item.title | truncate: 50}}</p>
+                        <p 
+                            class="list__title" 
+                            [routerLink]="['/', type, item.id]"
+                        >
+                            {{ getTitle(item) || '' | truncate: 50 }}
+                        </p>
                     </div>
                 </div>
             }

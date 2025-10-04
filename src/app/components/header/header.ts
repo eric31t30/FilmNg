@@ -27,8 +27,10 @@ export class Header implements OnInit{
   openNavBar: boolean = false;
   genres = signal<any[]>([])
   
-  openGenres = false
-  openCategories = false
+  openGenres = false;
+  openCategories = false;
+  openTv = false;
+  openMovie = false;
 
   categories = [
     {
@@ -44,6 +46,24 @@ export class Header implements OnInit{
       category: 'En cines', endpoint: 'now_playing'
     }
   ]
+
+  category(type: 'movie' | 'tv') {
+    if(type == 'movie'){
+      return [
+        { category: 'Próximamente',     endpoint: 'upcoming' },
+        { category: 'Populares',        endpoint: 'popular' },
+        { category: 'Mejor valoradas',  endpoint: 'top_rated' },
+        { category: 'En cines',         endpoint: 'now_playing' }
+      ]
+    }else{
+      return [
+        { category: 'En emisión hoy',           endpoint: 'airing_today' },
+        { category: 'Actualmente en emisión',   endpoint: 'on_the_air' },
+        { category: 'Populares',                endpoint: 'popular' },
+        { category: 'Mejor valoradas',          endpoint: 'top_rated' }
+      ]
+    }
+  };
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: Event) {
@@ -68,9 +88,6 @@ export class Header implements OnInit{
       distinctUntilChanged(),
       filter((value: any) => value.length > 2)
     )
-    .subscribe(value => {
-      console.log('Buscando:', value);
-    });
 
     this.tmdb.getGenresList('movie').subscribe((data:any) => {
       this.genres.set(data);
@@ -80,8 +97,10 @@ export class Header implements OnInit{
 
   onSearch(){
     const query = this.searchControl.value?.trim();
+    console.log(query);
+    
     if(query){
-      this.router.navigate(['/search'], { queryParams: { q: query } });
+      this.router.navigate(['/search/page/movie/1'], { queryParams: { q: query } });
       this.openNavBar = false;
       this.searchControl.setValue('')
     }

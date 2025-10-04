@@ -1,6 +1,6 @@
 @use '../styles/z-index' as *;
 
-.movie-detail__trailer {
+.trailer__video {
     display: flex;
     justify-content: center;
     width: 100%;
@@ -21,7 +21,7 @@
     }
 }
 
-.movie-detail__trailer-placeholder{
+.trailer__placeholder{
     position: absolute;
     left: 0px;
     top: 0px;

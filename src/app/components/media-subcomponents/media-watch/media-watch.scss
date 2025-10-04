@@ -1,0 +1,262 @@
+@use '../../../styles/typography' as *;
+@use '../../../styles/flexbox' as *;
+@use '../../../styles/colors' as *;
+@use '../../../styles/media-detail' as *;
+
+.watch {
+    @include flexbox($align: start);
+    
+    width: 100%;
+    gap: 40px;
+
+    &__container{
+        @include flexbox(
+            $align: start
+        );
+
+        width: 100%;
+        gap: 30px;
+    }
+    
+    &__tab{
+        
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+        
+        width: 100%;
+        gap: 20px;
+    }
+
+    &__tab-option {
+        @include text-style(
+            $size: calc(var(--font-size-medium) - .4rem),
+            $color: rgba(255, 255, 255, .3)
+        );
+        
+        font-weight: 500;
+        background: rgba(18, 34, 56, .6);
+        padding: 10px 15px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    
+        &--active {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .4rem),
+                $color: rgb(75, 201, 230)
+            );
+            background: #1b2e45;
+        }
+    }
+
+    &__provider{
+
+        @include flexbox(
+            $justify: flex-start,
+            $align: center,
+            $direction: row
+        );
+        
+        width: 100%;
+        gap: 20px;
+        background-color: var(--bg-contrast);
+        border-radius: 5px;
+        padding: 10px 20px;
+
+        img {
+            width: 50px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 2px;
+        }
+
+        p{
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem)
+            );
+
+            font-weight: 300;
+        }
+    }
+
+    &__tab-option--white{
+        background-color: #14243c;
+    }
+}
+
+@media (min-width: 700px) {
+    .watch{
+      
+        gap: 60px;
+    
+        &__container {
+            gap: 40px;
+        }
+    
+        &__tab {
+            gap: 30px;
+        }
+    
+        &__tab-option {
+            @include text-style(
+                $size: calc(var(--font-size-medium) - .2rem),
+                $color: rgba(255, 255, 255, .3)
+            );
+    
+            padding: 10px 15px;
+    
+            &--active {
+                @include text-style(
+                    $size: calc(var(--font-size-medium) - .2rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    
+        &__provider {
+            img {
+                width: 60px;
+            }
+    
+            p {
+                @include text-style($size: calc(var(--font-size-medium) - .1rem));
+            }
+        }   
+    }
+}
+
+@media (min-width: 1024px) {
+    .watch{
+        
+        gap: 80px;
+    
+        &__container {
+            gap: 40px;
+        }
+    
+        &__tab {
+            gap: 40px;
+        }
+    
+        &__tab-option {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .2rem),
+                $color: rgba(255, 255, 255, .3)
+            );
+    
+            padding: 12px 20px;
+    
+            &--active {
+                @include text-style(
+                    $size: calc(var(--font-size-medium) + .2rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    
+        &__provider {
+    
+            gap: 40px;
+    
+            img {
+                width: 80px;
+            }
+    
+            p {
+                @include text-style($size: calc(var(--font-size-medium)));
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .watch{
+
+        gap: 60px;
+    
+        &__container {
+            gap: 40px;
+        }
+    
+        &__tab {
+            gap: 20px;
+        }
+    
+        &__tab-option {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .3)
+            );
+    
+            padding: 8px 18px;
+            margin-bottom: 10px;
+    
+            &--active {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + .2rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    
+        &__provider {
+            gap: 10px;
+            padding: 15px 25px;
+    
+            img {
+                width: 50px;
+            }
+    
+            p {
+                @include text-style($size: calc(var(--font-size-regular) + .2rem));
+                font-weight: 300;
+            }
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .watch{
+        &__container {
+            gap: 20px;
+        }
+    
+        &__tab {
+            gap: 20px;
+        }
+    
+        &__tab-option {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + 0rem),
+                $color: rgba(255, 255, 255, .3)
+            );
+            padding: 8px 18px;
+            margin-bottom: 10px;
+    
+            &--active {
+                @include text-style(
+                    $size: calc(var(--font-size-regular) + 0rem),
+                    $color: rgb(75, 201, 230)
+                );
+            }
+        }
+    
+        &__provider {
+            gap: 20px;
+            padding: 15px 20px;
+            width: 60%;
+    
+            img {
+                width: 50px;
+            }
+    
+            p {
+                @include text-style($size: calc(var(--font-size-regular)));
+    
+            }
+        }
+    }
+}

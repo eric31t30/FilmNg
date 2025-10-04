@@ -1,0 +1,147 @@
+<section class="info">
+    <h2 class="info__title info-title">Detalles</h2>
+
+    <div class="info__container">
+
+        <div class="info__details">
+            <div class="info__sub-title">
+                <mat-icon class="info__icon">date_range</mat-icon>
+                <h3>Información General</h3>
+            </div>
+
+            <div class="info__details-text">
+                <div class="info__separator">
+                    <p>Fecha de lanzamiento:</p> <p class="info__side-info">{{ media.releaseYear | date:'mediumDate' }}</p>
+                </div>
+                @if(mediaType == 'movie') {
+                    <div class="info__separator">
+                        <p>Duración: </p><p class="info__side-info">{{ media.runtime | runtimeFormat }}</p>
+                    </div>
+                }@else{
+                    <div class="info__separator">
+                        <p>Estado: </p><p class="info__side-info">{{ media.status }}</p>
+                    </div>
+                }
+                <div class="info__separator">
+                    <p>Idioma original: </p><p class="info__side-info">{{ originalLanguage }}</p>
+                </div>
+                @if (media.homepage) {
+                    <div class="info__separator">
+                        <P>Sitio web:</P>
+                        <a class="info__side-info info__url-page"
+                        href="{{ media.homepage }}" target="_blank"
+                        rel="noopener noreferrer">{{ media.title}}</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if(mediaType == 'movie') {
+            <div class="info__details-finances">
+                <div class="info__sub-title">
+                    <mat-icon class="info__icon">attach_money</mat-icon>
+                    <h3>Información financiera</h3>
+                </div>
+
+               <div class="info__details-text">
+                   @if(media.budget){
+                      <div class="info__separator">
+                          <p>Presupuesto:</p><p>{{ media.budget | currency:'USD':'symbol':'1.0-0' }}</p>
+                      </div>
+                    } @else {
+                      <div class="info__separator">
+                          <p>Presupuesto:</p><p>No hay datos</p>
+                      </div>
+                    }
+                    @if(media.revenue){
+                        <div class="info__separator">
+                           <p>Recaudación</p><p>{{ media.revenue | currency:'USD':'symbol':'1.0-0' }}</p>
+                        </div>
+                    } @else {
+                        <div class="info__separator">
+                            <p>Recaudación</p><p>No hay datos</p>
+                        </div>
+                    }
+               </div>
+            </div>
+        }@else if( mediaType == 'tv') {
+            <div class="info__details-show">
+                <div class="info__sub-title">
+                    <mat-icon class="info__icon">tv</mat-icon>
+                    <h3>Sobre el show</h3>
+                </div>
+            
+               <div class="info__details-text">
+                    <div class="info__separator">
+                        <p>Numero de temporadas:</p> <p class="info__side-info">{{ media.number_of_seasons }}</p>
+                    </div>
+                    <div class="info__separator">
+                        <p>Numero de episodios:</p> <p class="info__side-info">{{ media.number_of_episodes }}</p>
+                    </div>
+                    <div class="info__separator">
+                        <p>Tipo:</p> <p class="info__side-info">{{ getShowType(media.showType) }}</p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="info__details-rating">
+            <div class="info__sub-title">
+                <mat-icon class="info__icon">auto_awesome</mat-icon>
+                <h3>Calificación</h3>
+            </div>
+
+            <div class="info__details-text">
+                @if (media.vote_average) {
+
+                    <div class="info__rating-container">
+                        
+                        <div class="info__rate-container">
+                            <p class="info__rating-rate">{{ media.vote_average.toFixed(1) }}</p>
+                            <div class="info__stars">
+                                @for (star of stars; track $index) {
+                                    <mat-icon class="info__star">star_border</mat-icon>
+                                }  
+                            </div>
+                        </div>
+
+                        <div class="info__votes-container">
+                            <p class="info__votes">{{ media.vote_count }}</p>
+                            <p class="info__votes-text">votos</p>
+                        </div>
+                            
+                    </div>
+
+                    <div class="info__rating-bar">
+                        <span [ngStyle]="{'width': media.vote_average * 10 + '%'}"></span>
+                    </div>
+                }@else {
+                    <p>Sin calificación</p>
+                }
+            </div>
+
+        </div>
+
+        <div class="info__details-production">
+            <div class="info__sub-title">
+                <mat-icon class="info__icon">business</mat-icon>
+                <h3>Productoras</h3>
+            </div>
+
+            <div class="info__details-text">
+                @if(media?.production_companies){
+                    @for (company of media.production_companies.slice(0, 3); track $index) {
+                        <p class="info__production-company">
+                            <mat-icon class="info__company-icon">apartment</mat-icon>
+                            {{ company.name }}
+                        </p>
+                    }
+                }@else {
+                    <p>No hay información disponible.</p>
+                }
+            </div>
+
+        </div>
+
+    </div>
+</section>
