@@ -23,7 +23,10 @@ export class PaginatedList{
   @Output() pageChange = new EventEmitter<number>();
 
   getTitle(item: any): string {
-    return this.type === 'movie' ? item.title : item.name;
+    if (!item) return '';
+    return this.type === 'movie'
+      ? item.title || item.name || ''
+      : item.name || item.title || '';
   }
 
   changePage(page: number | string) {

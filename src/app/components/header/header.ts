@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, HostListener, inject, OnInit, Renderer2, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, OnInit, Renderer2, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
@@ -88,9 +88,6 @@ export class Header implements OnInit{
       distinctUntilChanged(),
       filter((value: any) => value.length > 2)
     )
-    .subscribe(value => {
-      console.log('Buscando:', value);
-    });
 
     this.tmdb.getGenresList('movie').subscribe((data:any) => {
       this.genres.set(data);
@@ -100,8 +97,10 @@ export class Header implements OnInit{
 
   onSearch(){
     const query = this.searchControl.value?.trim();
+    console.log(query);
+    
     if(query){
-      this.router.navigate(['/search'], { queryParams: { q: query } });
+      this.router.navigate(['/search/page/movie/1'], { queryParams: { q: query } });
       this.openNavBar = false;
       this.searchControl.setValue('')
     }
