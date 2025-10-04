@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, OnInit, Renderer2, signal } from '@angular/core';
+import { Component, computed, ElementRef, HostListener, inject, OnInit, Renderer2, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
@@ -27,8 +27,10 @@ export class Header implements OnInit{
   openNavBar: boolean = false;
   genres = signal<any[]>([])
   
-  openGenres = false
-  openCategories = false
+  openGenres = false;
+  openCategories = false;
+  openTv = false;
+  openMovie = false;
 
   categories = [
     {
@@ -44,6 +46,24 @@ export class Header implements OnInit{
       category: 'En cines', endpoint: 'now_playing'
     }
   ]
+
+  category(type: 'movie' | 'tv') {
+    if(type == 'movie'){
+      return [
+        { category: 'Próximamente',     endpoint: 'upcoming' },
+        { category: 'Populares',        endpoint: 'popular' },
+        { category: 'Mejor valoradas',  endpoint: 'top_rated' },
+        { category: 'En cines',         endpoint: 'now_playing' }
+      ]
+    }else{
+      return [
+        { category: 'En emisión hoy',           endpoint: 'airing_today' },
+        { category: 'Actualmente en emisión',   endpoint: 'on_the_air' },
+        { category: 'Populares',                endpoint: 'popular' },
+        { category: 'Mejor valoradas',          endpoint: 'top_rated' }
+      ]
+    }
+  };
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: Event) {
