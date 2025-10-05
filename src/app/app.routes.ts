@@ -1,11 +1,8 @@
 import { Routes } from '@angular/router';
 
-import { categorySearchResolver } from './core/resolvers/category-search-resolver';
 import { movieDetailsResolver } from './core/resolvers/movie-details-resolver';
 import { searchResultResolver } from './core/resolvers/search-result-resolver';
-import { genreSearchResolver } from './core/resolvers/genre-search-resolver';
 import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
-import { discoverSearchResolver } from './core/resolvers/discover-search-resolver';
 import { galleryResolver } from './core/resolvers/gallery-resolver';
 import { tvShowDetailsResolver } from './core/resolvers/tv-show-details-resolver';
 import { discoverMoviesResolver } from './core/resolvers/discover-movie-search-resolver';
@@ -55,11 +52,6 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-      path: 'search',
-      redirectTo: 'search/page/1',
-      pathMatch: 'full'
-    },
-    {
         path: 'discover/movie',
         loadComponent: () => import('./pages/discover-search/discover-search').then(m => m.DiscoverSearch),
         resolve: { data: discoverMoviesResolver },
@@ -77,19 +69,4 @@ export const routes: Routes = [
         resolve: { actorData: actorSearchResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
-    {
-        path: 'movies/:category',
-        loadComponent: () => import('./pages/movies-category/movies-category').then(m => m.MoviesCategory),
-        resolve:{
-            movies: categorySearchResolver
-        },
-        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
-    },
-    {
-        path: 'genres/:genreId',
-        loadComponent: () => import('./pages/genre-search/genre-search').then(m => m.GenreSearch),
-        resolve: { genreData: genreSearchResolver },
-        runGuardsAndResolvers: 'paramsOrQueryParamsChange'
-    },
-
 ];
