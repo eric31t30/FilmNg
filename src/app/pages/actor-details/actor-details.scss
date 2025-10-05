@@ -203,7 +203,7 @@ $list-img-size: 70px;
         cursor: pointer;
     }
 
-    &__all-movies{
+    &__all-media{
 
         display: flex;
         flex-direction: column;
@@ -213,13 +213,13 @@ $list-img-size: 70px;
         margin-top: 20px;
     }
 
-    &__movie-year{
+    &__media-year{
         @include text-style(
             $size: calc(var(--font-size-medium) - .2rem),
         );
     }
 
-    &__movie-container{
+    &__media-container{
         @include flexbox(
             $justify: flex-start,
             $align: start,
@@ -234,7 +234,7 @@ $list-img-size: 70px;
         cursor: pointer;
     }
 
-    &__actor-movies-info{
+    &__actor-media-info{
         @include flexbox(
             $justify: flex-start,
             $align: start,
@@ -242,26 +242,13 @@ $list-img-size: 70px;
 
         width: 100%;
         gap: 20px;
-
-        h2{
-            @include text-style(
-                $size: calc(var(--font-size-medium) - .4rem)
-            );
-        }
-
-        p {
-            @include text-style(
-                $size: calc(var(--font-size-regular)),
-                $color: rgba(255, 255, 255, .5)
-            );
-        }
     }
 
-    &__movie-poster{
+    &__media-poster{
         width: $list-img-size;
     }
 
-    .actor__poster-placeholder {
+    &__poster-placeholder {
         @include flexbox(
             $justify: space-evenly
         );
@@ -286,7 +273,7 @@ $list-img-size: 70px;
         height: auto;
     }
 
-    &__movies-title{
+    &__media-title{
         @include flexbox(
             $justify: space-between,
             $align: start,
@@ -296,7 +283,22 @@ $list-img-size: 70px;
         width: 100%;
     }
 
-    &__movie-rating{
+    &__media-name{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .3rem)
+        );
+
+        transition: all .3s ease;
+    }
+
+    &__media-text {
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+            $color: rgba(255, 255, 255, .5)
+        );
+    }
+
+    &__media-rating{
         @include flexbox();
         @include text-style(
             $size: calc(var(--font-size-regular)),
@@ -312,9 +314,32 @@ $list-img-size: 70px;
         transition: all .2s ease;
     }
 
-    &__movie-container{
+    &__media-date{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+
+        gap: 10px;
+    }
+
+    &__media-type{
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+            $color: var(--primary-color) !important
+        );
+        padding: 4px 5px;
+        background-color: rgba(14, 237, 244, .06);
+        border-radius: 7px;
+    }
+
+    &__media-container{
         &:hover {
-        
+            
+            .actor__media-name{
+                color: var(--primary-color) !important;
+            }
+
             .actor__good {
                 box-shadow: 0px 0px 5px lime;
             }
@@ -329,7 +354,7 @@ $list-img-size: 70px;
         }
     }
 
-    &__add-movies{
+    &__add-media{
         @include flexbox(
             $align:start
         );
@@ -364,7 +389,7 @@ $list-img-size: 70px;
         }
     }
 
-    &__popular-movies {
+    &__popular-media {
         width: 100%;
         margin-top: 60px;
     }
@@ -508,48 +533,35 @@ $list-img-size: 70px;
             );
         }
 
-        &__all-movies {
+        &__all-media {
             gap: 50px;
         }
 
-        &__movie-year {
+        &__media-year {
             @include text-style(
                 $size: calc(var(--font-size-medium) - .2rem),
             );
         }
 
-        &__movie-container {
+        &__media-container {
             gap: 30px;
             padding: 10px 0px;
         }
 
-        &__actor-movies-info {
+        &__actor-media-info {
             gap: 20px;
-
-            h2 {
-                @include text-style(
-                    $size: calc(var(--font-size-medium) - .2rem)
-                );
-            }
-
-            p {
-                @include text-style(
-                    $size: calc(var(--font-size-regular)),
-                    $color: rgba(255, 255, 255, .5)
-                );
-            }
         }
 
-        &__movie-poster{
+        &__media-poster{
             width: $list-img-size;
         }
 
-        .actor__poster-placeholder {
+        &__poster-placeholder {
             width: $list-img-size;
             height: 150px;
         }
 
-        &__movies-title {
+        &__media-title {
             @include flexbox(
                 $justify: space-between,
                 $align: start,
@@ -558,7 +570,18 @@ $list-img-size: 70px;
             width: 100%;
         }
 
-        &__movie-rating {
+        &__media-name{
+            @include text-style($size: calc(var(--font-size-medium) - .1rem));
+        }
+
+        &__media-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .5)
+            );
+        }
+
+        &__media-rating {
             @include text-style(
                 $size: calc(var(--font-size-regular) + .1rem),
             );
@@ -568,7 +591,7 @@ $list-img-size: 70px;
             margin-left: 20px;
         }
 
-        &__add-movies {
+        &__add-media {
 
             button {
                 @include text-style(
@@ -589,7 +612,7 @@ $list-img-size: 70px;
             }
         }
 
-        &__popular-movies {
+        &__popular-media {
             margin-top: 100px;
         }
 
@@ -711,45 +734,31 @@ $list-img-size: 70px;
             );
         }
 
-        &__all-movies {
+        &__all-media {
             gap: 50px;
             margin-top: 0px;
         }
 
-        &__movie-year {
+        &__media-year {
             @include text-style(
                 $size: calc(var(--font-size-medium) + .2rem),
             );
         }
 
-        &__movie-container {
+        &__media-container {
             gap: 30px;
             padding: 10px 0px;
         }
 
-        &__actor-movies-info {
-
+        &__actor-media-info {
             gap: 30px;
-
-            h2 {
-                @include text-style(
-                    $size: calc(var(--font-size-medium) + .4rem)
-                );
-            }
-
-            p {
-                @include text-style(
-                    $size: calc(var(--font-size-regular) + .6rem),
-                    $color: rgba(255, 255, 255, .5)
-                );
-            }
         }
 
-        &__movie-poster{
+        &__media-poster{
             width: $list-img-size;
         }
 
-        .actor__poster-placeholder {
+        &__poster-placeholder {
             width: $list-img-size;
             height: 225px;
             padding: 0px 20px;
@@ -765,7 +774,7 @@ $list-img-size: 70px;
             width: 60%;
         }
 
-        &__movies-title {
+        &__media-title {
             @include flexbox(
                 $justify: space-between,
                 $align: start,
@@ -774,7 +783,18 @@ $list-img-size: 70px;
             width: 100%;
         }
 
-        &__movie-rating {
+        &__media-name {
+            @include text-style($size: calc(var(--font-size-medium) + .4rem));
+        }
+
+        &__media-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .6rem),
+                $color: rgba(255, 255, 255, .5)
+            );
+        }
+
+        &__media-rating {
             @include text-style(
                 $size: calc(var(--font-size-regular) + .4rem),
             );
@@ -783,7 +803,15 @@ $list-img-size: 70px;
             width: 80px;
         }
 
-        &__add-movies {
+        &__media-date{
+            gap: 20px;
+        }
+
+        &__media-type {
+            padding: 6px 10px;
+        }
+
+        &__add-media {
 
             button {
                 @include text-style(
@@ -937,45 +965,31 @@ $list-img-size: 70px;
             );
         }
 
-        &__all-movies {
+        &__all-media {
             gap: 30px;
             margin-top: 0px;
         }
 
-        &__movie-year {
+        &__media-year {
             @include text-style(
                 $size: calc(var(--font-size-regular) + .4rem),
             );
         }
 
-        &__movie-container {
+        &__media-container {
             gap: 30px;
             padding: 10px 0px;
         }
 
-        &__actor-movies-info {
-
+        &__actor-media-info {
             gap: 20px;
-
-            h2 {
-                @include text-style(
-                    $size: calc(var(--font-size-regular) + .4rem)
-                );
-            }
-
-            p {
-                @include text-style(
-                    $size: calc(var(--font-size-regular)),
-                    $color: rgba(255, 255, 255, .5)
-                );
-            }
         }
 
-        &__movie-poster {
+        &__media-poster {
             width: $list-img-size;
         }
 
-        .actor__poster-placeholder {
+        &__poster-placeholder {
             width: $list-img-size;
             height: 150px;
             padding: 0px 20px;
@@ -987,7 +1001,7 @@ $list-img-size: 70px;
             }
         }
 
-        &__movies-title {
+        &__media-title {
             @include flexbox(
                 $justify: space-between,
                 $align:center,
@@ -996,15 +1010,31 @@ $list-img-size: 70px;
             width: 100%;
         }
 
-        &__movie-rating {
-            @include text-style($size: calc(var(--font-size-regular)),
+        &__media-name {
+            @include text-style($size: calc(var(--font-size-medium) - .3rem));
+        }
+
+        &__media-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .5)
+            );
+        }
+
+        &__media-rating {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
             );
 
             padding: 8px 6px;
             width: 60px;
         }
 
-        &__add-movies {
+        &__media-type {
+            padding: 4px 9px;
+        }
+
+        &__add-media {
 
             button {
                 @include text-style(
@@ -1150,46 +1180,32 @@ $list-img-size: 70px;
             );
         }
 
-        &__all-movies {
+        &__all-media {
             gap: 30px;
             margin-top: 0px;
         }
 
-        &__movie-year {
+        &__media-year {
             @include text-style(
                 $size: calc(var(--font-size-regular) + .3rem),
             );
         }
 
-        &__movie-container {
+        &__media-container {
             gap: 30px;
             padding: 10px 0px;
             width: 70%;
         }
 
-        &__actor-movies-info {
-
+        &__actor-media-info {
             gap: 20px;
-
-            h2 {
-                @include text-style(
-                    $size: calc(var(--font-size-regular) + .2rem)
-                );
-            }
-
-            p {
-                @include text-style(
-                    $size: calc(var(--font-size-regular) - .1rem),
-                    $color: rgba(255, 255, 255, .5)
-                );
-            }
         }
 
-        &__movie-poster{
+        &__media-poster{
             width: $list-img-size;
         }
 
-        .actor__poster-placeholder {
+        &__poster-placeholder {
             width: $list-img-size;
             height: 120px;
             padding: 0px 20px;
@@ -1205,7 +1221,7 @@ $list-img-size: 70px;
             width: 80%;
         }
 
-        &__movies-title {
+        &__media-title {
             @include flexbox($justify: space-between,
                 $align: center,
                 $direction: row
@@ -1213,7 +1229,18 @@ $list-img-size: 70px;
             width: 100%;
         }
 
-        &__movie-rating {
+        &__media-name {
+            @include text-style($size: calc(var(--font-size-regular) + .3rem));
+        }
+
+        &__media-text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+                $color: rgba(255, 255, 255, .5)
+            );
+        }
+
+        &__media-rating {
             @include text-style(
                 $size: calc(var(--font-size-regular) - .1rem),
             );
@@ -1222,7 +1249,7 @@ $list-img-size: 70px;
             width: 60px;
         }
 
-        &__add-movies {
+        &__add-media {
 
             button {
                 @include text-style($size: calc(var(--font-size-regular)),
