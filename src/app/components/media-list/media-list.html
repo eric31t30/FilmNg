@@ -42,7 +42,12 @@
                                 @if (type === 'movie' && getItemRuntime(media)) {
                                     {{ getItemRuntime(media) | runtimeFormat }}
                                 } @else if (type === 'tv' && media.number_of_seasons) {
-                                    {{ media.number_of_seasons }} Temporadas
+                                    {{ media.number_of_seasons }} 
+                                    @if(media.number_of_seasons > 1){
+                                        Temporadas
+                                    }@else {
+                                        Temporada
+                                    }
                                 }
                             </ng-container>
                         </div>
