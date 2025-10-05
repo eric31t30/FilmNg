@@ -10,29 +10,44 @@
             </div>
 
             <div class="info__details-text">
-                <div class="info__separator">
-                    <p>Fecha de lanzamiento:</p> <p class="info__side-info">{{ media.releaseYear | date:'mediumDate' }}</p>
-                </div>
-                @if(mediaType == 'movie') {
+            
+                @if (media.releaseYear) {
                     <div class="info__separator">
-                        <p>Duración: </p><p class="info__side-info">{{ media.runtime | runtimeFormat }}</p>
-                    </div>
-                }@else{
-                    <div class="info__separator">
-                        <p>Estado: </p><p class="info__side-info">{{ media.status }}</p>
+                        <p>Fecha de lanzamiento:</p>
+                        <p class="info__side-info">
+                            {{ media.releaseYear | date: 'mediumDate' }}
+                        </p>
                     </div>
                 }
-                <div class="info__separator">
-                    <p>Idioma original: </p><p class="info__side-info">{{ originalLanguage }}</p>
-                </div>
+            
+                @if (mediaType === 'movie' && media.runtime) {
+                    <div class="info__separator">
+                        <p>Duración:</p>
+                        <p class="info__side-info">{{ media.runtime | runtimeFormat }}</p>
+                    </div>
+                } @else if (mediaType === 'tv' && media.status) {
+                    <div class="info__separator">
+                        <p>Estado:</p>
+                        <p class="info__side-info">{{ media.status }}</p>
+                    </div>
+                }
+            
+                @if (originalLanguage) {
+                    <div class="info__separator">
+                        <p>Idioma original:</p>
+                        <p class="info__side-info">{{ originalLanguage }}</p>
+                    </div>
+                }
+            
                 @if (media.homepage) {
                     <div class="info__separator">
-                        <P>Sitio web:</P>
-                        <a class="info__side-info info__url-page"
-                        href="{{ media.homepage }}" target="_blank"
-                        rel="noopener noreferrer">{{ media.title}}</a>
+                        <p>Sitio web:</p>
+                        <a class="info__side-info info__url-page" [href]="media.homepage" target="_blank" rel="noopener noreferrer">
+                            {{ media.title }}
+                        </a>
                     </div>
                 }
+            
             </div>
         </div>
 
@@ -73,13 +88,13 @@
             
                <div class="info__details-text">
                     <div class="info__separator">
-                        <p>Numero de temporadas:</p> <p class="info__side-info">{{ media.number_of_seasons }}</p>
+                        <p>Numero de temporadas:</p> <p class="info__side-info">{{ media.number_of_seasons || "Sin datos"}}</p>
                     </div>
                     <div class="info__separator">
-                        <p>Numero de episodios:</p> <p class="info__side-info">{{ media.number_of_episodes }}</p>
+                        <p>Numero de episodios:</p> <p class="info__side-info">{{ media.number_of_episodes || "Sin datos"}}</p>
                     </div>
                     <div class="info__separator">
-                        <p>Tipo:</p> <p class="info__side-info">{{ getShowType(media.showType) }}</p>
+                        <p>Tipo:</p> <p class="info__side-info">{{ getShowType(media.showType) || "Sin datos"}}</p>
                     </div>
                 </div>
             </div>

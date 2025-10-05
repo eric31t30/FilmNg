@@ -32,12 +32,19 @@
                     <div class="media-list__info">
                         <p class="media-list__title" [routerLink]="['/', type, media.id]">{{getItemTitle(media)}}</p>
                         <div class="media-list__date">
-                            {{ getItemDate(media) }}
-                            @if(getItemRuntime(media)){
-                                <ng-container>
-                                    • {{ getItemRuntime(media) | runtimeFormat }}
-                                </ng-container>
-                            }
+                            <ng-container>
+                                {{ getItemDate(media) }}
+                        
+                                @if ((type === 'movie' && getItemRuntime(media)) || (type === 'tv' && media.number_of_seasons)) {
+                                    <span class="separator">•</span>
+                                }
+                        
+                                @if (type === 'movie' && getItemRuntime(media)) {
+                                    {{ getItemRuntime(media) | runtimeFormat }}
+                                } @else if (type === 'tv' && media.number_of_seasons) {
+                                    {{ media.number_of_seasons }} Temporadas
+                                }
+                            </ng-container>
                         </div>
                         <p class="media-list__rating"><mat-icon class="media-list__icon">star</mat-icon> {{ media.vote_average.toFixed(1) }}</p>
                     </div>

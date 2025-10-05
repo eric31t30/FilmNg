@@ -9,38 +9,74 @@
 
                 <article class="media-detail__information">
                     
-                    <app-media-synopsis [media]="media()" [mediaDirector]="mediaDirector()" [mediaWriter]="mediaWriter()"></app-media-synopsis>
+                    <app-media-synopsis 
+                        [media]="media()" 
+                        [mediaDirector]="mediaDirector()" 
+                        [mediaWriter]="mediaWriter()">
+                    </app-media-synopsis>
                     
-                    <app-media-trailer [mediaTrailer]="mediaTrailer()"></app-media-trailer>
+                    <app-media-trailer 
+                        [mediaTrailer]="mediaTrailer()">
+                    </app-media-trailer>
 
                     @if (mediaType() == 'tv') {
-                        <app-media-seasons [media]="media()"></app-media-seasons>
+                        <app-media-seasons 
+                            [media]="media()">
+                        </app-media-seasons>
                     }
                     
                     @if (hasItems(mediaCast())) {
-                        <app-media-cast [media]="media()" [mediaCast]="mediaCast()"></app-media-cast>
+                        <app-media-cast 
+                            [media]="media()" 
+                            [mediaCast]="mediaCast()">
+                        </app-media-cast>
                     }  
                     @if (hasValidWatchProviders()) {
-                        <app-media-watch [mediaProviders]="watchProviders()" [tabOptions]="tabOptions" [tabType]="tabType"></app-media-watch>
+                        <app-media-watch 
+                            [mediaProviders]="watchProviders()" 
+                            [tabOptions]="tabOptions" 
+                            [tabType]="tabType">
+                        </app-media-watch>
                     }
                     
-                    <app-media-info [media]="media()" [mediaType]="mediaType()" [originalLanguage]="originalLanguage()" [stars]="stars()"></app-media-info>
+                    <app-media-info 
+                        [media]="media()" 
+                        [mediaType]="mediaType()" 
+                        [originalLanguage]="originalLanguage()" 
+                        [stars]="stars()">
+                    </app-media-info>
                     
                     @if(hasItems(posters()) && hasItems(backdrops())){
-                        <app-media-gallery [media]="media()" [posters]="posters()" [backdrops]="backdrops()"></app-media-gallery>
+                        <app-media-gallery 
+                            [media]="media()" 
+                            [posters]="posters()" 
+                            [backdrops]="backdrops()">
+                        </app-media-gallery>
                     }          
-
-                    @if (hasItems(similarMedia())) {
-                        <div class="media-detail__similar">
-                            <app-media-list category="Similares" [type]="mediaType()" [mediaList]="similarMedia() ?? []" [autoPlay]="false"></app-media-list>
-                        </div>
-                    }
-
-                    @if (hasItems(recommendedMedia())) {
-                        <div class="media-detail__recommendations">
-                            <app-media-list category="recomendaciones" [type]="mediaType()" [mediaList]="recommendedMedia() ?? []" [autoPlay]="false"></app-media-list>
-                        </div>
-                    }
+                    
+                    <div class="media-detail__related">
+                        @if (hasItems(similarMedia())) {
+                            <div class="media-detail__similar">
+                                <app-media-list
+                                    category="Similares"
+                                    [type]="mediaType()"
+                                    [mediaList]="similarMedia() ?? []"
+                                    [autoPlay]="false">
+                                </app-media-list>
+                            </div>
+                        }
+    
+                        @if (hasItems(recommendedMedia())) {
+                            <div class="media-detail__recommendations">
+                                <app-media-list
+                                    category="recomendaciones"
+                                    [type]="mediaType()"
+                                    [mediaList]="recommendedMedia() ?? []"
+                                    [autoPlay]="false">
+                                </app-media-list>
+                            </div>
+                        }
+                    </div>
 
                 </article>
             </div>

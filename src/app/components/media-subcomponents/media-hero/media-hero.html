@@ -49,9 +49,16 @@
                     </p>
                 }
                 <p class="hero__date">
-                    {{ media.releaseYear.split('-')[0] }}
-                    @if(media.runtime){
-                        • {{ media.runtime | runtimeFormat }}
+                    @if (media.releaseYear){
+                        {{ media.releaseYear.split('-')[0] }}
+                    }
+                    @if (media.releaseYear && (media.runtime || media.number_of_seasons)) {
+                        •
+                    }
+                    @if(media.runtime && media.type === 'movie') {
+                        {{ media.runtime | runtimeFormat }}
+                    }@else if(media.number_of_seasons && media.type === 'tv'){
+                        {{ media.number_of_seasons }} Temporadas
                     }
                 </p>
             </div>
