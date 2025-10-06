@@ -2,7 +2,7 @@
     <h2 class="seasons__title info-title">Temporadas</h2>
 
     <div class="seasons__container">
-        @for (season of mainSeasons().slice().reverse(); track season.season_number) {
+        @for (season of mainSeasons(); track season.season_number) {
             <div class="seasons__season" [routerLink]="['/gallery', media.type, 'season', season.season_number, media.id]">
                 <div class="seasons__poster-container">
                     @if(season.poster_path){
@@ -38,9 +38,8 @@
                         {{season.vote_average.toFixed(1)}}
                     </p>
 
-                    <p>
-                        <mat-icon class="seasons__arrow">arrow_forward</mat-icon>
-                    </p>
+ 
+                    <mat-icon class="seasons__arrow">arrow_forward</mat-icon>
               
                 </div>
             </div>

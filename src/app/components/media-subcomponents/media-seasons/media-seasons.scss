@@ -49,8 +49,8 @@
     } 
     
     &__poster-container{
-        width: 90px;
-        height: 120px;
+        flex: 0 0 90px;
+        height: 100%;
         overflow: hidden;
     }
 
@@ -77,14 +77,15 @@
 
     &__season-info{
         @include flexbox(
-            $justify: flex-start,
             $align: start
         );
 
         gap: 14px;
         width: auto;
+        height: 100%;
         padding: 10px 0px;
         padding-right: 10px;
+        flex: 1;
     }
 
     &__season-name{
@@ -144,7 +145,7 @@
         }
 
         &__poster-container {
-            width: 120px;
+            flex: 0 0 120px;
             height: 180px;
         }
 
@@ -174,7 +175,7 @@
         }
     
         &__poster-container {
-            width: 140px;
+            flex: 0 0 140px;
             height: 160px;
         }
 
@@ -231,13 +232,13 @@
                     opacity: 1;
                     color: rgba(14, 236, 244, .7);
                     border: 2px solid rgba(14, 236, 244, .8);
-                    right: 40px;
+                    right: 30px;
                 }
             }
         }
     
         &__poster-container {
-            width: 80px;
+            flex: 0 0 80px;
             height: 120px;
         }
 
@@ -253,6 +254,7 @@
             gap: 10px;
             padding: 10px 0px;
             padding-right: 10px;
+            
         }
 
         &__season-name {
@@ -262,6 +264,7 @@
             );
 
             margin-bottom: 10px;
+            width: 80%;
         }
 
         &__season-release,
@@ -290,7 +293,7 @@
             position: absolute;
             opacity: 0;
             top: 50%;
-            right: 50px;
+            right: 40px;
             transform: translateY(-50%);
             border: 2px solid rgba(14, 236, 244, .0);
             border-radius: 50%;
@@ -307,7 +310,7 @@
         }
 
         &__poster-container {
-            width: 100px;
+            flex: 0 0 100px;
             height: 130px;
         }
 

@@ -18,7 +18,7 @@ export class MediaSeasons implements OnChanges{
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['media']?.currentValue) {
       const media = changes['media'].currentValue;
-      this.mainSeasons.set(media.seasons.filter((s: any) => s.season_number > 0));
+      this.mainSeasons.set(media.seasons.filter((s: any) => s.season_number > 0).slice().reverse());
     }
   }
 }
