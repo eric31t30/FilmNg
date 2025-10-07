@@ -11,6 +11,8 @@ import { ImagesModel } from '../../components/models/images-model/images-model';
 import { CastModel } from '../../components/models/cast-model/cast-model';
 import { SeasonModel } from '../../components/models/season-model/season-model';
 
+import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeholder-no-content';
+
 
 export interface Crew {
   id: number;
@@ -23,7 +25,7 @@ export interface Crew {
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [CommonModule, ImagesModel, CastModel, SeasonModel, MatIcon, RouterModule],
+  imports: [CommonModule, ImagesModel, CastModel, SeasonModel, MatIcon, RouterModule, PlaceholderNoContent],
   templateUrl: './gallery.html',
   styleUrl: './gallery.scss'
 })

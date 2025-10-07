@@ -126,9 +126,8 @@ export class MediaDetail implements OnInit{
     // Details
     const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
     this.media.set(adapted);
-    console.log(images);
-
-    console.log(this.media())
+    console.log(this.media().production_companies);
+    
     
     // Trailer
     let trailer = details.videos.results.filter((video: any) => 
@@ -207,10 +206,6 @@ export class MediaDetail implements OnInit{
       backdrops = images.backdrops;
     }
     this.backdrops.set(backdrops.slice(0, 9));
-
-    console.log(this.posters());
-    console.log(this.backdrops());
-    
     
     this.scroller.scrollToPosition([0, 0]);
 

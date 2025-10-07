@@ -15,7 +15,7 @@
           </a>
         </div>
 
-        <h1 class="gallery__title">{{ media()?.title }}</h1>
+        <h1 class="gallery__title">{{ media().title || media().name }}</h1>
     
       </div>
 
@@ -37,38 +37,50 @@
     <div class="gallery__content">
 
       @if(mode() === 'images'){
+        
+        @if(collection().posters){
+          <nav class="gallery__tabs">
+            @if(collection().posters){
+              <button 
+                class="gallery__tabs-button" 
+                [class.gallery__tabs-button--active]="selectedTab() === 'posters'"
+                (click)="changeTab('posters')"
+              >
+                Posters ({{ collection()?.posters.length }})
+              </button>
+            }
 
-        <nav class="gallery__tabs">
-          @if(collection().posters){
-            <button 
-              class="gallery__tabs-button" 
-              [class.gallery__tabs-button--active]="selectedTab() === 'posters'"
-              (click)="changeTab('posters')"
-            >
-              Posters ({{ collection()?.posters.length }})
-            </button>
+            @if(collection().backdrops){
+              <button 
+                class="gallery__tabs-button" 
+                [class.gallery__tabs-button--active]="selectedTab() === 'backdrops'"
+                (click)="changeTab('backdrops')"
+              >
+                Backdrops ({{ collection()?.backdrops.length }})
+              </button>
+            }
+          </nav>
+
+          @if(selectedTab() === 'posters') {
+            <app-images-model [images]="collection().posters" [type]="selectedTab()"></app-images-model>
+          }@else {
+            <app-images-model [images]="collection().backdrops" [type]="selectedTab()"></app-images-model>
           }
-
-          @if(collection().backdrops){
-            <button 
-              class="gallery__tabs-button" 
-              [class.gallery__tabs-button--active]="selectedTab() === 'backdrops'"
-              (click)="changeTab('backdrops')"
-            >
-              Backdrops ({{ collection()?.backdrops.length }})
-            </button>
-          }
-        </nav>
-
-        @if(selectedTab() === 'posters') {
-          <app-images-model [images]="collection().posters" [type]="selectedTab()"></app-images-model>
         }@else {
-          <app-images-model [images]="collection().backdrops" [type]="selectedTab()"></app-images-model>
+          <app-placeholder-no-content message="No se han encontrado imagenes"></app-placeholder-no-content>
         }
       }@else if(mode() === 'cast'){
-        <app-cast-model [castData]="cast()" [crewData]="crew()" [crewLength]="crewLength()"></app-cast-model>
+        @if(cast().length > 0){
+          <app-cast-model [castData]="cast()" [crewData]="crew()" [crewLength]="crewLength()"></app-cast-model>
+        }@else{
+          <app-placeholder-no-content message="No se han encontrado actores"></app-placeholder-no-content>
+        }
       }@else if (mode() === 'season'){
-        <app-season-model [media]="media()" [season]="season()"></app-season-model>
+        @if(season().episodes.length > 0){
+          <app-season-model [media]="media()" [season]="season()"></app-season-model>
+        }@else {
+          <app-placeholder-no-content message="No se han encontrado episodios"></app-placeholder-no-content>
+        }
       }
     </div>
     

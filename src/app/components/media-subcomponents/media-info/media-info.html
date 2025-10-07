@@ -183,7 +183,7 @@
             </div>
 
             <div class="info__details-text">
-                @if(media?.production_companies){
+                @if(media.production_companies.length > 0) {
                     @for (company of media.production_companies.slice(0, 3); track $index) {
                         <p class="info__production-company info__text">
                             <mat-icon class="info__company-icon">apartment</mat-icon>
