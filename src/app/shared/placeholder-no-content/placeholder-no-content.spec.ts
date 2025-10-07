@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MovieDetail } from './movie-detail';
+import { PlaceholderNoContent } from './placeholder-no-content';
 
-describe('MovieDetail', () => {
-  let component: MovieDetail;
-  let fixture: ComponentFixture<MovieDetail>;
+describe('PlaceholderNoContent', () => {
+  let component: PlaceholderNoContent;
+  let fixture: ComponentFixture<PlaceholderNoContent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MovieDetail]
+      imports: [PlaceholderNoContent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MovieDetail);
+    fixture = TestBed.createComponent(PlaceholderNoContent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

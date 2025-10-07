@@ -6,6 +6,7 @@ import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { MatIcon } from '@angular/material/icon';
 
 import { Placeholder } from '../../shared/placeholder/placeholder';
+import { mapGenre } from '../../shared/utils/mapGenre';
 
 @Component({
   selector: 'app-media-list',
@@ -32,5 +33,9 @@ export class MediaList {
     if (this.type === 'movie') return item.runtime;
     if (this.type === 'tv') return item.episode_run_time?.[0] || null;
     return null;
+  }
+
+  getMappedGenre(genre: string){
+    return mapGenre(genre);
   }
 }

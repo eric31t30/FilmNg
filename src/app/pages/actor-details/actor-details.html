@@ -28,12 +28,14 @@
                         </div>
                         <div class="actor__name-container">
                             <h1 class="actor__name">{{actor().name}}</h1>
-                            <span class="actor__age">
-                                {{actorAge}} años
-                                @if(actor().deathday){
-                                    (fallecido)
-                                }
-                            </span>
+                            @if(actorAge){
+                                <span class="actor__age">
+                                    {{actorAge}} años
+                                    @if(actor().deathday){
+                                        (fallecid&#64;)
+                                    }
+                                </span>
+                            }
                             @if (actorSocial().length > 0) {
                                 <div class="actor__social-media">
                                     @for (item of actorSocial(); track $index) {
@@ -101,17 +103,17 @@
                         </p>
                     </div>
                     
-                    <section class="actor__all-movies">
+                    <section class="actor__all-media">
                         <h2 class="actor__subtitle">ultimas peliculas de {{actor().name}}</h2>
                         
-                        @for (group of groupedMovies().slice(0, count); track $index) {
-                            <h2 class="actor__movie-year" >{{group.year}}</h2>
+                        @for (group of groupedMedia().slice(0, count); track $index) {
+                            <h2 class="actor__media-year" >{{group.year}}</h2>
                             
-                            @for (item of group.films; track $index) {
-                                <div class="actor__movie-container" [routerLink]="['/movie', item.id]">
+                            @for (item of group.works; track $index) {
+                                <div class="actor__media-container" [routerLink]="['/', item.media_type, item.id]">
                                     @if (item.poster_path) {
                                         <img
-                                            class="actor__movie-poster"
+                                            class="actor__media-poster"
                                             [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path"
                                             [alt]="item.title || 'Póster de la película'"
                                         />
@@ -123,29 +125,35 @@
                                         </div>
                                       
                                     }
-                                    <div class="actor__actor-movies-info">
-                                        <div class="actor__movies-title">
-                                            <h2>{{item.title}}</h2>
+                                    <div class="actor__actor-media-info">
+                                        <div class="actor__media-title">
+                                            <h2 class="actor__media-name">{{item.media_type == 'movie' ? item.title : item.name}}</h2>
                                             <span
-                                                class="actor__movie-rating"
+                                                class="actor__media-rating"
                                                 [ngClass]="'actor__' + rateClass(item.vote_average)">
                                                 {{item.vote_average.toFixed(1)}}
                                             </span>
                                         </div>
-                                        <p>{{item.release_date | date:'yyyy'}}</p>
-                                        <p>como: 
-                                        @if(item.character == "Self"){
-                                            El mismo
-                                        }@else{
-                                            {{item.character}}
-                                        }
+                                        <div class="actor__media-date">
+                                            <p class="actor__media-type actor__media-text">{{item.media_type == 'movie' ? 'Pelicula' : 'Serie'}}</p>
+                                            <p class="actor__media-text">{{(item.media_type == 'movie' ? item.release_date : item.first_air_date) | date:'yyyy'}}</p>
+                                        </div>
+                                        <p class="actor__media-text"> 
+                                            como: 
+                                            @if(item.character == "Self" || item.character == "self"){
+                                                El mismo
+                                            }@else if(item.character.length <= 0){
+                                                Desconocido
+                                            }@else{
+                                                {{item.character}}
+                                            }
                                         </p>
                                     </div>
                                 </div>
                             }
                         }
-                        @if (count <= groupedMovies().length - 1) {
-                            <div class="actor__add-movies">
+                        @if (count <= groupedMedia().length - 1) {
+                            <div class="actor__add-media">
                                 <button (click)="count += 2">Ver mas <mat-icon>arrow_downward</mat-icon></button>
                             </div>
                         }
@@ -154,8 +162,12 @@
 
             </div>
 
-            <section class="actor__popular-movies">
-                <app-media-list [category]="'Lo más visto de ' + actor()?.name + ' en este momento ' "  [mediaList]="actorMovies()"></app-media-list>
+            <section class="actor__popular-media">
+                <app-media-list 
+                    type="movie"
+                    [category]="'Lo más visto de ' + actor()?.name + ' en este momento ' "  
+                    [mediaList]="actorMedia()">
+                </app-media-list>
             </section>
 
         </div>

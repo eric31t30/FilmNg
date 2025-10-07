@@ -17,7 +17,7 @@
                     [routerLink]="['/discover/', media.type]"  
                     [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
                 >
-                {{ getGenre(genre.name) }}
+                {{ getMappedGenre(genre.name) }}
                 </li>
             }
         </ul>

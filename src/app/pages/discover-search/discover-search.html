@@ -103,10 +103,10 @@
                       <div class="discover__option discover__filter-value discover__genre-option discover__option--selected"
                         (click)="setGenres(item.id)"
                       >
-                      {{ getGenre(item.name) }}
+                      {{ getMappedGenre(item.name) }}
                       </div>
                     }@else{
-                      <div class="discover__option discover__filter-value discover__genre-option" (click)="setGenres(item.id)">{{ getGenre(item.name) }}</div>
+                      <div class="discover__option discover__filter-value discover__genre-option" (click)="setGenres(item.id)">{{ getMappedGenre(item.name) }}</div>
                     }
                   }
                 </div>

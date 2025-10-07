@@ -1,19 +1,29 @@
-<div class="images-grid" [ngClass]="'images-grid--' + type">
-  @for (item of images; track $index) {
-    <div class="images-grid__item-container">
-      <a  
-        [href]="'https://image.tmdb.org/t/p/original' + item.file_path" 
-        target="_blank" 
-        rel="noopener noreferrer"
-      >
-        <img
-          class="images-grid__item"
-          [ngClass]="'images-grid__item--' + type"
-          [src]="'https://image.tmdb.org/t/p/w1280' + item.file_path"
-          [alt]="type"
-          loading="lazy"
-        />
-      </a>
+<section class="images-grid">
+  <div class="images-grid__container" [ngClass]="'images-grid--' + type">
+    @for (item of images.slice(0, count); track $index) {
+      <div class="images-grid__item-container">
+        <a
+          [href]="'https://image.tmdb.org/t/p/original' + item.file_path"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            class="images-grid__item"
+            [ngClass]="'images-grid__item--' + type"
+            [src]="'https://image.tmdb.org/t/p/' + imageSize + item.file_path"
+            [alt]="type"
+            loading="lazy"
+          />
+        </a>
+      </div>
+    }
+  </div>
+
+  @if(images.length > count) {
+    <div class="images-grid__more">
+      <button class="images-grid__more-episodes" (click)="showMoreEpisodes()">
+        Mostrar mas <mat-icon class="images-grid__icon-more">unfold_more</mat-icon>
+      </button>
     </div>
   }
-</div>
+</section>

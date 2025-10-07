@@ -20,15 +20,15 @@ export class ActorDetails implements OnInit{
   route = inject(ActivatedRoute)
 
   actor = signal<any | null>(null);
-  actorMovies = signal<any | null>(null);
+  actorMedia = signal<any | null>(null);
   actorSocial = signal<any | null>(null);
   
   showAllBiography = false;
   actorAge: number|null = 0;
 
-  allMovies = signal<any | null>(null);
-  count:number = 1;
-  groupedMovies = signal<{ year: string; films: any[] }[]>([]);
+  allMedia = signal<any | null>(null);
+  count:number = 2;
+  groupedMedia = signal<{ year: string; works: any[] }[]>([]);
 
   loading = signal(true);
 
@@ -37,12 +37,12 @@ export class ActorDetails implements OnInit{
 
     this.loading.set(true);
 
-    this.actor.set(this.route.snapshot.data['actorData']);
+    this.actor.set(this.route.snapshot.data['actorData']);  
 
     this.route.data.subscribe((data:any) => {
 
       const actorInfo = data['actorData'].actor
-      const actorFilms = data['actorData'].movies
+      const actorWorks = data['actorData'].topMedia
       const actorSocialMedia = [
         data['actorData'].social.facebook_id ? { 
           socialWeb: 'https://facebook.com/' + data['actorData'].social.facebook_id, 
@@ -61,10 +61,10 @@ export class ActorDetails implements OnInit{
       setTimeout(() => {
         this.actor.set(actorInfo);
         this.actorSocial.set(actorSocialMedia)
-        this.actorMovies.set(actorFilms);
-        this.allMovies.set(data['actorData'].cast)    
+        this.actorMedia.set(actorWorks);
         
-        this.groupedMovies.set(this.groupMoviesByYear(this.allMovies()));
+        this.allMedia.set(data['actorData'].multi)    
+        this.groupedMedia.set(this.groupMediaByYear(this.allMedia()));
         
         this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
 
@@ -73,10 +73,6 @@ export class ActorDetails implements OnInit{
     });
     
   } 
-
-  showAllMovies(quantity: number){
-    return this.allMovies().slice(0, quantity)
-  }
 
   get cutBiography(): string {
     const bio = this.actor()?.biography || '';
@@ -124,22 +120,26 @@ export class ActorDetails implements OnInit{
     return 'good';
   }
 
-  private groupMoviesByYear(movies: any[]): { year: string; films: any[] }[] {
+  private groupMediaByYear(credits: any[]): { year: string; works: any[] }[] {
     const grouped: { [key: string]: any[] } = {};
 
-    movies.forEach(movie => {
-      const year = movie.release_date
-        ? new Date(movie.release_date).getFullYear().toString()
-        : 'Sin fecha';
+    credits.forEach(item => {
+      const date = item.release_date || item.first_air_date;
+      const year = date ? new Date(date).getFullYear().toString() : 'Sin fecha';
+
       if (!grouped[year]) grouped[year] = [];
-      grouped[year].push(movie);
+      grouped[year].push(item);
     });
 
     return Object.keys(grouped)
-    .sort((a, b) => Number(b) - Number(a))
-    .map(year => ({
+      .sort((a, b) => Number(b) - Number(a))
+      .map(year => ({
       year,
-      films: grouped[year]
+      works: grouped[year].sort((a, b) => {
+        const dateA = new Date(a.release_date || a.first_air_date).getTime();
+        const dateB = new Date(b.release_date || b.first_air_date).getTime();
+        return dateB - dateA;
+      })
     }));
   }
 

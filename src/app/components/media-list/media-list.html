@@ -32,12 +32,24 @@
                     <div class="media-list__info">
                         <p class="media-list__title" [routerLink]="['/', type, media.id]">{{getItemTitle(media)}}</p>
                         <div class="media-list__date">
-                            {{ getItemDate(media) }}
-                            @if(getItemRuntime(media)){
-                                <ng-container>
-                                    • {{ getItemRuntime(media) | runtimeFormat }}
-                                </ng-container>
-                            }
+                            <ng-container>
+                                {{ getItemDate(media) }}
+                        
+                                @if ((type === 'movie' && getItemRuntime(media)) || (type === 'tv' && media.number_of_seasons)) {
+                                    <span class="separator">•</span>
+                                }
+                        
+                                @if (type === 'movie' && getItemRuntime(media)) {
+                                    {{ getItemRuntime(media) | runtimeFormat }}
+                                } @else if (type === 'tv' && media.number_of_seasons) {
+                                    {{ media.number_of_seasons }} 
+                                    @if(media.number_of_seasons > 1){
+                                        Temporadas
+                                    }@else {
+                                        Temporada
+                                    }
+                                }
+                            </ng-container>
                         </div>
                         <p class="media-list__rating"><mat-icon class="media-list__icon">star</mat-icon> {{ media.vote_average.toFixed(1) }}</p>
                     </div>
@@ -47,7 +59,7 @@
                         <div class="media-list__genres">
                             @for (genre of media.genres.slice(0, 2); track genre.id){
                                 <span class="media-list__genre">
-                                    {{ genre.name }}
+                                    {{ getMappedGenre(genre.name) }}
                                     @if($index === 0 && media.genres.length > 1){
                                         <ng-container > • </ng-container>
                                     }

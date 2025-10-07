@@ -2,8 +2,11 @@
     @if (media.backdrop_path) {
         <div class="hero__banner-container">
 
-            <img class="hero__banner" [src]="'https://image.tmdb.org/t/p/original' + media.backdrop_path"
-                [alt]="media.title || 'Póster de la película'" />
+            <img 
+                class="hero__banner" 
+                [src]="'https://image.tmdb.org/t/p/original' + media.backdrop_path"
+                [alt]="media.title || 'Póster de la película'" 
+            />
             <div class="hero__gradient" [ngClass]="{'less-gradient': isHovered}"></div>
         </div>
     }@else {
@@ -18,7 +21,7 @@
             @if (media.poster_path) {
                 <img 
                 class="hero__poster" 
-                [src]="'https://image.tmdb.org/t/p/original' + media.poster_path"
+                [src]="'https://image.tmdb.org/t/p/w780' + media.poster_path"
                 [alt]="media.title || 'Póster de la película'" 
                 />
             } @else {
@@ -49,9 +52,16 @@
                     </p>
                 }
                 <p class="hero__date">
-                    {{ media.releaseYear.split('-')[0] }}
-                    @if(media.runtime){
-                        • {{ media.runtime | runtimeFormat }}
+                    @if (media.releaseYear){
+                        {{ media.releaseYear.split('-')[0] }}
+                    }
+                    @if (media.releaseYear && (media.runtime || media.number_of_seasons)) {
+                        •
+                    }
+                    @if(media.runtime && media.type === 'movie') {
+                        {{ media.runtime | runtimeFormat }}
+                    }@else if(media.number_of_seasons && media.type === 'tv'){
+                        {{ media.number_of_seasons }} Temporadas
                     }
                 </p>
             </div>
@@ -64,7 +74,7 @@
                                 [routerLink]="['/discover/', media.type]"
                                 [queryParams]="{ page: 1, genres: 'true', with_genres: genre.id}"
                             >
-                                {{ getGenre(genre.name) }}
+                                {{ getMappedGenre(genre.name) }}
                             </li>
                         }
                     </ul>

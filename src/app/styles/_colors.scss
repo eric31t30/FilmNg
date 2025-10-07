@@ -1,14 +1,14 @@
 :root{
-    --color-background: #060d17;
+    --color-background: rgb(6, 13, 23);
     
-    --color-text: #ffffff;
-    --light-color: #ffffff;
-    --bg-contrast: #0a1627;
+    --color-text: rgb(255, 255, 255);
+    --light-color: rgb(255, 255, 255);
+    --bg-contrast: rgb(10, 22, 39);
 
 
-    --primary-color: #0eedf4;
+    --primary-color: rgb(14, 237, 244);
     --primary-color-rgb: 14 237 244;
-    --secondary-color: #3c42b9;
+    --secondary-color: rgb(60, 66, 185);
 
     --primary-gradient: linear-gradient(to right, var(--primary-color) 0%, var(--secondary-color) 100%);
     --secondary-gradient: linear-gradient(to right, #D02626 0%, #200B0B 100%);

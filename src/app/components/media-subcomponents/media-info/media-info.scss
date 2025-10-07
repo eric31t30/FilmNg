@@ -18,10 +18,6 @@
         gap: 30px;
         width: 100%;
         align-items: stretch;
-
-        p {
-            @include text-style($size: calc(var(--font-size-regular) + .1rem));
-        }
     }
 
     &__details,
@@ -29,13 +25,12 @@
     &__details-rating,
     &__details-production,
     &__details-show {
-        width: 100%;
-
         @include flexbox(
             $justify: space-evenly,
             $align: start
         );
 
+        width: 100%;
         min-height: 250px;
         height: 100%;
         border: 1px solid rgba(255, 255, 255, .2);
@@ -85,6 +80,21 @@
         height: 100%;
     }
 
+    &__details-text--general{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+        justify-items: start;
+
+        gap: 10px;
+        width: 100%;
+        height: 100%;
+
+        .info__text {
+            color: rgba(255, 255, 255, .8) !important;
+        }
+    }
+
     &__sub-title {
         @include flexbox(
             $align: start,
@@ -98,10 +108,22 @@
         }
     }
 
-
     &__icon {
 
         @include icon-size($size: calc(var(--font-size-regular) + .7rem));
+    }
+
+    &__text {
+        @include text-style($size: calc(var(--font-size-regular)));
+        font-weight: 300;
+    }
+
+    &__response {
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .1rem)
+        );
+
+        font-weight: 400;
     }
 
     &__details {
@@ -112,34 +134,81 @@
 
     &__url-page {
         @include text-style(
-            $size: calc(var(--font-size-regular) + .1rem),
+            $size: calc(var(--font-size-regular)),
             $color: rgb(75, 201, 230)
         );
+
+        font-weight: 300;
     }
 
     &__separator {
         @include flexbox(
             $justify: space-between,
             $align: start,
-            $direction: row
         );
 
-        width: 100%;
-        gap: 10px;
+        gap: 7px;
+
+        border-radius: 5px;
+        padding: 5px;
 
         p {
             text-align: start;
         }
     }
 
-    &__side-info {
-        text-align: end !important;
-    }
-
     &__details-finances {
         mat-icon {
             color: rgb(30, 213, 67);
         }
+
+        .info__text {
+            color: rgba(255, 255, 255, .8) !important;
+        }
+    }
+
+    &__details-text--finances{
+        @include flexbox(
+            $direction: row
+        );
+
+        gap: 10px;
+    }
+
+    &__break{
+        height: 100%;
+        width: 2px;
+        background-color: rgba(255, 255, 255, .2);
+    }
+
+    &__earns{
+        @include flexbox();
+
+        width: 100%;
+        height: 60%;
+    }
+    &__text--earn{
+        @include flexbox(
+            $justify: flex-start,
+            $direction: row
+        );
+
+        gap: 10px;
+    }
+
+    &__icon--earn{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .4rem),
+            $color: rgb(30, 213, 67)
+        );
+    }
+
+    &__positive-earns{
+        color: rgb(30, 213, 67) !important;
+    }
+
+    &__negative-earns{
+        color: rgb(255, 0, 0) !important;
     }
 
     &__details-show {
@@ -261,6 +330,19 @@
     }
 }
 
+
+// &__separator {
+//     @include flexbox($justify: space-between,
+//         $align: start,
+//         $direction: row);
+
+//     width: 100%;
+//     gap: 10px;
+
+//     p {
+//         text-align: start;
+//     }
+// }
 @media (min-width: 700px) {
     .info{
         
@@ -268,10 +350,6 @@
 
         &__container {
             gap: 50px;
-            
-            p {
-                @include text-style($size: calc(var(--font-size-regular) + .1rem));
-            }
         }
 
         &__details,
@@ -280,8 +358,8 @@
         &__details-production,
         &__details-show {
             min-height: 320px;
-            padding: 40px 40px;
-            gap: 20px;
+            padding: 40px 30px;
+            gap: 30px;
         }
         
         &__sub-title {
@@ -297,6 +375,10 @@
 
         &__details-text {
             gap: 10px;
+        }
+
+        &__text{
+            @include text-style($size: calc(var(--font-size-regular) + .1rem));
         }
 
         &__rating-rate {
@@ -319,9 +401,6 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: 50px;
-            p {
-                @include text-style($size: calc(var(--font-size-regular) + .8rem));
-            }
         }
 
         &__details,
@@ -332,7 +411,7 @@
             width: 100%;
             min-height: 400px;
             padding: 40px 60px;
-            gap: 20px;
+            gap: 30px;
         }
 
         &__sub-title {
@@ -352,6 +431,18 @@
 
         &__details-text {
             gap: 10px;
+        }
+
+        &__text {
+            @include text-style($size: calc(var(--font-size-regular) + .7rem));
+        }
+
+        &__response {
+            @include text-style($size: calc(var(--font-size-medium) + .1rem));
+        }
+
+        &__separator {
+            gap: 16px;
         }
 
         &__url-page {
@@ -415,10 +506,6 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 50px;
-        
-            p {
-                @include text-style($size: calc(var(--font-size-regular) + .1rem));
-            }
         }
         
         &__details,
@@ -446,10 +533,24 @@
         &__details-text {
             gap: 20px;
         }
+
+        &__text {
+            @include text-style($size: calc(var(--font-size-regular)));
+        }
+
+        &__response {
+            @include text-style($size: calc(var(--font-size-regular) + .1rem));
+        }
+
+        &__separator {
+            gap: 10px;
+        }
         
         &__url-page {
-            @include text-style($size: calc(var(--font-size-regular) + .1rem),
-                $color: rgb(75, 201, 230));
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .1rem),
+                $color: rgb(75, 201, 230)
+            );
         }
         
         &__rate-container {

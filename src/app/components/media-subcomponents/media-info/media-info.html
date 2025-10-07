@@ -9,30 +9,45 @@
                 <h3>Información General</h3>
             </div>
 
-            <div class="info__details-text">
-                <div class="info__separator">
-                    <p>Fecha de lanzamiento:</p> <p class="info__side-info">{{ media.releaseYear | date:'mediumDate' }}</p>
-                </div>
-                @if(mediaType == 'movie') {
+            <div class="info__details-text info__details-text--general">
+            
+                @if (media.releaseYear) {
                     <div class="info__separator">
-                        <p>Duración: </p><p class="info__side-info">{{ media.runtime | runtimeFormat }}</p>
-                    </div>
-                }@else{
-                    <div class="info__separator">
-                        <p>Estado: </p><p class="info__side-info">{{ media.status }}</p>
+                        <p class="info__text">Fecha de lanzamiento</p>
+                        <p class="info__response">
+                            {{ media.releaseYear | date: 'mediumDate' }}
+                        </p>
                     </div>
                 }
-                <div class="info__separator">
-                    <p>Idioma original: </p><p class="info__side-info">{{ originalLanguage }}</p>
-                </div>
+            
+                @if (mediaType === 'movie' && media.runtime) {
+                    <div class="info__separator">
+                        <p class="info__text">Duración</p>
+                        <p class="info__response">{{ media.runtime | runtimeFormat }}</p>
+                    </div>
+                } @else if (mediaType === 'tv' && media.status) {
+                    <div class="info__separator">
+                        <p class="info__text">Estado</p>
+                        <p class="info__response">{{ media.status }}</p>
+                    </div>
+                }
+            
+                @if (originalLanguage) {
+                    <div class="info__separator">
+                        <p class="info__text">Idioma original</p>
+                        <p class="info__response">{{ originalLanguage }}</p>
+                    </div>
+                }
+            
                 @if (media.homepage) {
                     <div class="info__separator">
-                        <P>Sitio web:</P>
-                        <a class="info__side-info info__url-page"
-                        href="{{ media.homepage }}" target="_blank"
-                        rel="noopener noreferrer">{{ media.title}}</a>
+                        <p class="info__text">Sitio web</p>
+                        <a class="info__response info__url-page" [href]="media.homepage" target="_blank" rel="noopener noreferrer">
+                            {{ media.title }}
+                        </a>
                     </div>
                 }
+            
             </div>
         </div>
 
@@ -43,25 +58,61 @@
                     <h3>Información financiera</h3>
                 </div>
 
-               <div class="info__details-text">
-                   @if(media.budget){
-                      <div class="info__separator">
-                          <p>Presupuesto:</p><p>{{ media.budget | currency:'USD':'symbol':'1.0-0' }}</p>
-                      </div>
-                    } @else {
-                      <div class="info__separator">
-                          <p>Presupuesto:</p><p>No hay datos</p>
-                      </div>
-                    }
-                    @if(media.revenue){
+               <div class="info__details-text info__details-text--finances">
+                   <div class="info__details-text">
+                       @if(media.budget){
+                          <div class="info__separator">
+                              <p class="info__text">Presupuesto</p>
+                              <p class="info__response">{{ media.budget | currency:'USD':'symbol':'1.0-0' }}</p>
+                          </div>
+                        } @else {
+                          <div class="info__separator">
+                              <p class="info__text">Presupuesto</p>
+                              <p class="info__text">No hay datos</p>
+                          </div>
+                        }
+                        @if(media.revenue){
+                            <div class="info__separator">
+                               <p class="info__text">Recaudación</p>
+                               <p class="info__response">{{ media.revenue | currency:'USD':'symbol':'1.0-0' }}</p>
+                            </div>
+                        } @else {
+                            <div class="info__separator">
+                                <p class="info__text">Recaudación</p>
+                                <p class="info__text">No hay datos</p>
+                            </div>
+                        }
+                   </div>
+                   <div class="info__break"></div>
+                   <div class="info__earns">
                         <div class="info__separator">
-                           <p>Recaudación</p><p>{{ media.revenue | currency:'USD':'symbol':'1.0-0' }}</p>
-                        </div>
-                    } @else {
-                        <div class="info__separator">
-                            <p>Recaudación</p><p>No hay datos</p>
-                        </div>
-                    }
+                           <p class="info__text info__text--earn">
+                                <mat-icon 
+                                    class="info__icon--earn" 
+                                    [ngClass]="{
+                                        'info__positive-earns': (media.revenue - media.budget) > 0,
+                                        'info__negative-earns': (media.revenue - media.budget) < 0
+                                    }"
+                                    >
+                                    trending_up
+                                </mat-icon>
+                                Ganancias
+                            </p>
+                            @if(media.revenue){
+                                <p  
+                                    class="info__response" 
+                                    [ngClass]="{
+                                        'info__positive-earns': (media.revenue - media.budget) > 0,
+                                        'info__negative-earns': (media.revenue - media.budget) < 0
+                                    }"
+                                >
+                                    {{ (media.revenue - media.budget) | currency:'USD':'symbol':'1.0-0' }}
+                                </p>
+                            }@else {
+                                <p class="info__text">No hay datos</p>
+                            }
+                       </div>
+                   </div>
                </div>
             </div>
         }@else if( mediaType == 'tv') {
@@ -71,15 +122,18 @@
                     <h3>Sobre el show</h3>
                 </div>
             
-               <div class="info__details-text">
+               <div class="info__details-text info__details-text--general">
                     <div class="info__separator">
-                        <p>Numero de temporadas:</p> <p class="info__side-info">{{ media.number_of_seasons }}</p>
+                        <p class="info__text">Numero de temporadas</p>
+                        <p class="info__response">{{ media.number_of_seasons || "Sin datos"}}</p>
                     </div>
                     <div class="info__separator">
-                        <p>Numero de episodios:</p> <p class="info__side-info">{{ media.number_of_episodes }}</p>
+                        <p class="info__text">Numero de episodios</p>
+                        <p class="info__response">{{ media.number_of_episodes || "Sin datos"}}</p>
                     </div>
                     <div class="info__separator">
-                        <p>Tipo:</p> <p class="info__side-info">{{ getShowType(media.showType) }}</p>
+                        <p class="info__text">Tipo</p>
+                        <p class="info__response">{{ getShowType(media.showType) || "Sin datos"}}</p>
                     </div>
                 </div>
             </div>
@@ -107,7 +161,7 @@
 
                         <div class="info__votes-container">
                             <p class="info__votes">{{ media.vote_count }}</p>
-                            <p class="info__votes-text">votos</p>
+                            <p class="info__votes-text info__text">votos</p>
                         </div>
                             
                     </div>
@@ -116,7 +170,7 @@
                         <span [ngStyle]="{'width': media.vote_average * 10 + '%'}"></span>
                     </div>
                 }@else {
-                    <p>Sin calificación</p>
+                    <p class="info__text">Sin calificación</p>
                 }
             </div>
 
@@ -129,15 +183,15 @@
             </div>
 
             <div class="info__details-text">
-                @if(media?.production_companies){
+                @if(media.production_companies.length > 0) {
                     @for (company of media.production_companies.slice(0, 3); track $index) {
-                        <p class="info__production-company">
+                        <p class="info__production-company info__text">
                             <mat-icon class="info__company-icon">apartment</mat-icon>
                             {{ company.name }}
                         </p>
                     }
                 }@else {
-                    <p>No hay información disponible.</p>
+                    <p class="info__text">No hay información disponible.</p>
                 }
             </div>
 
