@@ -1,9 +1,22 @@
+@use '../../../styles/typography' as *;
+@use '../../../styles/flexbox' as *;
+@use '../../../styles/icons' as *;
+@use '../../../styles/colors' as *;
+
 .images-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 1fr;
-    gap: 20px;
+
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    gap: 20px;
+
+    &__container{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 1fr;
+        width: 100%;
+        gap: 20px;
+    }
 
     &__item-container{
         width: 100%;
@@ -23,6 +36,43 @@
             transform: scale(1.05);
         }
     }
+
+    &__more{
+        @include flexbox();
+        
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    &__more-episodes{
+        @include flexbox(
+            $direction: row
+        );
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+            $color: rgba(255, 255, 255, .8)
+        );
+
+        padding: 5px 10px;
+        border: 2px solid var(--secondary-color);
+        border-radius: 5px;
+        background: transparent;
+        width: 50%;
+        cursor: pointer;
+        gap: 10px;
+        transition: all .3s ease;
+
+        &:hover {
+            background-color: var(--secondary-color);
+        }
+    }
+
+    &__icon-more{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .6rem),
+            $color: rgba(255, 255, 255, .8)
+        );
+    }
 }
 
 .images-grid--posters{
@@ -35,6 +85,28 @@
 }
 
 @media (min-width: 700px) {
+
+    .images-grid {
+
+        gap: 40px;
+        
+        &__more-episodes {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+
+            padding: 10px;
+        }
+
+        &__icon-more{
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .8rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+    }
+
     .images-grid--posters {
         grid-template-columns: repeat(3, 1fr);
         gap: 40px 60px;
@@ -47,6 +119,24 @@
 }
 
 @media (min-width: 1024px) {
+
+    .images-grid{
+        
+        &__more-episodes {
+            @include text-style(
+                $size: calc(var(--font-size-medium)),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+
+        &__icon-more {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) + .2rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+    }
+
     .images-grid--posters {
         grid-template-columns: repeat(3, 1fr);
         gap: 80px;
@@ -59,6 +149,35 @@
 }
 
 @media (min-width: 1280px) {
+
+    .images-grid{
+        
+        gap: 40px;
+
+        &__more{
+            @include flexbox(
+                $align: start
+            );
+        }
+
+        &__more-episodes {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        
+            padding: 7px 20px;
+            width: auto;
+        }
+        
+        &__icon-more {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .6rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+    }
+
     .images-grid--posters {
         grid-template-columns: repeat(5, 1fr);
         gap: 60px;
@@ -71,6 +190,28 @@
 }
 
 @media (min-width: 1920px) {
+
+    .images-grid{
+
+        gap: 40px;
+
+        &__more-episodes {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+                $color: rgba(255, 255, 255, .8)
+            );
+
+            padding: 7px 20px;
+        }
+
+        &__icon-more {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .8)
+            );
+        }
+    }
+
     .images-grid--posters {
         grid-template-columns: repeat(6, 1fr);
         gap: 80px;

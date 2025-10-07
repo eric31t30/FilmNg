@@ -30,7 +30,7 @@
     </div>
 
     <div class="season__episodes-container">
-        @for (episode of season.episodes; track episode.episode_number) {
+        @for (episode of season.episodes.slice(0, count); track episode.episode_number) {
             <div class="season__episode">
                 <div class="season__rate-container">
                     {{episode.vote_average.toFixed(1)}}
@@ -103,33 +103,44 @@
                 </div>
             </div>
         }
+
+        @if(season.episodes.length > count) {
+            <div class="season__more">
+                <button class="season__more-episodes" (click)="showMoreEpisodes()">
+                    Mostrar mas <mat-icon class="season__icon-more">unfold_more</mat-icon>
+                </button>
+            </div>
+        }
     </div>
     <div class="season__seasons">
         <h2 class="season__title">Temporadas</h2>
     
-        <swiper-container class="season__swiper" slides-per-view="auto" resistance-ratio="0">
+        <swiper-container 
+            class="season__swiper" 
+            slides-per-view="auto" resistance-ratio="0"
+        >
             @for (season of media.seasons; track season.name){
-            <swiper-slide class="season__slide" (click)="goToSeason(season.season_number, media.id)">
-    
-                <div class="season__slider-poster-container">
-                    @if(season.poster_path){
-                    <img class="season__slider-poster" [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
-                        [alt]="media.title" loading="lazy" />
-                    }@else {
-                    <app-placeholder type="poster" message="Póster no disponible" icon="/icons/sad.svg" />
-                    }
-                </div>
-    
-                <div class="season__slide-info">
-                    <p class="season__slide-name">
-                        {{season.name}}
-                    </p>
-                    <p class="season__slide-episodes">
-                        {{season.episode_count}} Episodios
-                    </p>
-    
-                </div>
-            </swiper-slide>
+                <swiper-slide class="season__slide" (click)="goToSeason(season.season_number, media.id)">
+                
+                    <div class="season__slider-poster-container">
+                        @if(season.poster_path){
+                        <img class="season__slider-poster" [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
+                            [alt]="media.title" loading="lazy" />
+                        }@else {
+                        <app-placeholder type="poster" message="Póster no disponible" icon="/icons/sad.svg" />
+                        }
+                    </div>
+                
+                    <div class="season__slide-info">
+                        <p class="season__slide-name">
+                            {{season.name}}
+                        </p>
+                        <p class="season__slide-episodes">
+                            {{season.episode_count}} Episodios
+                        </p>
+                    
+                    </div>
+                </swiper-slide>
             }
         </swiper-container>
     </div>
