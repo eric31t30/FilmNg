@@ -1,0 +1,23 @@
+<section class="skeleton">
+    <div class="skeleton__hero">
+        <div class="skeleton__text-container">
+            <div class="skeleton__image"></div>
+            <div class="skeleton__text"></div>
+            <div class="skeleton__text--large"></div>
+            <div class="skeleton__text--large"></div>
+        </div>
+    </div>
+
+    <div class="skeleton__slider-container">
+        @for (item of getRange(2); track $index) {
+        <div class="skeleton__slider">
+            <div class="skeleton__text--large"></div>
+            <div class="skeleton__slides">
+                @for (slide of getRange(8); track $index) {
+                <div class="skeleton__slide"></div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</section>

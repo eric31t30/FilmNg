@@ -8,13 +8,14 @@ import { MediaList } from '../../components/media-list/media-list';
 import { MovieShowcase } from '../../components/movie-showcase/movie-showcase';
 import { TopList } from '../../components/top-list/top-list';
 import { Recommendations } from '../../components/recommendations/recommendations';
-import { forkJoin } from 'rxjs';
+import { RootSkeleton } from '../../shared/root-skeleton/root-skeleton';
 
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MediaList, MovieShowcase, TopList, Recommendations],
+  imports: [CommonModule, Banner, MediaList, MovieShowcase, TopList, Recommendations, RootSkeleton],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
