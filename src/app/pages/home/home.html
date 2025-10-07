@@ -1,27 +1,5 @@
 @if (loading()) {
-    <div class="movie-loader">
-        <div class="movie-loader__hero">
-            <div class="movie-loader__text-container">
-                <div class="movie-loader__image"></div>
-                <div class="movie-loader__text"></div>
-                <div class="movie-loader__text--large"></div>
-                <div class="movie-loader__text--large"></div>
-            </div>
-        </div>
-
-        <div class="movie-loader__slider-container">
-            @for (item of getRange(2); track $index) {
-                <div class="movie-loader__slider">
-                    <div class="movie-loader__text--large"></div>
-                    <div class="movie-loader__slides">
-                        @for (slide of getRange(8); track $index) {
-                            <div class="movie-loader__slide"></div>
-                        }
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
+    <app-root-skeleton></app-root-skeleton>
 }@else {
 
     @if (pass()) {

@@ -10,8 +10,7 @@
 
 $loader-animation: loader .5s linear alternate infinite;
 
-.movie-loader {
-
+.skeleton {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -33,9 +32,7 @@ $loader-animation: loader .5s linear alternate infinite;
     }
 
     &__text-container {
-        @include flexbox(
-            $align: start
-        );
+        @include flexbox($align: start);
 
         width: 100%;
         gap: 10px;
@@ -62,9 +59,7 @@ $loader-animation: loader .5s linear alternate infinite;
     }
 
     &__slider {
-        @include flexbox(
-            $align: flex-start
-        );
+        @include flexbox($align: flex-start);
 
         width: 100%;
         gap: 20px;
@@ -72,10 +67,8 @@ $loader-animation: loader .5s linear alternate infinite;
     }
 
     &__slides {
-        @include flexbox(
-            $justify: space-between,
-            $direction: row
-        );
+        @include flexbox($justify: space-between,
+            $direction: row);
         width: 100%;
     }
 
@@ -87,6 +80,7 @@ $loader-animation: loader .5s linear alternate infinite;
         animation: $loader-animation;
 
         display: none;
+
         &:nth-child(-n+2) {
             display: flex;
         }
@@ -105,7 +99,7 @@ $loader-animation: loader .5s linear alternate infinite;
 }
 
 @media (min-width: 700px) {
-    .movie-loader {
+    .skeleton {
         gap: 40px;
         padding: 0px 40px;
         padding-bottom: 80px;
@@ -114,11 +108,11 @@ $loader-animation: loader .5s linear alternate infinite;
             height: 1000px;
             padding-bottom: 120px;
         }
-    
+
         &__text-container {
             gap: 20px;
         }
-    
+
         &__text,
         &__text--large {
             height: 30px;
@@ -138,7 +132,7 @@ $loader-animation: loader .5s linear alternate infinite;
 }
 
 @media (min-width: 1024px) {
-    .movie-loader {
+    .skeleton {
         gap: 40px;
         padding: 0px 40px;
         padding-bottom: 80px;
@@ -149,15 +143,13 @@ $loader-animation: loader .5s linear alternate infinite;
         }
 
         &__text-container {
-            @include flexbox(
-                $align: start
-            );
+            @include flexbox($align: start);
 
             width: 100%;
             gap: 40px;
         }
 
-        &__image{
+        &__image {
             width: 200px;
             height: 300px;
             background-color: rgb(4, 11, 21);
@@ -185,7 +177,7 @@ $loader-animation: loader .5s linear alternate infinite;
         }
 
         &__slide {
- 
+
             &:nth-child(-n+3) {
                 display: flex;
             }
@@ -194,7 +186,7 @@ $loader-animation: loader .5s linear alternate infinite;
 }
 
 @media (min-width: 1280px) {
-    .movie-loader {
+    .skeleton {
         padding: 0px 60px;
         padding-bottom: 80px;
 
@@ -215,7 +207,7 @@ $loader-animation: loader .5s linear alternate infinite;
         &__slider-container {
             gap: 100px;
         }
-        
+
         &__slider {
             gap: 40px;
         }
@@ -234,7 +226,7 @@ $loader-animation: loader .5s linear alternate infinite;
 }
 
 @media (min-width: 1920px) {
-    .movie-loader {
+    .skeleton {
         gap: 40px;
         padding: 0px 70px;
         padding-bottom: 80px;

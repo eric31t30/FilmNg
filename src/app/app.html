@@ -1,3 +1,9 @@
 <app-header></app-header>
-<router-outlet />
+<main class="app-content">
+    @if (firstLoad()) {
+        <app-root-skeleton></app-root-skeleton>
+    } @else {
+        <router-outlet />
+    }
+</main>
 <app-footer></app-footer>
