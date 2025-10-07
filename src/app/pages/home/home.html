@@ -27,32 +27,43 @@
     @if (pass()) {
         <app-banner #banner [moviesDataBanner]="moviesDataBanner()"></app-banner>
     }
-
+    
     <section class="movie-catalog">
+    
+        <app-media-list 
+            class="movie-catalog__padding" 
+            category="Tendencias de la Semana" 
+            [mediaList]="thisWeek()">
+        </app-media-list>
 
-        <app-media-list class="movie-catalog__padding" category="Popular esta semana" [mediaList]="thisWeek()" ></app-media-list>       
-        <app-media-list class="movie-catalog__padding"  category="Proximos Estrenos" [mediaList]="upcomingMovies()"></app-media-list>
- 
-        <app-media-list class="movie-catalog__padding"  category="Proximos Estrenos" type="tv" [mediaList]="popularTv()"></app-media-list>
+        <app-media-list 
+            class="movie-catalog__padding" 
+            category="Próximos Estrenos" 
+            [mediaList]="upcomingMovies()">
+        </app-media-list>
 
-        <app-movie-showcase class="movie-catalog__padding" [movieList]="popularMovies()"></app-movie-showcase>
+        <app-media-list 
+            class="movie-catalog__padding" 
+            category="Series Populares" type="tv" 
+            [mediaList]="popularTv()">
+        </app-media-list>
+
+        <app-movie-showcase 
+            class="movie-catalog__padding" 
+            [movieList]="popularMovies()">
+        </app-movie-showcase>
 
         <div class="top-container">
             <div class="top-container__text">
-                <h2>Top 10 peliculas de esta semana </h2>
+                <h2>Top 10 películas de esta semana</h2>
             </div>
             <div class="top-container__top-list">
                 <app-top-list [details]="thisWeek()"></app-top-list>
             </div>
-            <img 
-                class="top-container__background" 
-                src="/assets/background/wave.svg" 
-                alt="imagen de fondo"
-                loading="lazy"
-                draggable="false"
-            >
+            <img class="top-container__background" src="/assets/background/wave.svg" alt="imagen de fondo" loading="lazy"
+                draggable="false">
         </div>
-
+    
         <app-recommendations></app-recommendations>
     </section>
 }
