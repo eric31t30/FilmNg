@@ -1,0 +1,285 @@
+@use '../../styles/typography' as *;
+@use '../../styles/flexbox' as *;
+@use '../../styles/z-index' as *;
+@use '../../styles/icons' as *;
+@use '../../styles/colors' as *;
+
+.not-found{
+    height: 100vh;
+    width: 100%;
+
+    &__container{
+        @include flexbox();
+        
+        position: relative;
+        height: 100%;
+        gap: 100px;
+        z-index: var(--z-index-3);
+    }
+
+    &__illustration-container{
+        @include flexbox();
+    }
+    
+    &__text-container{
+        @include flexbox();
+        gap: 30px;
+    }
+
+    &__sorry{
+        @include text-style(
+            $size: calc(var(--font-size-big)),
+        );
+        @include gradient-text();
+
+        margin-bottom: 20px;
+    }
+
+    &__text{
+        @include text-style(
+            $size: calc(var(--font-size-regular) + .2rem),
+        );
+    }
+
+    &__button{
+        @include flexbox(
+            $direction: row
+        );
+        @include text-style(
+            $size: calc(var(--font-size-regular)),
+        );
+
+        background: var(--secondary-color);
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all .3s ease;
+        gap: 10px;
+
+        &:hover{
+
+            scale: 1.01;
+
+            .not-found__icon{
+                transform: rotate(-20deg);
+            }
+        }
+    }
+
+    &__icon{
+        @include icon-size(
+            $size: calc(var(--font-size-regular) + .6rem)
+        );
+
+        transition: all .3s ease;
+    }
+
+    &__deco-container{
+        @include flexbox();
+        position: absolute;
+        left: 0px;
+        top: 0px;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: var(--z-index-1);
+        pointer-events: none;
+    }
+
+    &__deco{
+        width: 400px;
+        opacity: .3;
+    }
+}
+
+@media (min-width: 700px) {
+    .not-found{
+
+        &__container{      
+            gap: 150px;
+        }
+
+        &__illustration{
+            width: 400px;
+        }
+
+        &__sorry {
+            @include text-style(
+                $size: calc(var(--font-size-big) + 2rem),
+            );
+        }
+    
+        &__text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+    
+        &__button {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+            );
+
+            padding: 12px 22px;
+        }
+    
+        &__icon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .6rem)
+            );
+        }
+
+        &__deco{
+            width: 600px;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .not-found{
+
+        &__container{      
+            gap: 200px;
+        }
+
+        &__illustration{
+            width: 500px;
+        }
+
+        &__sorry {
+            @include text-style(
+                $size: calc(var(--font-size-big) + 2rem),
+            );
+        }
+
+        &__text-container{
+            gap: 50px;
+        }
+    
+        &__text {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .8rem),
+            );
+        }
+    
+        &__button {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .6rem),
+            );
+
+            gap: 15px;
+            padding: 20px 22px;
+        }
+    
+        &__icon {
+            @include icon-size(
+                $size: calc(var(--font-size-medium) + .4rem)
+            );
+        }
+
+        &__deco{
+            width: 800px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .not-found{
+        &__container {
+            @include flexbox(
+                $direction: row
+            );
+            gap: 200px;
+        }
+    
+        &__illustration {
+            width: 400px;
+        }
+    
+        &__sorry {
+            @include text-style($size: calc(var(--font-size-big)),
+            );
+        }
+    
+        &__text-container {
+            gap: 30px;
+        }
+    
+        &__text {
+            @include text-style($size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+    
+        &__button {
+            @include text-style(
+                $size: calc(var(--font-size-regular)),
+            );
+    
+            gap: 15px;
+            padding: 8px 18px;
+
+            &:hover{
+                scale: 1.03;
+
+                .not-found__icon{
+                    transform: rotate(-20deg);
+                }
+            }
+        }
+    
+        &__icon {
+            @include icon-size($size: calc(var(--font-size-regular) + .6rem));
+        }
+
+        &__deco-container{
+            @include flexbox(
+                $justify: flex-start,
+                $align: start  
+            );
+        }
+
+        &__deco{
+            width: 500px;
+        }
+    }
+}
+
+@media (min-width: 1920px) {
+    .not-found{
+        &__container {
+            @include flexbox(
+                $justify: space-evenly,
+                $direction: row
+            );
+            gap: 0px;
+        }
+    
+        &__illustration {
+            width: 500px;
+        }
+    
+        &__sorry {
+            @include text-style($size: calc(var(--font-size-big) + .5rem),
+            );
+        }
+    
+        &__text {
+            @include text-style($size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+    
+        &__button {
+            @include text-style($size: calc(var(--font-size-regular) - .1rem),
+            );
+        }
+    
+        &__icon {
+            @include icon-size($size: calc(var(--font-size-regular) + .5rem));
+        }
+
+        &__deco{
+            width: 700px;
+        }
+    }
+}

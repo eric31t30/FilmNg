@@ -69,4 +69,8 @@ export const routes: Routes = [
         resolve: { actorData: actorSearchResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
+    {
+        path: '**',
+        loadComponent: () => import('./pages/page-404/page-404').then(m => m.Page404),
+    },
 ];
