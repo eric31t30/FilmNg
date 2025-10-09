@@ -30,6 +30,9 @@
             "styles": [
               "src/styles.scss",
               "node_modules/swiper/swiper-bundle.min.css"
+            ],
+            "allowedCommonJsDependencies": [
+              "nprogress"
             ]
           },
           "configurations": {
