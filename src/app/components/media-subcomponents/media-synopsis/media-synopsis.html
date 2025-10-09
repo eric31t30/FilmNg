@@ -25,12 +25,12 @@
 
     @if (creation.director.name) {
         <p class="synopsis__director">
-            Director: <span [routerLink]="['/actor/', creation.director.id]">{{ creation.director.name }}</span>
+            Director: <span [routerLink]="['/person', creation.director.id]">{{ creation.director.name }}</span>
         </p>
     }
     @if (creation.writer.name) {
         <p class="synopsis__writer">
-            Escritor: <span [routerLink]="['/actor/', creation.writer.id]">{{ creation.writer['name'] }}</span>
+            Escritor: <span [routerLink]="['/person', creation.writer.id]">{{ creation.writer['name'] }}</span>
         </p>
     }
 </div>
