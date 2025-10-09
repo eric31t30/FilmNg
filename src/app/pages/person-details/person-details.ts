@@ -16,6 +16,7 @@ import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeh
   templateUrl: './person-details.html',
   styleUrl: './person-details.scss'
 })
+
 export class PersonDetails {
 
   route = inject(ActivatedRoute)
