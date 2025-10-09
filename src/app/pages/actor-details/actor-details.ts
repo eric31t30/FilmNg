@@ -8,10 +8,11 @@ import { MediaList } from '../../components/media-list/media-list';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 import { ActorDetailPlaceholder } from '../../shared/actor-detail-placeholder/actor-detail-placeholder';
 import { MatIcon } from '@angular/material/icon';
+import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeholder-no-content';
 
 @Component({
   selector: 'app-actor-details',
-  imports: [Placeholder, DatePipe, MatIcon, MediaList, CommonModule, RouterModule, ActorDetailPlaceholder],
+  imports: [Placeholder, DatePipe, MatIcon, MediaList, CommonModule, RouterModule, ActorDetailPlaceholder, PlaceholderNoContent],
   templateUrl: './actor-details.html',
   styleUrl: './actor-details.scss'
 })
@@ -19,6 +20,7 @@ export class ActorDetails implements OnInit{
 
   route = inject(ActivatedRoute)
 
+  isActor = signal(true);
   actor = signal<any | null>(null);
   actorMedia = signal<any | null>(null);
   actorSocial = signal<any | null>(null);
@@ -31,7 +33,7 @@ export class ActorDetails implements OnInit{
   groupedMedia = signal<{ year: string; works: any[] }[]>([]);
 
   loading = signal(true);
-
+  topMessage = signal('')
 
   ngOnInit(): void {
 
@@ -41,7 +43,10 @@ export class ActorDetails implements OnInit{
 
     this.route.data.subscribe((data:any) => {
 
-      const actorInfo = data['actorData'].actor
+      console.log(data);
+      this.isActor.set(data['actorData'].isActor);
+
+      const actorInfo = data['actorData'].person
       const actorWorks = data['actorData'].topMedia
       const actorSocialMedia = [
         data['actorData'].social.facebook_id ? { 
@@ -57,20 +62,23 @@ export class ActorDetails implements OnInit{
           icon: '/icons/actor-social/twitter.svg' 
         } : null,
       ].filter(Boolean); 
-      
+
       setTimeout(() => {
         this.actor.set(actorInfo);
-        this.actorSocial.set(actorSocialMedia)
-        this.actorMedia.set(actorWorks);
+        this.actorSocial.set(actorSocialMedia);
+        this.actorMedia.set( this.uniqueById(actorWorks));
         
         this.allMedia.set(data['actorData'].multi)    
         this.groupedMedia.set(this.groupMediaByYear(this.allMedia()));
+        console.log(this.allMedia());
+        console.log(this.groupedMedia());
         
         this.actorAge = this.getAge(this.actor().birthday, this.actor().deathday);
 
         this.loading.set(false);
       }, 400);
     });
+  
     
   } 
 
@@ -102,7 +110,6 @@ export class ActorDetails implements OnInit{
 
     return age;
   }
-  
 
   mapGender(gender: number): string{
     switch(gender){
@@ -121,26 +128,48 @@ export class ActorDetails implements OnInit{
   }
 
   private groupMediaByYear(credits: any[]): { year: string; works: any[] }[] {
-    const grouped: { [key: string]: any[] } = {};
+    if (!Array.isArray(credits) || !credits.length) {
+      console.warn('⚠️ groupMediaByYear recibió un array vacío o inválido:', credits);
+      return [];
+    }
+
+    const byId: { [id: number]: any } = {};
 
     credits.forEach(item => {
-      const date = item.release_date || item.first_air_date;
-      const year = date ? new Date(date).getFullYear().toString() : 'Sin fecha';
+      const id = item.id;
+      const job = item.job || item.character || 'Sin rol';
 
-      if (!grouped[year]) grouped[year] = [];
-      grouped[year].push(item);
+      if (!job) return;
+
+      if (!byId[id]) {
+        byId[id] = { ...item, jobs: [job] };
+      } else {
+        if (!byId[id].jobs.includes(job)) {
+          byId[id].jobs.push(job);
+        }
+      }
     });
 
-    return Object.keys(grouped)
+    const groupedByYear: { [year: string]: any[] } = {};
+
+    Object.values(byId).forEach(item => {
+      const date = item.release_date || item.first_air_date;
+      const year = date ? new Date(date).getFullYear().toString() : 'Sin fecha';
+      if (!groupedByYear[year]) groupedByYear[year] = [];
+      groupedByYear[year].push(item);
+    });
+
+    const safeDate = (d: any) => d ? new Date(d).getTime() : 0;
+
+    return Object.keys(groupedByYear)
       .sort((a, b) => Number(b) - Number(a))
       .map(year => ({
-      year,
-      works: grouped[year].sort((a, b) => {
-        const dateA = new Date(a.release_date || a.first_air_date).getTime();
-        const dateB = new Date(b.release_date || b.first_air_date).getTime();
-        return dateB - dateA;
-      })
-    }));
+        year,
+        works: groupedByYear[year].sort((a, b) =>
+          safeDate(b.release_date || b.first_air_date) - safeDate(a.release_date || a.first_air_date)
+        ),
+
+      }));
   }
 
   mapDepartment(department: string): string {
@@ -160,5 +189,15 @@ export class ActorDetails implements OnInit{
       default: return department;
     }
   }
-  
+
+  uniqueById = (arr: any[]) => {
+    const map = new Map();
+    for (const item of arr) {
+      if (!map.has(item.id)) {
+        map.set(item.id, item);
+      }
+    }
+    return Array.from(map.values());
+  };
+
 }

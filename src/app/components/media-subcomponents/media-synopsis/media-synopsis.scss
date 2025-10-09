@@ -75,6 +75,7 @@
 
         font-weight: 500;
         opacity: .9;
+        cursor: pointer;
 
         span{
             @include text-style(

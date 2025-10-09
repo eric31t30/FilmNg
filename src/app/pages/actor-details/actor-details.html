@@ -104,8 +104,8 @@
                     </div>
                     
                     <section class="actor__all-media">
-                        <h2 class="actor__subtitle">ultimas peliculas de {{actor().name}}</h2>
-                        
+                        <h2 class="actor__subtitle">ultimos trabajos de {{actor().name}}</h2>
+                        @if(groupedMedia().length > 0){
                         @for (group of groupedMedia().slice(0, count); track $index) {
                             <h2 class="actor__media-year" >{{group.year}}</h2>
                             
@@ -139,14 +139,19 @@
                                             <p class="actor__media-text">{{(item.media_type == 'movie' ? item.release_date : item.first_air_date) | date:'yyyy'}}</p>
                                         </div>
                                         <p class="actor__media-text"> 
-                                            como: 
-                                            @if(item.character == "Self" || item.character == "self"){
-                                                El mismo
-                                            }@else if(item.character.length <= 0){
-                                                Desconocido
-                                            }@else{
-                                                {{item.character}}
+                                            como:   
+                                            @if(isActor()){
+                                                @if(item.character == "Self" || item.character == "self"){
+                                                    El mismo
+                                                }@else if(item.character.length <= 0){
+                                                    Desconocido
+                                                }@else{
+                                                    {{item.character}}
+                                                }
+                                            }@else if(item.jobs){
+                                                {{ item.jobs.slice(0, 3).join(', ') }}
                                             }
+                                            
                                         </p>
                                     </div>
                                 </div>
@@ -157,6 +162,9 @@
                                 <button (click)="count += 2">Ver mas <mat-icon>arrow_downward</mat-icon></button>
                             </div>
                         }
+                    }@else {
+                        <app-placeholder-no-content message="No se han encontrado trabajos de {{actor().name}}"></app-placeholder-no-content>
+                    }
                     </section>
                 </div>
 
@@ -165,7 +173,7 @@
             <section class="actor__popular-media">
                 <app-media-list 
                     type="movie"
-                    [category]="'Lo más visto de ' + actor()?.name + ' en este momento ' "  
+                    [category]="'Lo más visto de ' + actor()?.name + ' en este momento' "  
                     [mediaList]="actorMedia()">
                 </app-media-list>
             </section>
