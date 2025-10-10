@@ -44,6 +44,8 @@ export class MediaDetail implements OnInit{
   mediaTrailer = signal<any | null>(null);
   mediaCast = signal<any | null>(null);
   actorCharacter: any;
+
+  creation = signal<any | null>(null);
   mediaDirector = signal<any | null>(null);
   mediaWriter = signal<any | null>(null);
   similarMedia = signal<any | null>(null);
@@ -86,8 +88,16 @@ export class MediaDetail implements OnInit{
       credits: details.credits,
       videos: details.videos,
       production_companies: details.production_companies ?? [],
-      director: details.credits.crew.find((p: any) => p.job === 'Director')?.name,
-      writer: details.credits.crew.find((p: any) => p.job === 'Writer')?.name
+      creation: {
+        director: {
+          name: details.credits.crew.find((p: any) => p.job === 'Director')?.name,
+          id: details.credits.crew.find((p: any) => p.job === 'Director')?.id
+        },
+        writer: {
+          name: details.credits.crew.find((p: any) => p.job === 'Writer')?.name,
+          id: details.credits.crew.find((p: any) => p.job === 'Writer')?.id
+        },
+      }
     };
   }
 
@@ -110,7 +120,12 @@ export class MediaDetail implements OnInit{
       credits: details.credits,
       videos: details.videos,
       production_companies: details.production_companies ?? [],
-      director: details.created_by?.[0]?.name ?? null,
+      creation: {
+        director: {
+          name: details.created_by?.[0]?.name,
+          id: details.created_by?.[0]?.id
+        }
+      },
       status:  this.setStatus(details.status),
       number_of_seasons: details.number_of_seasons,
       number_of_episodes: details.number_of_episodes,
@@ -167,6 +182,10 @@ export class MediaDetail implements OnInit{
   
     this.mediaDirector.set(this.media().director) 
     this.mediaWriter.set(this.media().writer)
+
+    this.creation.set(this.media().creation);
+    console.log(this.creation());
+    
 
     // Idioma original
 

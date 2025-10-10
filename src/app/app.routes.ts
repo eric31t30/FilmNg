@@ -2,11 +2,11 @@ import { Routes } from '@angular/router';
 
 import { movieDetailsResolver } from './core/resolvers/movie-details-resolver';
 import { searchResultResolver } from './core/resolvers/search-result-resolver';
-import { actorSearchResolver } from './core/resolvers/actor-search-resolver';
 import { galleryResolver } from './core/resolvers/gallery-resolver';
 import { tvShowDetailsResolver } from './core/resolvers/tv-show-details-resolver';
 import { discoverMoviesResolver } from './core/resolvers/discover-movie-search-resolver';
 import { discoverTvResolver } from './core/resolvers/discover-tv-search-resolver';
+import { personSearchResolver } from './core/resolvers/person-search-resolver';
 
 export const routes: Routes = [
     {
@@ -64,9 +64,9 @@ export const routes: Routes = [
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {
-        path: 'actor/:id',
-        loadComponent: () => import('./pages/actor-details/actor-details').then(m => m.ActorDetails),
-        resolve: { actorData: actorSearchResolver },
+        path: 'person/:id',
+        loadComponent: () => import('./pages/person-details/person-details').then(m => m.PersonDetails),
+        resolve: { personData: personSearchResolver },
         runGuardsAndResolvers: 'paramsOrQueryParamsChange'
     },
     {

@@ -23,14 +23,14 @@
         </ul>
     }
 
-    @if (mediaDirector) {
+    @if (creation.director.name) {
         <p class="synopsis__director">
-            Director: <span>{{ mediaDirector }}</span>
+            Director: <span [routerLink]="['/person', creation.director.id]">{{ creation.director.name }}</span>
         </p>
     }
-    @if (mediaWriter) {
+    @if (creation.writer.name) {
         <p class="synopsis__writer">
-            Escritor: <span>{{ mediaWriter }}</span>
+            Escritor: <span [routerLink]="['/person', creation.writer.id]">{{ creation.writer['name'] }}</span>
         </p>
     }
 </div>

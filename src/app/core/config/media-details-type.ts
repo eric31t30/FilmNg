@@ -18,8 +18,7 @@ export interface MediaDetailType {
     credits: any;
     videos: any;
     production_companies: any[];
-    director?: any;
-    writer?: any;
+    creation?: any;
 
     status?: any;
     number_of_seasons?: number;

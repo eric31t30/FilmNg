@@ -13,6 +13,7 @@ import { mapGenre } from '../../../shared/utils/mapGenre';
 })
 export class MediaSynopsis {
   @Input() media:any;
+  @Input() creation: any;
   @Input() mediaDirector = '';
   @Input() mediaWriter = '';
   

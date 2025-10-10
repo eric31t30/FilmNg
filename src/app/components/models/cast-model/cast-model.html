@@ -32,7 +32,7 @@
         <h2 class="credits__title">Equipo ({{crewLength}})</h2>
         @for (dept of crewData; track $index) {
             <div class="credits__department">
-                <h3 class="credits__subtitle">{{dept[0]}}</h3>
+                <h3 class="credits__subtitle">{{mapDepartment(dept[0])}}</h3>
 
                 <div class="credits__people-container">
                     @for(person of dept[1]; track $index){

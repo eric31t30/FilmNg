@@ -7,7 +7,7 @@
 $img-width: 180px;
 $list-img-size: 70px;
 
-.actor{
+.person{
     
     position: relative;
     width: 100%;
@@ -234,7 +234,7 @@ $list-img-size: 70px;
         cursor: pointer;
     }
 
-    &__actor-media-info{
+    &__person-media-info{
         @include flexbox(
             $justify: flex-start,
             $align: start,
@@ -336,19 +336,19 @@ $list-img-size: 70px;
     &__media-container{
         &:hover {
             
-            .actor__media-name{
+            .person__media-name{
                 color: var(--primary-color) !important;
             }
 
-            .actor__good {
+            .person__good {
                 box-shadow: 0px 0px 5px lime;
             }
     
-            .actor__medium {
+            .person__medium {
                 box-shadow: 0px 0px 5px yellow;
             }
     
-            .actor__bad {
+            .person__bad {
                 box-shadow: 0px 0px 5px red;
             }
         }
@@ -426,7 +426,7 @@ $list-img-size: 70px;
     $img-width: 240px;
     $list-img-size: 100px;
 
-    .actor{
+    .person{
         
         &__container {
             padding: 100px 40px;
@@ -548,7 +548,7 @@ $list-img-size: 70px;
             padding: 10px 0px;
         }
 
-        &__actor-media-info {
+        &__person-media-info {
             gap: 20px;
         }
 
@@ -627,7 +627,7 @@ $list-img-size: 70px;
     $img-width: 280px;
     $list-img-size: 150px;
 
-    .actor {
+    .person {
 
         &__container {
             padding: 100px 60px;
@@ -750,7 +750,7 @@ $list-img-size: 70px;
             padding: 10px 0px;
         }
 
-        &__actor-media-info {
+        &__person-media-info {
             gap: 30px;
         }
 
@@ -838,7 +838,7 @@ $list-img-size: 70px;
     $img-width: 200px;
     $list-img-size: 100px;
     
-    .actor {
+    .person {
 
         &__container {
             padding: 100px 100px;
@@ -918,7 +918,7 @@ $list-img-size: 70px;
         }
 
         &__division--2{
-            .actor__subtitle {
+            .person__subtitle {
                 @include text-style(
                     $size: calc(var(--font-size-medium) + .2rem),
                 );
@@ -981,7 +981,7 @@ $list-img-size: 70px;
             padding: 10px 0px;
         }
 
-        &__actor-media-info {
+        &__person-media-info {
             gap: 20px;
         }
 
@@ -1064,7 +1064,7 @@ $list-img-size: 70px;
     $img-width: 200px;
     $list-img-size: 80px;
     
-    .actor {
+    .person {
 
         &__container {
             padding: 100px 140px;
@@ -1133,7 +1133,7 @@ $list-img-size: 70px;
         }
 
         &__division--2 {
-            .actor__subtitle {
+            .person__subtitle {
                 @include text-style($size: calc(var(--font-size-medium) + .2rem),
                 );
             }
@@ -1197,7 +1197,7 @@ $list-img-size: 70px;
             width: 70%;
         }
 
-        &__actor-media-info {
+        &__person-media-info {
             gap: 20px;
         }
 

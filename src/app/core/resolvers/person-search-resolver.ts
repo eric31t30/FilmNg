@@ -4,32 +4,35 @@ import { inject } from '@angular/core';
 import { forkJoin, map } from 'rxjs';
 
 interface PersonData {
-  actor: any;
+  person: any;
+  social: any[];
   topMedia: any[];
-  movies: any;
+  combinedMedia: any[];
 }
 
-export const actorSearchResolver: ResolveFn<PersonData> = (route, state) => {
-
+export const personSearchResolver: ResolveFn<PersonData> = (route, state) => {
   const tmdb = inject(TmdbService)
 
   const id = Number(route.paramMap.get('id'));
           
   return forkJoin({
-    actor: tmdb.getPersonDetails(id),
+    person: tmdb.getPersonDetails(id),
     social: tmdb.getPersonSocialMedia(id),
     topMovies: tmdb.getPersonTopCredits('movie', id, 20),
-    topSeries: tmdb.getPersonTopCredits('tv', id, 20),
-    movies: tmdb.getPersonCredits(id),
+    movies: tmdb.getPersonCredits(id, 'movie'),
     series: tmdb.getPersonCredits(id, 'tv'),
   }).pipe(
     map(res=>{
-      const sortedTopMovies = res.topMovies
+
+      const isActor = res.person.known_for_department === 'Acting' ? true : false;
+      const type = isActor ? 'cast' : 'crew';
+      
+      const sortedTopMovies = res.topMovies[type]
         .filter((m:any) => m.release_date && m.status == "Released");
-      const sortedTopSeries = res.topSeries
-        .filter((s:any) => s.first_air_date);
+
+      console.log(res.topMovies);
         
-      const sortedAllMovies = res.movies
+      const sortedAllMovies = res.movies[type]
         .filter((m:any) => 
           m.poster_path && 
           m.release_date &&
@@ -38,18 +41,19 @@ export const actorSearchResolver: ResolveFn<PersonData> = (route, state) => {
         .map((m:any) => ({ ...m, media_type: 'movie' }))
         .sort( (a: any, b: any) => new Date(b.release_date).getTime() - new Date(a.release_date).getTime());
 
-      const sortedAllSeries = res.series
+      const sortedAllSeries = res.series[type]
         .filter((m:any) => m.first_air_date)
         .map((s:any) => ({ ...s, media_type: 'tv' }))
         .sort( (a: any, b: any) => new Date(b.first_air_date).getTime() - new Date(a.first_air_date).getTime());
 
+        console.log(sortedAllSeries);
+
       return {
-        actor: res.actor,
+        person: res.person,
         social: res.social,
         topMedia: [...sortedTopMovies],
-        movies: sortedAllMovies,
-        series: sortedAllSeries,
-        multi : [...sortedAllMovies, ...sortedAllSeries]
+        combinedMedia : [...sortedAllMovies, ...sortedAllSeries],
+        isActor: isActor
       }   
     })
   )

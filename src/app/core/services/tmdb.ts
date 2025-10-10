@@ -227,6 +227,58 @@ export class TmdbService {
     );
   }
 
+  getPersonCredits(personId: number, mediaType: 'movie' | 'tv' = 'movie'): Observable<{ cast: any[]; crew: any[] }> {
+    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-MX`;
+    
+    return this.http.get<any>(url).pipe(
+      map(data => ({
+        cast: data.cast || [],
+        crew: data.crew || []
+      })),
+      catchError(err => {
+        console.warn(`❌ Error en getPersonCredits(${personId}, ${mediaType}):`, err);
+        return of({ cast: [], crew: [] });
+      })
+    );
+  }
+
+  getPersonTopCredits(
+    mediaType: 'movie' | 'tv' = 'movie',
+    personId: number,
+    quantity: number = 10
+  ): Observable<{ cast: any[]; crew: any[] }> {
+    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-MX`;
+
+    return this.http.get<any>(url).pipe(
+      catchError((err) => {
+        console.warn(`❌ Error obteniendo ${mediaType}_credits para persona ${personId}:`, err);
+        return of({ cast: [], crew: [] });
+      }),
+      switchMap((data) => {
+        const dateField = mediaType === 'movie' ? 'release_date' : 'first_air_date';
+
+        const filteredCast = (data.cast || [])
+          .filter((m: any) => !!m[dateField])
+          .sort((a: any, b: any) => b.popularity - a.popularity)
+          .slice(0, quantity);
+
+        const filteredCrew = (data.crew || [])
+          .filter((m: any) => !!m[dateField])
+          .sort((a: any, b: any) => b.popularity - a.popularity)
+          .slice(0, quantity);
+
+        const castRequests: Observable<any>[] = filteredCast.map((item: any) => this.getMediaDetails(mediaType, item.id));
+        const crewRequests: Observable<any>[] = filteredCrew.map((item: any) => this.getMediaDetails(mediaType, item.id));
+
+        return forkJoin({
+          cast: castRequests.length ? forkJoin(castRequests) : of([]),
+          crew: crewRequests.length ? forkJoin(crewRequests) : of([])
+        });
+      })
+    );
+  }
+
+
   getMediaImages(type: 'movie' | 'tv', id: number) {
     const url = `${this.baseUrl}/${type}/${id}/images?api_key=${this.apiKey}&include_image_language=es,null`;
 
@@ -236,49 +288,6 @@ export class TmdbService {
         return of(null);
       })
     );;
-  }
-
-
-  getPersonCredits(personId: number, mediaType: 'movie' | 'tv' = 'movie') {
-    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-MX`;
-
-    return this.http.get<any>(url).pipe(
-      map(data => data.cast || []),
-      catchError(err => {
-        console.warn(`❌ Error en getPersonCredits(${personId}, ${mediaType}):`, err);
-        return of([]);
-      })
-    );
-  }
-
-  getPersonTopCredits(
-    mediaType: 'movie' | 'tv' = 'movie',
-    personId: number,
-    quantity: number = 10
-  ) {
-    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=es-MX`;
-  
-    return this.http.get<any>(url).pipe(
-      catchError((err) => {
-        console.warn(`❌ Error obteniendo ${mediaType}_credits para persona ${personId}:`, err);
-        return of({ cast: [] });
-      }),
-      map((data) => {
-        const dateField = mediaType === 'movie' ? 'release_date' : 'first_air_date';
-      
-        return (data.cast || [])
-          .filter((m: any) => !!m[dateField])
-          .sort((a: any, b: any) => b.popularity - a.popularity)
-          .slice(0, quantity);
-      }),
-      switchMap((items: any[]) => {
-        if (!items.length) return of([]);
-        const requests = items.map(item =>
-          this.getMediaDetails(mediaType, item.id)
-        );
-        return forkJoin(requests);
-      })
-    );
   }
 
   getDiscover(type: 'movie' | 'tv', filters: Record<string, any>): Observable<any> {

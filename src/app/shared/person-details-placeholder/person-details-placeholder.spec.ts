@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ActorDetailPlaceholder } from './actor-detail-placeholder';
+import { PersonDetailsPlaceholder } from './person-details-placeholder';
 
-describe('ActorDetailPlaceholder', () => {
-  let component: ActorDetailPlaceholder;
-  let fixture: ComponentFixture<ActorDetailPlaceholder>;
+describe('PersonDetailsPlaceholder', () => {
+  let component: PersonDetailsPlaceholder;
+  let fixture: ComponentFixture<PersonDetailsPlaceholder>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ActorDetailPlaceholder]
+      imports: [PersonDetailsPlaceholder]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ActorDetailPlaceholder);
+    fixture = TestBed.createComponent(PersonDetailsPlaceholder);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

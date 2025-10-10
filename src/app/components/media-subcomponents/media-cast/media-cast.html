@@ -4,7 +4,7 @@
         slides-per-view="auto"
     >
         @for (actor of mediaCast; track actor.id) {
-            <swiper-slide class="cast__slide" [routerLink]="['/actor', actor.id]">
+            <swiper-slide class="cast__slide" [routerLink]="['/person', actor.id]">
                 <div class="cast__actor-image-container">
                     <div class="cast__actor-portrait">
                         <img
