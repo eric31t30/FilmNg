@@ -28,7 +28,7 @@
             Director: <span [routerLink]="['/person', creation.director.id]">{{ creation.director.name }}</span>
         </p>
     }
-    @if (creation.writer.name) {
+    @if (creation?.writer?.name) {
         <p class="synopsis__writer">
             Escritor: <span [routerLink]="['/person', creation.writer.id]">{{ creation.writer['name'] }}</span>
         </p>

@@ -22,38 +22,30 @@
       </svg>
     </h1>
     
-    <p class="about-project__description">
-      <strong>Filmng</strong> es un proyecto personal creado para practicar y mejorar habilidades en desarrollo web. 
-      La idea es explorar películas y descubrir lo que está en tendencia, usando datos en tiempo real de la API de <strong>TMDB</strong>. 
-      Todo con un enfoque visual atractivo y fácil de usar.
-    </p>
-
+    <p class="about-project__description" [innerHTML]="'ABOUT_PROJECT.DESCRIPTION' | translate"></p>
+    
     <div class="about-project__section">
-      <h2 class="about-project__subtitle">Conoce</h2>
+      <h2 class="about-project__subtitle">{{ 'ABOUT_PROJECT.SECTION_KNOW.TITLE' | translate }}</h2>
       <ul class="about-project__list">
-        <li class="about-project__list-item">⚬ Catálogo con películas populares, próximas y en tendencia.(acorde los datos de TMDB)</li>
-        <li class="about-project__list-item">⚬ Top 10 semanal.</li>
-        <li class="about-project__list-item">⚬ Página de detalles con fecha de estreno, sinopsis y reparto.</li>
-        <li class="about-project__list-item">⚬ Visualización de trailers</li>
+        <li class="about-project__list-item">{{ 'ABOUT_PROJECT.SECTION_KNOW.ITEMS.POPULAR' | translate }}</li>
+        <li class="about-project__list-item">{{ 'ABOUT_PROJECT.SECTION_KNOW.ITEMS.TOP10' | translate }}</li>
+        <li class="about-project__list-item">{{ 'ABOUT_PROJECT.SECTION_KNOW.ITEMS.DETAILS' | translate }}</li>
+        <li class="about-project__list-item">{{ 'ABOUT_PROJECT.SECTION_KNOW.ITEMS.TRAILERS' | translate }}</li>
       </ul>
     </div>
-
+    
     <div class="about-project__section">
-      <h2 class="about-project__subtitle">Tecnologias</h2>
+      <h2 class="about-project__subtitle">{{ 'ABOUT_PROJECT.SECTION_TECH.TITLE' | translate }}</h2>
       <ul class="about-project__list">
-        <li class="about-project__list-item"><strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js</li>
-        <li class="about-project__list-item"><strong>API:</strong> The Movie Database (TMDB)</li>
-        <li class="about-project__list-item"><strong>Diseño:</strong> Figma, SVG optimizado</li>
+        <li class="about-project__list-item" [innerHTML]="'ABOUT_PROJECT.SECTION_TECH.ITEMS.FRONTEND' | translate"></li>
+        <li class="about-project__list-item" [innerHTML]="'ABOUT_PROJECT.SECTION_TECH.ITEMS.API' | translate"></li>
+        <li class="about-project__list-item" [innerHTML]="'ABOUT_PROJECT.SECTION_TECH.ITEMS.DESIGN' | translate"></li>
       </ul>
     </div>
-
+    
     <div class="about-project__section">
-      <h2 class="about-project__subtitle">Api</h2>
-      <p class="about-project__api">
-        Este proyecto usa la <strong>API de The Movie Database (TMDB)</strong> para obtener información actualizada de películas, 
-        como estrenos, tendencias y trailers.  
-        No es un producto comercial, solo un proyecto de aprendizaje.
-      </p>
+      <h2 class="about-project__subtitle">{{ 'ABOUT_PROJECT.SECTION_API.TITLE' | translate }}</h2>
+      <p class="about-project__api" [innerHTML]="'ABOUT_PROJECT.SECTION_API.DESCRIPTION' | translate"></p>
     </div>
 
   </div>

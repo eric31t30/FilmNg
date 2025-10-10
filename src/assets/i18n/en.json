@@ -1,0 +1,33 @@
+{
+  "ABOUT_PROJECT": {
+    "DESCRIPTION": "<strong>Filmng</strong> is a personal project created to practice and improve web development skills. The idea is to explore movies and discover what's trending using real-time data from the <strong>TMDB</strong> API. All with an attractive and easy-to-use visual focus.",
+
+    "SECTION_KNOW": {
+      "TITLE": "Discover",
+      "ITEMS": {
+        "POPULAR": "⚬ Catalog with popular, upcoming, and trending movies. (based on TMDB data)",
+        "TOP10": "⚬ Weekly Top 10.",
+        "DETAILS": "⚬ Detail page with release date, synopsis, and cast.",
+        "TRAILERS": "⚬ Trailer viewing"
+      }
+    },
+
+    "SECTION_TECH": {
+      "TITLE": "Technologies",
+      "ITEMS": {
+        "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js",
+        "API": "<strong>API:</strong> The Movie Database (TMDB)",
+        "DESIGN": "<strong>Design:</strong> Figma, optimized SVG"
+      }
+    },
+
+    "SECTION_API": {
+      "TITLE": "API",
+      "DESCRIPTION": "This project uses <strong>The Movie Database (TMDB)</strong> API to fetch updated information about movies such as releases, trends, and trailers. It’s not a commercial product, just a learning project."
+    }
+  },
+  "BANNER": {
+    "NO_TITLE": "nou,pa"
+
+  }
+}
