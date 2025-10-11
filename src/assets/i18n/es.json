@@ -194,10 +194,31 @@
     "SHOW_MORE": "Ver más",
     "SEASONS": "Temporadas",
     "POSTER_PLACEHOLDER": "Poster no disponible"
+  },
+  "MOVIE_SHOWCASE":{
+    "IMAGE_ALT": "Poster de media",
+    "PLACEHOLDER_MESSAGE": "Póster no disponible",
+    "MORE_INFO": "Mas informacion"
+  },
+  "PAGINATED_LIST":{
+    "IMAGE_ALT": "Poster de media",
+    "PLACEHOLDER_MESSAGE": "Póster no disponible"
+  },
+  "RECOMMENDATIONS":{
+    "TITLE": "¿No sabes qué ver?",
+    "TRY": "Prueba una de estas opciones",
+    "OPTIONS":{
+      "FILTERS": "Busqueda por filtros",
+      "POPULAR": "Populares",
+      "UPCOMING": "Proximos estrenos",
+      "TOP_RATED": "Top 10 semanal",
+      "ACTION_GENRE": "Generos de Acción",
+      "ADVENTURE_GENRE": "Generos de Aventura"
+    }
+  },
+  "TOP_LIST":{
+    "TITLE": "Top 10 semanal",
+    "POSTER_ALT": "Póster no disponible",
+    "PLACEHOLDER_MESSAGE": "Póster no disponible"
   }
-
-
-
-
-
 }

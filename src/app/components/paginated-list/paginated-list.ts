@@ -6,9 +6,11 @@ import { TruncatePipe } from '../../core/pipes/truncate-pipe';
 
 import { MatIcon } from '@angular/material/icon';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-paginated-list',
-  imports: [Placeholder, RouterModule, CommonModule, TruncatePipe, MatIcon],
+  imports: [Placeholder, RouterModule, CommonModule, TruncatePipe, MatIcon, TranslateModule],
   templateUrl: './paginated-list.html',
   styleUrl: './paginated-list.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
