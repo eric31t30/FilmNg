@@ -15,19 +15,19 @@
         </div>
 
         <div>
-            <p class="footer__slogan">Descubre, explora y disfruta del mundo del cine.🎥</p>
+            <p class="footer__slogan">{{ "FOOTER.SLOGAN" | translate}} 🎥</p>
         </div>
 
         <ul class="footer__menu">
-            <li><a [routerLink]="['']">Inicio</a></li>
-            <li><a [routerLink]="['/project']" >Sobre el proyecto</a></li>
-            <li><a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a></li>
+            <li><a [routerLink]="['']">{{ "FOOTER.MENU.HOME" | translate}}</a></li>
+            <li><a [routerLink]="['/project']" >{{ "FOOTER.MENU.ABOUT_PROJECT" | translate}}</a></li>
+            <li><a href="https://www.themoviedb.org" target="_blank" rel="noopener">{{ "FOOTER.MENU.TMDB" | translate}}</a></li>
         </ul>
 
 
         <div class="footer__copyright-container">
-            <p class="footer__copyright">© 2025 filmng. Hecho con ❤️ para los amantes del cine.</p>
-            <p class="footer__tmdb">Datos proporcionados por TMDB</p>
+            <p class="footer__copyright">{{ "FOOTER.COPYRIGHT" | translate:{ "icon": "❤️"} }}</p>
+            <p class="footer__tmdb">{{ "FOOTER.CREDITS" | translate}}</p>
         </div>
 
     </div>

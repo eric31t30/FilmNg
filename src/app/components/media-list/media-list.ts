@@ -8,9 +8,11 @@ import { MatIcon } from '@angular/material/icon';
 import { Placeholder } from '../../shared/placeholder/placeholder';
 import { mapGenre } from '../../shared/utils/mapGenre';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-media-list',
-  imports: [RuntimeFormatPipe, MatIcon, CommonModule, RouterModule, Placeholder],
+  imports: [RuntimeFormatPipe, MatIcon, CommonModule, RouterModule, Placeholder, TranslateModule],
   templateUrl: './media-list.html',
   styleUrl: './media-list.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

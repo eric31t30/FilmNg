@@ -26,10 +26,46 @@
       "DESCRIPTION": "Este proyecto usa la <strong>API de The Movie Database (TMDB)</strong> para obtener información actualizada de películas, como estrenos, tendencias y trailers. No es un producto comercial, solo un proyecto de aprendizaje."
     }
   },
-  
   "BANNER": {
     "NO_TITLE": "Título no disponible",
     "MORE_INFO": "Ver más"
+  },
+  "FOOTER": {
+    "SLOGAN": "Descubre, explora y disfruta del mundo del cine.",
+    "MENU": {
+      "HOME": "Inicio",
+      "ABOUT_PROJECT": "Sobre el proyecto",
+      "TMDB": "TMDB"
+    },
+    "COPYRIGHT": "© 2025 filmng. Hecho con {{icon}} para los amantes del cine.",
+    "CREDITS": "Datos proporcionados por TMDB"
+  },
+  "HEADER": {
+    "SEARCH": "Buscar películas o series",
+    "CATEGORIES":{
+      "MOVIES":{
+        "TITLE": "Peliculas",
+        "TYPES": {
+          "UPCOMING": "Proximamente",
+          "POPULAR": "Populares",
+          "TOP_RATED": "Mejor valoradas",
+          "NOW_PLAYING": "En cines"
+        }
+      },
+      "TV":{
+        "TITLE": "Series",
+        "TYPES": {
+          "AIRING_TODAY": "En emisión hoy",
+          "ON_THE_AIR": "Actualmente en emisión",
+          "POPULAR": "Populares",
+          "TOP_RATED": "Mejor valoradas"
+        }
+      }
+    }
+  },
+  "MEDIA_LIST":{
+    "SEASONS": "Temporadas",
+    "SEASON": "Temporada"
   }
   
 }

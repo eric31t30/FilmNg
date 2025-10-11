@@ -8,10 +8,12 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 import { TmdbService } from '../../core/services/tmdb';
 import { MatIcon } from '@angular/material/icon';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule],
+  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule, TranslateModule],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
@@ -32,38 +34,13 @@ export class Header implements OnInit{
   openTv = false;
   openMovie = false;
 
-  categories = [
-    {
-      category: 'Proximamente', endpoint: 'upcoming'
-    },
-    {
-      category: 'Populares', endpoint: 'popular'
-    },
-    {
-      category: 'Mejor valoradas', endpoint: 'top_rated'
-    },
-    {
-      category: 'En cines', endpoint: 'now_playing'
-    }
-  ]
-
   category(type: 'movie' | 'tv') {
-    if(type == 'movie'){
-      return [
-        { category: 'Próximamente',     endpoint: 'upcoming' },
-        { category: 'Populares',        endpoint: 'popular' },
-        { category: 'Mejor valoradas',  endpoint: 'top_rated' },
-        { category: 'En cines',         endpoint: 'now_playing' }
-      ]
-    }else{
-      return [
-        { category: 'En emisión hoy',           endpoint: 'airing_today' },
-        { category: 'Actualmente en emisión',   endpoint: 'on_the_air' },
-        { category: 'Populares',                endpoint: 'popular' },
-        { category: 'Mejor valoradas',          endpoint: 'top_rated' }
-      ]
+    if (type === 'movie') {
+      return ['upcoming', 'popular', 'top_rated', 'now_playing'];
+    } else {
+      return ['airing_today', 'on_the_air', 'popular', 'top_rated'];
     }
-  };
+  }
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: Event) {
