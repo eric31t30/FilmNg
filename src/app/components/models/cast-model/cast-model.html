@@ -1,14 +1,15 @@
 <div class="credits" >
     <div class="credits__cast">
-        <h2 class="credits__title">Elenco ({{castData.length}})</h2>
+        <h2 class="credits__title">{{ 'CAST_MODEL.CAST' | translate}} ({{castData.length}})</h2>
         <div class="credits__people-container">
             @for (actor of castData; track $index) {
-                <div class="credits__person" [routerLink]="['/actor', actor.id]">
+                <div class="credits__person" [routerLink]="['/person', actor.id]">
                     @if(actor.profile_path){
                         <img
                             class="credits__person-pic"
                             [src]="'https://image.tmdb.org/t/p/w342' + actor.profile_path"
                             loading="lazy"
+                            [alt]="'CAST_MODEL.IMAGE_ALT | translate'"
                         />
                     }@else{
                         <div class="credits__placeholder">
@@ -16,6 +17,7 @@
                                 class="credits__placeholder-pic"
                                 src="/icons/person.svg"
                                 loading="lazy"
+                                [alt]="'CAST_MODEL.IMAGE_ALT | translate'"
                             />
                         </div>
                     }
@@ -29,14 +31,14 @@
     </div>
 
     <div class="credits__crew">
-        <h2 class="credits__title">Equipo ({{crewLength}})</h2>
+        <h2 class="credits__title">{{ 'CAST_MODEL.CREW' | translate}} ({{crewLength}})</h2>
         @for (dept of crewData; track $index) {
             <div class="credits__department">
-                <h3 class="credits__subtitle">{{mapDepartment(dept[0])}}</h3>
+                <h3 class="credits__subtitle">{{mapDepartment(dept[0]) | translate}}</h3>
 
                 <div class="credits__people-container">
                     @for(person of dept[1]; track $index){
-                        <div class="credits__person" [routerLink]="['/actor', person.id]">
+                        <div class="credits__person" [routerLink]="['/person', person.id]">
                             @if(person.profile_path){
                                 <img
                                     class="credits__person-pic"

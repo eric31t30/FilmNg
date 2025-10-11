@@ -1,4 +1,34 @@
 {
+  "GENRES": {
+    "ACTION": "Acción",
+    "ADVENTURE": "Aventura",
+    "ANIMATION": "Animación",
+    "COMEDY": "Comedia",
+    "DRAMA": "Dama",
+    "FANTASY": "Fantasía",
+    "SCI_FI_FANTASY": "Ciencia Ficción y Fantasía",
+    "ACTION_ADVENTURE": "Acción y Aventura",
+    "KIDS": "Infantil",
+    "NEWS": "Noticias",
+    "TALK": "Talk Show",
+    "REALITY": "Reality Show",
+    "WAR_POLITICS": "Guerra y Política",
+    "SOAP": "Telenovela"
+  },
+  "CREW": {
+    "ACTING": "Actuación",
+    "DIRECTING": "Dirección",
+    "WRITING": "Guion",
+    "PRODUCTION": "Producción",
+    "EDITING": "Edición",
+    "SOUND": "Sonido",
+    "CAMERA": "Cámara",
+    "ART": "Arte",
+    "COSTUME_MAKEUP": "Vestuario y Maquillaje",
+    "CREW": "Equipo Técnico",
+    "VISUAL_EFFECTS": "Efectos Visuales",
+    "LIGHTING": "Iluminación" 
+  },
   "ABOUT_PROJECT": {
     "DESCRIPTION": "<strong>Filmng</strong> es un proyecto personal creado para practicar y mejorar habilidades en desarrollo web. La idea es explorar películas y descubrir lo que está en tendencia, usando datos en tiempo real de la API de <strong>TMDB</strong>. Todo con un enfoque visual atractivo y fácil de usar.",
 
@@ -28,7 +58,9 @@
   },
   "BANNER": {
     "NO_TITLE": "Título no disponible",
-    "MORE_INFO": "Ver más"
+    "MORE_INFO": "Ver más",
+    "BACKDROP_ALT": "Backdrop de {{title}}",
+    "BANNER.ALT": "imagen de media"
   },
   "FOOTER": {
     "SLOGAN": "Descubre, explora y disfruta del mundo del cine.",
@@ -142,21 +174,30 @@
     },
     "PROVIDER_LOGO": "Logo de la productora"
   },
-  "GENRES": {
-    "ACTION": "Acción",
-    "ADVENTURE": "Aventura",
-    "ANIMATION": "Animación",
-    "COMEDY": "Comedia",
-    "DRAMA": "Dama",
-    "FANTASY": "Fantasía",
-    "SCI_FI_FANTASY": "Ciencia Ficción y Fantasía",
-    "ACTION_ADVENTURE": "Acción y Aventura",
-    "KIDS": "Infantil",
-    "NEWS": "Noticias",
-    "TALK": "Talk Show",
-    "REALITY": "Reality Show",
-    "WAR_POLITICS": "Guerra y Política",
-    "SOAP": "Telenovela"
+  "CAST_MODEL":{
+    "CAST": "Elenco",
+    "CREW": "Equipo",
+    "IMAGE_ALT": "Foto de integrante"
+  },
+  "IMAGES_MODEL":{
+    "SHOW_MORE": "Ver más",
+    "IMAGE_ALT": "Imagen de media"
+  },
+  "SEASONS_MODEL":{
+    "EPISODES": "Episodios",
+    "EPISODE": "Episodio",
+    "RATING": "Calificación:",
+    "RELEASE_DATE": "Estreno:",
+    "FINALE": "Fin de temporada",
+    "NO_AVAILABLE": "Aun no disponible",
+    "NO_DATA": "Información no disponible",
+    "SHOW_MORE": "Ver más",
+    "SEASONS": "Temporadas",
+    "POSTER_PLACEHOLDER": "Poster no disponible"
   }
+
+
+
+
 
 }
