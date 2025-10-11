@@ -1,14 +1,14 @@
 <div class="gallery">
-    <h2 class="gallery__title info-title">Galería</h2>
+    <h2 class="gallery__title info-title">{{ "MEDIA_GALLERY.TITLE" | translate}}</h2>
     @if (posters.length > 0) {
         <div class="gallery__media-container">
             <div class="gallery__header">
-                <h3 class="gallery__subtitle">Posters</h3>
+                <h3 class="gallery__subtitle">{{ "MEDIA_GALLERY.POSTERS" | translate}}</h3>
                 <a
                     class="see-more"
                     [routerLink]="['/gallery', media.type, 'images', media.id]"
                 >
-                    Ver más
+                    {{ "MEDIA_GALLERY.MORE_INFO" | translate}}
                 </a>
             </div>
       
@@ -29,7 +29,7 @@
                             <img
                                 class="gallery__media-image"
                                 src="{{'https://image.tmdb.org/t/p/w780' + poster.file_path}}"
-                                alt="Poster de {{ media.title }}"
+                                [alt]="'MEDIA_GALLERY.POSTER_ALT' | translate:{ title: media.title }"
                                 loading="lazy"
                             />
                         </a>
@@ -42,12 +42,12 @@
     @if (backdrops.length > 0) {
         <div class="gallery__media-container">
             <div class="gallery__header">
-                <h3 class="gallery__subtitle">Backdrops</h3>
+                <h3 class="gallery__subtitle">{{ "MEDIA_GALLERY.BACKDROPS" | translate}}</h3>
                 <a
                     class="see-more"
                     [routerLink]="['/gallery', media.type, 'images', media.id]"
                 >
-                    Ver más
+                    {{ "MEDIA_GALLERY.MORE_INFO" | translate}}
                 </a>
             </div>
             <swiper-container
@@ -72,7 +72,7 @@
                             <img
                               class="gallery__media-image"
                               src="{{'https://image.tmdb.org/t/p/w1280' + backdrop.file_path}}"
-                              alt="Backdrop de {{ media.title }}"
+                              [alt]="'MEDIA_GALLERY.BACKDROP_ALT' | translate:{ title: media.title }"
                               loading="lazy"
                             />
                         </a>

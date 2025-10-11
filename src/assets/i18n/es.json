@@ -66,6 +66,97 @@
   "MEDIA_LIST":{
     "SEASONS": "Temporadas",
     "SEASON": "Temporada"
+  },
+  "MEDIA_CAST":{
+    "TITLE": "Elenco",
+    "MORE_INFO":"Ver más",
+    "IMAGE_ALT": "Foto de {{name}}"
+  },
+  "MEDIA_GALLERY":{
+    "TITLE": "Galería",
+    "MORE_INFO":"Ver más",
+    "POSTERS": "Posters",
+    "BACKDROPS": "Backdrops",
+    "POSTER_ALT": "Poster de {{title}}",
+    "BACKDROP_ALT": "Backdrop de {{title}}"
+  },
+  "MEDIA_HERO":{
+    "MEDIA_ALT": "Poster de {{title}}",
+    "PLACEHOLDER_MESSAGE": "Póster no disponible",
+    "SEASONS": "Temporadas",
+    "SEASON": "Temporada"
+  },
+  "MEDIA_INFO":{
+    "NO_DATA": "Información no disponible.",
+    "GENERAL":{
+      "TITLE": "Información general",
+      "RELEASE_YEAR": "Fecha de lanzamiento",
+      "RUNTIME": "Duración",
+      "STATUS": "Estado",
+      "ORIGINAL_LANGUAGE": "Idioma original",
+      "WEBSITE": "Sitio web"
+    },
+    "FINANCES":{
+      "TITLE": "Información financiera",
+      "BUDGET": "Presupuesto",
+      "REVENUE": "Recaudación",
+      "EARNS": "Ganancias"
+    },
+    "ABOUT":{
+      "TITLE": "Sobre el show",
+      "SEASONS": "Numero de temporadas",
+      "EPISODES": "Numero de episodios",
+      "TYPE": "Tipo"
+    },
+    "RATING":{
+      "TITLE": "Calificación",
+      "VOTES": "Votos",
+      "NO_DATA": "Sin calificación"
+    },
+    "PRODUCTION":{
+      "TITLE": "Productoras"
+    }
+  },
+  "MEDIA_SEASONS":{
+    "TITLE": "Temporadas",
+    "EPISODES": "Episodios",
+    "EPISODE": "Episodio"
+  },
+  "MEDIA_SYNOPSIS":{
+    "TITLE": "Sinopsis",
+    "NO_DRESCRIPTION": "No hay Sinopsis",
+    "DIRECTOR": "Director:",
+    "WRITER": "Escritor:"
+  },
+  "MEDIA_TRAILER":{
+    "TITLE": "Trailer",
+    "NO_TRAILER": "No hay trailer disponible"
+  },
+  "MEDIA_WATCH":{
+    "TITLE": "Ver ahora",
+    "NO_TRAILER": "No hay trailer disponible",
+    "TAB_OPTIONS": {
+      "FLATRATE": "Streaming",
+      "BUY": "Comprar",
+      "RENT": "Alquilar"
+    },
+    "PROVIDER_LOGO": "Logo de la productora"
+  },
+  "GENRES": {
+    "ACTION": "Acción",
+    "ADVENTURE": "Aventura",
+    "ANIMATION": "Animación",
+    "COMEDY": "Comedia",
+    "DRAMA": "Dama",
+    "FANTASY": "Fantasía",
+    "SCI_FI_FANTASY": "Ciencia Ficción y Fantasía",
+    "ACTION_ADVENTURE": "Acción y Aventura",
+    "KIDS": "Infantil",
+    "NEWS": "Noticias",
+    "TALK": "Talk Show",
+    "REALITY": "Reality Show",
+    "WAR_POLITICS": "Guerra y Política",
+    "SOAP": "Telenovela"
   }
-  
+
 }

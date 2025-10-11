@@ -4,9 +4,11 @@ import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { RuntimeFormatPipe } from '../../../core/pipes/runtime-format-pipe';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-media-info',
-  imports: [ CommonModule, MatIcon, RuntimeFormatPipe ],
+  imports: [ CommonModule, MatIcon, RuntimeFormatPipe, TranslateModule ],
   templateUrl: './media-info.html',
   styleUrl: './media-info.scss'
 })

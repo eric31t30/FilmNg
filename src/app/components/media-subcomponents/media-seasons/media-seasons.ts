@@ -4,9 +4,11 @@ import { RouterModule } from '@angular/router';
 
 import { MatIcon } from '@angular/material/icon';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-media-seasons',
-  imports: [ CommonModule, RouterModule, MatIcon],
+  imports: [ CommonModule, RouterModule, MatIcon, TranslateModule],
   templateUrl: './media-seasons.html',
   styleUrl: './media-seasons.scss'
 })

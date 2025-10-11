@@ -1,5 +1,5 @@
 <section class="seasons">
-    <h2 class="seasons__title info-title">Temporadas</h2>
+    <h2 class="seasons__title info-title">{{ "MEDIA_SEASONS.TITLE" | translate}}</h2>
 
     <div class="seasons__container">
         @for (season of mainSeasons(); track season.season_number) {
@@ -30,7 +30,13 @@
                         </p>
                         •
                         <p class="seasons__season-episodes">
-                            {{season.episode_count}} episodios
+                            {{season.episode_count}} 
+                            @if (season.episode_count > 1) {
+                                {{ "MEDIA_SEASONS.EPISODES" | translate}}
+                            }@else{
+                                {{ "MEDIA_SEASONS.EPISODE" | translate}}
+                            }
+                            
                         </p>
                     </div>
                     
@@ -38,13 +44,9 @@
                         {{season.vote_average.toFixed(1)}}
                     </p>
 
- 
                     <mat-icon class="seasons__arrow">arrow_forward</mat-icon>
-              
                 </div>
             </div>
         }
-    
     </div>
-
 </section>
