@@ -354,6 +354,9 @@
     "TV": "Series",
     "RESULTS": "Resultados de busqueda para",
     "NO_RESULTS": "No tenemos películas que coincidan con tu búsqueda."
+  },
+  "PLACEHOLDER_NO_CONTENT":{
+    "TRY": "¡prueba otra búsqueda!"
   }
    
 }
