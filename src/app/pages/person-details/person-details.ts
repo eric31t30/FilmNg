@@ -10,9 +10,11 @@ import { PersonDetailsPlaceholder } from '../../shared/person-details-placeholde
 import { MatIcon } from '@angular/material/icon';
 import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeholder-no-content';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-person-details',
-  imports: [Placeholder, DatePipe, MatIcon, MediaList, CommonModule, RouterModule, PersonDetailsPlaceholder, PlaceholderNoContent],
+  imports: [Placeholder, DatePipe, MatIcon, MediaList, CommonModule, RouterModule, PersonDetailsPlaceholder, PlaceholderNoContent, TranslateModule],
   templateUrl: './person-details.html',
   styleUrl: './person-details.scss'
 })

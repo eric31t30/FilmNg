@@ -316,6 +316,37 @@
     "SORRY": "Lo sentimos",
     "TEXT": "La pagina que buscas no existe",
     "BUTTON": "Volver a la pagina principal"
+  },
+  "PERSON_DETAILS":{
+    "PLACEHOLDER_MESSAGE":"Imagen no disponible",
+    "AGE": "Años",
+    "DECEASED": "fallecid@",
+    "UNKNOWN": "Desconocido",
+    "PERSONAL_INFO":{
+      "TITLE": "Información personal",
+      "PROFESSION": "Profesion",
+      "GENDER": "Genero",
+      "BIRTHDAY": "Cumpleaños",
+      "DEATHDAY": "Fallecimiento",
+      "BIRTHPLACE": "Lugar de nacimiento"
+    },
+    "BIOGRAPHY":{
+      "TITLE": "Biografía",
+      "NO_BIO": "Biografia no disponible",
+      "EXPAND": "Ver mas",
+      "COLLAPSE": "Ver menos",
+      "UNKNOWN": "Desconocida"
+    },
+    "LAST_WORKS": "Ultimos trabajos de {{name}}",
+    "NO_AVAILABLE": "No disponible",
+    "PLACEHOLDER_ALT": "Imagen de placeholder",
+    "MOVIE": "Pelicula",
+    "TV": "Serie",
+    "ROLE": "Como",
+    "SELF": "Si mismo",
+    "SHOW_MORE": "Ver más",
+    "NO_RESULTS": "No se han encontrado trabajos de {{name}}",
+    "POPULAR_MOVIES": "Lo más visto de {{name}} en este momento"
   }
    
 }
