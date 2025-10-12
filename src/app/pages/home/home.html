@@ -10,19 +10,20 @@
     
         <app-media-list 
             class="movie-catalog__padding" 
-            category="Tendencias de la Semana" 
+            [category]=" 'HOME.CATEGORIES.WEEK' | translate" 
             [mediaList]="thisWeek()">
         </app-media-list>
 
         <app-media-list 
             class="movie-catalog__padding" 
-            category="Próximos Estrenos" 
+            [category]=" 'HOME.CATEGORIES.UPCOMING' | translate" 
             [mediaList]="upcomingMovies()">
         </app-media-list>
 
         <app-media-list 
             class="movie-catalog__padding" 
-            category="Series Populares" type="tv" 
+            [category]=" 'HOME.CATEGORIES.POPULAR_TV' | translate"  
+            type="tv" 
             [mediaList]="popularTv()">
         </app-media-list>
 
@@ -33,15 +34,19 @@
 
         <div class="top-container">
             <div class="top-container__text">
-                <h2>Top 10 películas de esta semana</h2>
+                <h2>{{ 'HOME.TOP_MOVIES' | translate}}</h2>
             </div>
             <div class="top-container__top-list">
                 <app-top-list [details]="thisWeek()"></app-top-list>
             </div>
-            <img class="top-container__background" src="/assets/background/wave.svg" alt="imagen de fondo" loading="lazy"
-                draggable="false">
+            <img 
+                class="top-container__background" 
+                src="/assets/background/wave.svg" 
+                [alt]=" 'HOME.ALT' | translate" 
+                loading="lazy"
+                draggable="false"
+            >
         </div>
-    
         <app-recommendations></app-recommendations>
     </section>
 }

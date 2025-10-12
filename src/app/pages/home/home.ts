@@ -12,10 +12,12 @@ import { RootSkeleton } from '../../shared/root-skeleton/root-skeleton';
 
 import { forkJoin } from 'rxjs';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MediaList, MovieShowcase, TopList, Recommendations, RootSkeleton],
+  imports: [CommonModule, Banner, MediaList, MovieShowcase, TopList, Recommendations, RootSkeleton, TranslateModule],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
