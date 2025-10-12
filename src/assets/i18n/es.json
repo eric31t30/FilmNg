@@ -276,6 +276,28 @@
     "INCLUDE_ADULT": "Incluir adultos",
     "RESET": "Reiniciar",
     "NO_RESULTS": "No tenemos películas que coincidan con tu búsqueda."
+  },
+  "GALLERY":{
+    "BACK": "Volver",
+    "IMAGES": {
+      "DECO": "Imág",
+      "REST": "enes"
+    },
+    "CAST": {
+      "DECO": "Elenco",
+      "REST": " y Equipo"
+    },
+    "SEASON": {
+      "DECO": "Temporadas",
+      "REST": " y Episodios"
+    },
+    "POSTERS": "Posters",
+    "BACKDROPS": "Backdrops",
+    "NO_RESULTS": {
+      "IMAGES": "No se han encontrado imagenes",
+      "CAST": "No se han encontrado actores",
+      "SEASON": "No se han encontrado temporadas"
+    }
   }
    
 }
