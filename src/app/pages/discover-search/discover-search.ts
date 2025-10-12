@@ -7,6 +7,7 @@ import { MatSliderModule } from '@angular/material/slider';
 
 import { PaginatedList } from '../../components/paginated-list/paginated-list';
 import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
+import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeholder-no-content';
 
 import { GenreMapService } from '../../core/services/genre-map';
 
@@ -14,7 +15,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-discover-search',
-  imports: [PaginatedList, MatIcon, MatExpansionModule, MatSliderModule, SkeletonList, TranslateModule],
+  imports: [PaginatedList, MatIcon, MatExpansionModule, MatSliderModule, SkeletonList, PlaceholderNoContent,TranslateModule],
   templateUrl: './discover-search.html',
   styleUrl: './discover-search.scss'
 })

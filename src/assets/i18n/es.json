@@ -274,7 +274,8 @@
     "RUNTIME": "Duración",
     "VOTES": "Cantidad de votos",
     "INCLUDE_ADULT": "Incluir adultos",
-    "RESET": "Reiniciar"
+    "RESET": "Reiniciar",
+    "NO_RESULTS": "No tenemos películas que coincidan con tu búsqueda."
   }
    
 }

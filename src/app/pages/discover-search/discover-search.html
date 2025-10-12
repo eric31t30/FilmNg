@@ -238,11 +238,11 @@
         (pageChange)="onPageChange($event)">
       </app-paginated-list>     
     }@else{
-      <div class="discover__none">
-        <p class="discover__none-text">No tenemos películas que coincidan con tu búsqueda.</p>
-        <img class="discover__none-icon" src="icons/sad.svg" alt="">
-        <p class="discover__none-text discover__none-text--cyan">¡prueba otra búsqueda!</p>
-      </div>
+      <app-placeholder-no-content 
+        class="discover__none" 
+        [message]="'DISCOVER.NO_RESULTS' | translate"
+      >
+      </app-placeholder-no-content>
     }
   </div>
 </section>
