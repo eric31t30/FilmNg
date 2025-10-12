@@ -19,6 +19,8 @@ import { MediaWatch } from '../../components/media-subcomponents/media-watch/med
 import { MediaInfo } from '../../components/media-subcomponents/media-info/media-info';
 import { MediaGallery } from '../../components/media-subcomponents/media-gallery/media-gallery';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-media-detail',
   standalone: true,
@@ -26,7 +28,8 @@ import { MediaGallery } from '../../components/media-subcomponents/media-gallery
     RouterModule, MovieDetailPlaceholder,
     MediaHero, MediaSynopsis, 
     MediaTrailer,MediaSeasons, MediaCast, 
-    MediaWatch, MediaInfo, MediaGallery
+    MediaWatch, MediaInfo, MediaGallery,
+    TranslateModule
   ],
   templateUrl: './media-detail.html',
   styleUrl: './media-detail.scss',

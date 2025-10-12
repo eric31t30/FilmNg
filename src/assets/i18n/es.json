@@ -307,6 +307,10 @@
     },
     "TOP_MOVIES": "Top 10 películas de esta semana",
     "ALT": "imagen de media"
+  },
+  "MEDIA_DETAIL":{
+    "SIMILAR": "Similares",
+    "RECOMMENDATIONS": "Recomendaciones"
   }
    
 }

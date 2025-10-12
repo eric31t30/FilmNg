@@ -59,7 +59,7 @@
                         @if (hasItems(similarMedia())) {
                             <div class="media-detail__similar">
                                 <app-media-list
-                                    category="Similares"
+                                    [category]=" 'MEDIA_DETAIL.SIMILAR' | translate"
                                     [type]="mediaType()"
                                     [mediaList]="similarMedia() ?? []"
                                     [autoPlay]="false">
@@ -70,7 +70,7 @@
                         @if (hasItems(recommendedMedia())) {
                             <div class="media-detail__recommendations">
                                 <app-media-list
-                                    category="recomendaciones"
+                                    [category]=" 'MEDIA_DETAIL.RECOMMENDATIONS' | translate"
                                     [type]="mediaType()"
                                     [mediaList]="recommendedMedia() ?? []"
                                     [autoPlay]="false">
@@ -78,10 +78,8 @@
                             </div>
                         }
                     </div>
-
                 </article>
             </div>
         }
     }
-
 </section>
