@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { MatIcon } from '@angular/material/icon';
@@ -7,11 +7,14 @@ import { MatSliderModule } from '@angular/material/slider';
 
 import { PaginatedList } from '../../components/paginated-list/paginated-list';
 import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
-import { mapGenre } from '../../shared/utils/mapGenre';
+
+import { GenreMapService } from '../../core/services/genre-map';
+
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-discover-search',
-  imports: [PaginatedList, MatIcon, MatExpansionModule, MatSliderModule, SkeletonList],
+  imports: [PaginatedList, MatIcon, MatExpansionModule, MatSliderModule, SkeletonList, TranslateModule],
   templateUrl: './discover-search.html',
   styleUrl: './discover-search.scss'
 })
@@ -19,6 +22,9 @@ export class DiscoverSearch implements OnInit{
 
   route = inject(ActivatedRoute)
   router = inject(Router)
+  genreMap = inject(GenreMapService)
+  translate = inject(TranslateService)
+
 
   mediaType = signal<'movie' | 'tv'>('movie');
 
@@ -52,25 +58,25 @@ export class DiscoverSearch implements OnInit{
   sortOptions = computed(() => {
     if (this.mediaType() === 'movie') {
       return [
-        { label: 'Más populares',   value: 'popularity.desc' },
-        { label: 'Menos populares', value: 'popularity.asc' },
-        { label: 'Más recientes',   value: 'release_date.desc' },
-        { label: 'Más antiguas',    value: 'release_date.asc' },
-        { label: 'Mejor puntuadas', value: 'vote_average.desc' },
-        { label: 'Peor puntuadas',  value: 'vote_average.asc' },
-        { label: 'Título A-Z',      value: 'original_title.asc' },
-        { label: 'Título Z-A',      value: 'original_title.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.POPULAR_DESC'), value: 'popularity.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.POPULAR_ASC'),  value: 'popularity.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RELEASE_DESC'), value: 'release_date.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RELEASE_ASC'),  value: 'release_date.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RATING_DESC'),  value: 'vote_average.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RATING_ASC'),   value: 'vote_average.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.TITLE_ASC'),    value: 'original_title.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.TITLE_DESC'),   value: 'original_title.desc' }
       ];
     } else {
       return [
-        { label: 'Más populares',   value: 'popularity.desc' },
-        { label: 'Menos populares', value: 'popularity.asc' },
-        { label: 'Más recientes',   value: 'first_air_date.desc' },
-        { label: 'Más antiguas',    value: 'first_air_date.asc' },
-        { label: 'Mejor puntuadas', value: 'vote_average.desc' },
-        { label: 'Peor puntuadas',  value: 'vote_average.asc' },
-        { label: 'Nombre A-Z',      value: 'name.asc' },
-        { label: 'Nombre Z-A',      value: 'name.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.POPULAR_DESC'), value: 'popularity.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.POPULAR_ASC'),  value: 'popularity.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RELEASE_DESC'), value: 'first_air_date.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RELEASE_ASC'),  value: 'first_air_date.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RATING_DESC'),  value: 'vote_average.desc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.RATING_ASC'),   value: 'vote_average.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.NAME_ASC'),     value: 'name.asc' },
+        { label: this.translate.instant('DISCOVER.SORT_SECTION.OPTIONS.NAME_DESC'),    value: 'name.desc' }
       ];
     }
   });
@@ -279,22 +285,14 @@ export class DiscoverSearch implements OnInit{
   }
 
   categoryType(value: string): string {
-    if (this.mediaType() === 'movie') {
-      switch (value) {
-        case 'popular':     return 'Películas populares';
-        case 'top_rated':   return 'Películas mejor valoradas';
-        case 'upcoming':    return 'Próximas películas';
-        case 'now_playing': return 'Películas en cines';
-        default: return 'No disponible';
-      }
+    const type = this.mediaType() === 'movie' ? 'MOVIE_CATEGORIES' : 'TV_CATEGORIES';
+    const key = `DISCOVER.${type}.${value}`;
+
+    const exists = this.translate.instant(key);
+    if (exists && exists !== key) {
+      return exists;
     } else {
-      switch (value) {
-        case 'popular':      return 'Series populares';
-        case 'top_rated':    return 'Series mejor valoradas';
-        case 'on_the_air':   return 'Series en emisión';
-        case 'airing_today': return 'Series que se emiten hoy';
-        default: return 'No disponible';
-      }
+      return this.translate.instant(`DISCOVER.${type}.default`);
     }
   }
 
@@ -305,6 +303,6 @@ export class DiscoverSearch implements OnInit{
   }
 
   getMappedGenre(genre: string){
-    return mapGenre(genre);
+    return this.genreMap.getGenreName(genre);
   }
 }

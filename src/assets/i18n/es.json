@@ -220,5 +220,61 @@
     "TITLE": "Top 10 semanal",
     "POSTER_ALT": "Póster no disponible",
     "PLACEHOLDER_MESSAGE": "Póster no disponible"
+  },
+  "DISCOVER":{
+    "TITLE_1": "Explora",
+    "TITLE_2": "a tu manera",
+    "MOVIE": "Peliculas",
+    "TV": "Series",
+    "MOVIE_CATEGORIES": {
+      "popular": "Películas populares",
+      "top_rated": "Películas mejor valoradas",
+      "upcoming": "Próximas películas",
+      "now_playing": "Películas en cines",
+      "default": "No disponible"
+    },
+    "TV_CATEGORIES": {
+      "popular": "Series populares",
+      "top_rated": "Series mejor valoradas",
+      "on_the_air": "Series en emisión",
+      "airing_today": "Series que se emiten hoy",
+      "default": "No disponible"
+    },
+    "SELECTED_GENRES": "Generos seleccionados:",
+    "FILTER_SEARCH": "Busqueda por filtros",
+    "FILTERS": "Filtros",
+    "FILTER": "Filtrar",
+    "SORT_SECTION":{
+      "TITLE": "Ordenar por",
+      "SORT": "Ordenar",
+      "OPTIONS":{
+        "POPULAR_DESC": "Más populares",
+        "POPULAR_ASC": "Menos populares",
+        "RELEASE_DESC": "Más recientes",
+        "RELEASE_ASC": "Más antiguas",
+        "RATING_DESC": "Mejor puntuadas",
+        "RATING_ASC": "Peor puntuadas",
+        "TITLE_ASC": "Título A-Z",
+        "TITLE_DESC": "Título Z-A",
+        "NAME_ASC": "Nombre A-Z",
+        "NAME_DESC": "Nombre Z-A"
+      }
+    },
+    "GENRES_SECTION":{
+      "TITLE": "Generos",
+      "SELECT_ALL": "Seleccionar todos"
+    },
+    "YEARS_SECTION":{
+      "TITLE": "Fecha de salida",
+      "FROM": "Desde",
+      "TO": "Hasta",
+      "YEAR": "Año"
+    },
+    "SCORE": "Puntuación",
+    "RUNTIME": "Duración",
+    "VOTES": "Cantidad de votos",
+    "INCLUDE_ADULT": "Incluir adultos",
+    "RESET": "Reiniciar"
   }
+   
 }
