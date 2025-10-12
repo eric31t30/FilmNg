@@ -311,6 +311,11 @@
   "MEDIA_DETAIL":{
     "SIMILAR": "Similares",
     "RECOMMENDATIONS": "Recomendaciones"
+  },
+  "PAGE-404":{
+    "SORRY": "Lo sentimos",
+    "TEXT": "La pagina que buscas no existe",
+    "BUTTON": "Volver a la pagina principal"
   }
    
 }
