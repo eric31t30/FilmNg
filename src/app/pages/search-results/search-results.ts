@@ -7,13 +7,16 @@ import { MatIcon } from '@angular/material/icon';
 import { PaginatedList } from '../../components/paginated-list/paginated-list';
 import { ViewportScroller } from '@angular/common';
 import { SkeletonList } from '../../shared/skeleton-list/skeleton-list';
+import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeholder-no-content';
 
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-search-results',
-  imports: [PaginatedList, SkeletonList, RouterModule, ReactiveFormsModule, MatIcon],
+  imports: [PaginatedList, SkeletonList, RouterModule, ReactiveFormsModule, MatIcon, TranslateModule, PlaceholderNoContent],
   templateUrl: './search-results.html',
   styleUrl: './search-results.scss'
 })
