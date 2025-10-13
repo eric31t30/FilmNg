@@ -40,19 +40,22 @@
     "SECTION_KNOW": {
       "TITLE": "Conoce",
       "ITEMS": {
-        "POPULAR": "⚬ Catálogo con películas populares, próximas y en tendencia. (acorde los datos de TMDB)",
+        "POPULAR": "⚬ Catálogo con películas y series populares, próximas y en tendencia. (acorde los datos de TMDB).",
         "TOP10": "⚬ Top 10 semanal.",
-        "DETAILS": "⚬ Página de detalles con fecha de estreno, sinopsis y reparto.",
-        "TRAILERS": "⚬ Visualización de trailers"
+        "DETAILS": "⚬ Página de detalles con fecha de estreno, sinopsis, reparto y mas.",
+        "TRAILERS": "⚬ Visualización de trailers.",
+        "SEARCH": "⚬ Busqueda de Peliculas y series en base a filtros.",
+        "TRANSLATION": "⚬ Traducciónes en varios idiomas." 
       }
     },
 
     "SECTION_TECH": {
       "TITLE": "Tecnologías",
       "ITEMS": {
-        "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js",
-        "API": "<strong>API:</strong> The Movie Database (TMDB)",
-        "DESIGN": "<strong>Diseño:</strong> Figma, SVG optimizado"
+        "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js.",
+        "API": "<strong>API:</strong> The Movie Database (TMDB).",
+        "DESIGN": "<strong>Diseño:</strong> Figma, SVG optimizado.",
+        "TRANSLATION" : "<strong>Traducción:</strong> ngx-translate."
       }
     },
 

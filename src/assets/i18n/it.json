@@ -35,31 +35,34 @@
     "it": "Italiano"
   },
   "ABOUT_PROJECT": {
-    "DESCRIPTION": "<strong>Filmng</strong> è un progetto personale creato per esercitarsi e migliorare le competenze nello sviluppo web. L'idea è esplorare i film e scoprire le tendenze, utilizzando dati in tempo reale dall'API di <strong>TMDB</strong>. Tutto con un design visivamente accattivante e facile da usare.",
+  "DESCRIPTION": "<strong>Filmng</strong> è un progetto personale creato per esercitarsi e migliorare le competenze nello sviluppo web. L’idea è esplorare film e scoprire cosa è di tendenza, utilizzando dati in tempo reale dall’API di <strong>TMDB</strong>. Tutto con un’interfaccia visivamente accattivante e facile da usare.",
 
-    "SECTION_KNOW": {
-      "TITLE": "Scopri",
-      "ITEMS": {
-        "POPULAR": "⚬ Catalogo con film popolari, imminenti e di tendenza (secondo i dati di TMDB).",
-        "TOP10": "⚬ Top 10 settimanale.",
-        "DETAILS": "⚬ Pagina dei dettagli con data di uscita, sinossi e cast.",
-        "TRAILERS": "⚬ Visualizzazione dei trailer."
-      }
-    },
-
-    "SECTION_TECH": {
-      "TITLE": "Tecnologie",
-      "ITEMS": {
-        "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js",
-        "API": "<strong>API:</strong> The Movie Database (TMDB)",
-        "DESIGN": "<strong>Design:</strong> Figma, SVG ottimizzato"
-      }
-    },
-
-    "SECTION_API": {
-      "TITLE": "API",
-      "DESCRIPTION": "Questo progetto utilizza l'<strong>API di The Movie Database (TMDB)</strong> per ottenere informazioni aggiornate sui film, come uscite, tendenze e trailer. Non è un prodotto commerciale, solo un progetto di apprendimento."
+  "SECTION_KNOW": {
+    "TITLE": "Scopri",
+    "ITEMS": {
+      "POPULAR": "⚬ Catalogo con film e serie TV popolari, prossime e di tendenza (in base ai dati di TMDB).",
+      "TOP10": "⚬ Top 10 settimanale.",
+      "DETAILS": "⚬ Pagina dei dettagli con data di uscita, sinossi, cast e altro.",
+      "TRAILERS": "⚬ Visualizzazione dei trailer.",
+      "SEARCH": "⚬ Ricerca di film e serie in base ai filtri.",
+      "TRANSLATION": "⚬ Traduzioni in più lingue."
     }
+  },
+
+  "SECTION_TECH": {
+    "TITLE": "Tecnologie",
+    "ITEMS": {
+      "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js.",
+      "API": "<strong>API:</strong> The Movie Database (TMDB).",
+      "DESIGN": "<strong>Design:</strong> Figma, SVG ottimizzato.",
+      "TRANSLATION": "<strong>Traduzione:</strong> ngx-translate."
+    }
+  },
+
+  "SECTION_API": {
+    "TITLE": "API",
+    "DESCRIPTION": "Questo progetto utilizza l’<strong>API di The Movie Database (TMDB)</strong> per ottenere informazioni aggiornate su film, uscite, tendenze e trailer. Non è un prodotto commerciale, ma un progetto di apprendimento."
+  }
   },
   "BANNER": {
     "NO_TITLE": "Titolo non disponibile",
