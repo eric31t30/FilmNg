@@ -41,7 +41,11 @@ export class Header implements OnInit{
   languages = [
     { code: 'en', name: 'Inglés' },
     { code: 'es', name: 'Español' },
-    { code: 'it', name: 'Italiano' }
+    { code: 'it', name: 'Italiano' },
+    { code: 'fr', name: 'Frances' },
+    { code: 'de', name: 'Aleman' },
+    { code: 'pt', name: 'Português' },
+    { code: 'ja', name: 'Japones' },
   ];
 
   constructor(

@@ -882,8 +882,11 @@
             }
         }
 
-        &__search-container {
+        &__language-options{   
+            gap: 20px;
+        }
 
+        &__search-container {
             width: 20%;
             gap: 5px;
             border-radius: 10px;

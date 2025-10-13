@@ -32,37 +32,38 @@
   "LANGUAGES": {
     "en": "Inglese",
     "es": "Spagnolo",
-    "it": "Italiano"
+    "it": "Italiano",
+    "fr": "Francese",
+    "de": "Tedesco",
+    "pt": "Portoghese",
+    "ja": "Giapponese"
   },
   "ABOUT_PROJECT": {
-  "DESCRIPTION": "<strong>Filmng</strong> è un progetto personale creato per esercitarsi e migliorare le competenze nello sviluppo web. L’idea è esplorare film e scoprire cosa è di tendenza, utilizzando dati in tempo reale dall’API di <strong>TMDB</strong>. Tutto con un’interfaccia visivamente accattivante e facile da usare.",
-
-  "SECTION_KNOW": {
-    "TITLE": "Scopri",
-    "ITEMS": {
-      "POPULAR": "⚬ Catalogo con film e serie TV popolari, prossime e di tendenza (in base ai dati di TMDB).",
-      "TOP10": "⚬ Top 10 settimanale.",
-      "DETAILS": "⚬ Pagina dei dettagli con data di uscita, sinossi, cast e altro.",
-      "TRAILERS": "⚬ Visualizzazione dei trailer.",
-      "SEARCH": "⚬ Ricerca di film e serie in base ai filtri.",
-      "TRANSLATION": "⚬ Traduzioni in più lingue."
+    "DESCRIPTION": "<strong>Filmng</strong> è un progetto personale creato per esercitarsi e migliorare le competenze nello sviluppo web. L’idea è esplorare film e scoprire cosa è di tendenza, utilizzando dati in tempo reale dall’API di <strong>TMDB</strong>. Tutto con un’interfaccia visivamente accattivante e facile da usare.",
+    "SECTION_KNOW": {
+      "TITLE": "Scopri",
+      "ITEMS": {
+        "POPULAR": "⚬ Catalogo con film e serie TV popolari, prossime e di tendenza (in base ai dati di TMDB).",
+        "TOP10": "⚬ Top 10 settimanale.",
+        "DETAILS": "⚬ Pagina dei dettagli con data di uscita, sinossi, cast e altro.",
+        "TRAILERS": "⚬ Visualizzazione dei trailer.",
+        "SEARCH": "⚬ Ricerca di film e serie in base ai filtri.",
+        "TRANSLATION": "⚬ Traduzioni in più lingue."
+      }
+    },
+    "SECTION_TECH": {
+      "TITLE": "Tecnologie",
+      "ITEMS": {
+        "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js.",
+        "API": "<strong>API:</strong> The Movie Database (TMDB).",
+        "DESIGN": "<strong>Design:</strong> Figma, SVG ottimizzato.",
+        "TRANSLATION": "<strong>Traduzione:</strong> ngx-translate."
+      }
+    },
+    "SECTION_API": {
+      "TITLE": "API",
+      "DESCRIPTION": "Questo progetto utilizza l’<strong>API di The Movie Database (TMDB)</strong> per ottenere informazioni aggiornate su film, uscite, tendenze e trailer. Non è un prodotto commerciale, ma un progetto di apprendimento."
     }
-  },
-
-  "SECTION_TECH": {
-    "TITLE": "Tecnologie",
-    "ITEMS": {
-      "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js.",
-      "API": "<strong>API:</strong> The Movie Database (TMDB).",
-      "DESIGN": "<strong>Design:</strong> Figma, SVG ottimizzato.",
-      "TRANSLATION": "<strong>Traduzione:</strong> ngx-translate."
-    }
-  },
-
-  "SECTION_API": {
-    "TITLE": "API",
-    "DESCRIPTION": "Questo progetto utilizza l’<strong>API di The Movie Database (TMDB)</strong> per ottenere informazioni aggiornate su film, uscite, tendenze e trailer. Non è un prodotto commerciale, ma un progetto di apprendimento."
-  }
   },
   "BANNER": {
     "NO_TITLE": "Titolo non disponibile",
@@ -165,7 +166,7 @@
   },
   "MEDIA_SYNOPSIS": {
     "TITLE": "Sinossi",
-    "NO_DRESCRIPTION": "Nessuna sinossi disponibile",
+    "NO_DESCRIPTION": "Nessuna sinossi disponibile",
     "DIRECTOR": "Regista:",
     "WRITER": "Sceneggiatore:"
   },

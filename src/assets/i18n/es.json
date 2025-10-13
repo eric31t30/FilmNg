@@ -32,11 +32,14 @@
   "LANGUAGES": {
     "en": "Inglés",
     "es": "Español",
-    "it": "Italiano"
+    "it": "Italiano",
+    "fr": "Frances",
+    "de": "Aleman",
+    "pt": "Português",
+    "ja": "Japones"
   },
   "ABOUT_PROJECT": {
     "DESCRIPTION": "<strong>Filmng</strong> es un proyecto personal creado para practicar y mejorar habilidades en desarrollo web. La idea es explorar películas y descubrir lo que está en tendencia, usando datos en tiempo real de la API de <strong>TMDB</strong>. Todo con un enfoque visual atractivo y fácil de usar.",
-
     "SECTION_KNOW": {
       "TITLE": "Conoce",
       "ITEMS": {
@@ -48,7 +51,6 @@
         "TRANSLATION": "⚬ Traducciónes en varios idiomas." 
       }
     },
-
     "SECTION_TECH": {
       "TITLE": "Tecnologías",
       "ITEMS": {
@@ -58,7 +60,6 @@
         "TRANSLATION" : "<strong>Traducción:</strong> ngx-translate."
       }
     },
-
     "SECTION_API": {
       "TITLE": "API",
       "DESCRIPTION": "Este proyecto usa la <strong>API de The Movie Database (TMDB)</strong> para obtener información actualizada de películas, como estrenos, tendencias y trailers. No es un producto comercial, solo un proyecto de aprendizaje."
@@ -165,7 +166,7 @@
   },
   "MEDIA_SYNOPSIS":{
     "TITLE": "Sinopsis",
-    "NO_DRESCRIPTION": "No hay Sinopsis",
+    "NO_DESCRIPTION": "No hay Sinopsis",
     "DIRECTOR": "Director:",
     "WRITER": "Escritor:"
   },
@@ -367,5 +368,4 @@
   "PLACEHOLDER_NO_CONTENT":{
     "TRY": "¡prueba otra búsqueda!"
   }
-   
 }

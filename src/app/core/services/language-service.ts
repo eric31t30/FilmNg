@@ -6,7 +6,11 @@ export class LanguageService {
   private langMap: Record<string, string> = {
     en: 'en-US',
     es: 'es-MX',
-    it: 'it-IT'
+    it: 'it-IT',
+    fr: 'fr-FR',
+    de: 'de-DE',
+    pt: 'pt-BR',
+    ja: 'ja-JP',
   };
 
   private currentLang$ = new BehaviorSubject<string>(
