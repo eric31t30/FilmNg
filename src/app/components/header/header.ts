@@ -10,6 +10,7 @@ import { MatIcon } from '@angular/material/icon';
 
 import { TranslateService } from '@ngx-translate/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   selector: 'app-header',
@@ -37,31 +38,37 @@ export class Header implements OnInit{
 
   openLanguage = false;
   selectedLanguage = 'en';
-
   languages = [
     { code: 'en', name: 'Inglés' },
     { code: 'es', name: 'Español' },
     { code: 'it', name: 'Italiano' }
   ];
 
-  constructor(private translate: TranslateService) {
-    const savedLang = localStorage.getItem('lang');
+  constructor(
+    private translate: TranslateService,
+    private langService: LanguageService
+  ) {
+    const savedLang = localStorage.getItem('lang') || 'en';
 
     this.translate.addLangs(['en', 'es', 'it']);
-    this.selectedLanguage = savedLang || 'en';
-
     this.translate.setDefaultLang('en');
-    this.translate.use(this.selectedLanguage);
+    this.translate.use(savedLang);
+
+    this.selectedLanguage = savedLang;
+    this.langService.setLanguage(savedLang);
   }
 
   switchLanguage(lang: string) {
     this.openLanguage = false;
     this.selectedLanguage = lang;
-    this.translate.use(lang);
 
+    this.translate.use(lang);
     localStorage.setItem('lang', lang);
 
+    this.langService.setLanguage(lang);
+
     console.log(`🌐 Idioma cambiado a: ${lang}`);
+    location.reload()
   }
 
   category(type: 'movie' | 'tv') {

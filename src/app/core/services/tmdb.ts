@@ -4,21 +4,22 @@ import { forkJoin, switchMap, map, of, Observable  } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 import { TMDB_CONFIG, TMDB_FILTER_CONFIG } from '../config/tmdb.config';
+import { LanguageService } from './language-service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TmdbService {
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private langService: LanguageService
+  ) {}
 
   private  apiKey = TMDB_CONFIG.apiKey;
   private  baseUrl = TMDB_CONFIG.baseUrl;
 
   private readonly filterConfig = TMDB_FILTER_CONFIG;
-
-  language = 'es-MX';
-  // eeuuLanguage = 'en-US';
 
   getMediaList(
     mediaType: 'movie' | 'tv',
@@ -28,7 +29,7 @@ export class TmdbService {
     useTrending: boolean = false
   ) {
     const trending = useTrending ? `/trending/${mediaType}/${list}` : `/${mediaType}/${list}`;
-    const url = `${this.baseUrl}${trending}?api_key=${this.apiKey}&language=${this.language}&page=${page}`;
+    const url = `${this.baseUrl}${trending}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
@@ -55,7 +56,7 @@ export class TmdbService {
   //para usar el trending el usetrending deber ser true y list deber ser week o day 
 
   getMoviesDetails(id: number, appendToResponse?: string) {
-    let url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=${this.language}`;
+    let url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
     
     if (appendToResponse) {
       url += `&append_to_response=${appendToResponse}`;
@@ -73,7 +74,7 @@ export class TmdbService {
     id: number, 
     appendToResponse?: string
   ) {
-    let url = `${this.baseUrl}/${mediaType}/${id}?api_key=${this.apiKey}&language=${this.language}`;
+    let url = `${this.baseUrl}/${mediaType}/${id}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
 
     if (appendToResponse) {
       url += `&append_to_response=${appendToResponse}`;
@@ -95,7 +96,7 @@ export class TmdbService {
     useTrending: boolean = false
   ) {
     const trending = useTrending ? `/trending/${mediaType}/${list}` : `/${mediaType}/${list}`;
-    const url = `${this.baseUrl}${trending}?api_key=${this.apiKey}&language=${this.language}&page=${page}`;
+    const url = `${this.baseUrl}${trending}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
@@ -136,7 +137,7 @@ export class TmdbService {
     page: number = 1,
     requiredFields: string[] = []
   ) {
-    const url = `${this.baseUrl}/${mediaType}/${id}/${relation}?api_key=${this.apiKey}&language=${this.language}&page=${page}`;
+    const url = `${this.baseUrl}/${mediaType}/${id}/${relation}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
@@ -166,7 +167,7 @@ export class TmdbService {
     query: string,
     page: number = 1
   ) {
-    const url = `${this.baseUrl}/search/${mediaType}?api_key=${this.apiKey}&language=${this.language}&query=${encodeURIComponent(query)}&page=${page}`;
+    const url = `${this.baseUrl}/search/${mediaType}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}&query=${encodeURIComponent(query)}&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
@@ -182,7 +183,7 @@ export class TmdbService {
   }
 
   getGenresList(mediaType: 'movie' | 'tv') {
-    const url = `${this.baseUrl}/genre/${mediaType}/list?api_key=${this.apiKey}&language=${this.language}`;
+    const url = `${this.baseUrl}/genre/${mediaType}/list?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
     return this.http.get<any>(url).pipe(
       catchError(err => {
         console.warn(`❌ Error en getGenresList(${mediaType}):`, err);
@@ -198,7 +199,7 @@ export class TmdbService {
     page: number = 1
   ) {
     const genreParam = ids.join(',');
-    const url = `${this.baseUrl}/discover/${mediaType}?api_key=${this.apiKey}&language=${this.language}&with_genres=${genreParam}&page=${page}`;
+    const url = `${this.baseUrl}/discover/${mediaType}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}&with_genres=${genreParam}&page=${page}`;
 
     return this.http.get<any>(url).pipe(
       catchError(err => {
@@ -209,7 +210,7 @@ export class TmdbService {
   }
 
   getPersonDetails(id: number) {
-    const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=${this.language}`;
+    const url = `${this.baseUrl}/person/${id}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
 
     return this.http.get<any>(url).pipe(
       catchError(err => {
@@ -220,7 +221,7 @@ export class TmdbService {
   }
 
   getPersonSocialMedia(id: number) {
-    const url = `${this.baseUrl}/person/${id}/external_ids?api_key=${this.apiKey}&language=${this.language}`;
+    const url = `${this.baseUrl}/person/${id}/external_ids?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
 
     return this.http.get<any>(url).pipe(
       catchError(err => {
@@ -231,7 +232,7 @@ export class TmdbService {
   }
 
   getPersonCredits(personId: number, mediaType: 'movie' | 'tv' = 'movie'): Observable<{ cast: any[]; crew: any[] }> {
-    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=${this.language}`;
+    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
     
     return this.http.get<any>(url).pipe(
       map(data => ({
@@ -250,7 +251,7 @@ export class TmdbService {
     personId: number,
     quantity: number = 10
   ): Observable<{ cast: any[]; crew: any[] }> {
-    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=${this.language}`;
+    const url = `${this.baseUrl}/person/${personId}/${mediaType}_credits?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
 
     return this.http.get<any>(url).pipe(
       catchError((err) => {
@@ -296,7 +297,7 @@ export class TmdbService {
   getDiscover(type: 'movie' | 'tv', filters: Record<string, any>): Observable<any> {
     let params = new HttpParams()
       .set('api_key', this.apiKey)
-      .set('language', '${this.language}');
+      .set('language', '${this.langService.tmdbLang}');
       
     for (const key of this.filterConfig[type]) {
       if (filters[key] !== undefined && filters[key] !== null && filters[key] !== '') {
@@ -311,7 +312,7 @@ export class TmdbService {
   }
 
   getSeason(id: number, season: number): Observable<any> {
-    const url = `${this.baseUrl}/tv/${id}/season/${season}?api_key=${this.apiKey}&language=${this.language}`;
+    const url = `${this.baseUrl}/tv/${id}/season/${season}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
     return this.http.get<any>(url);
   }
 
