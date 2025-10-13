@@ -29,6 +29,11 @@
     "VISUAL_EFFECTS": "Visual Effects",
     "LIGHTING": "Lighting"
   },
+  "LANGUAGES": {
+    "en": "English",
+    "es": "Spanish",
+    "it": "Italian"
+  },
   "ABOUT_PROJECT": {
     "DESCRIPTION": "<strong>Filmng</strong> is a personal project created to practice and improve web development skills. The idea is to explore movies and discover what's trending, using real-time data from the <strong>TMDB</strong> API — all with a visually appealing and user-friendly design.",
 
@@ -119,6 +124,7 @@
     "SEASON": "Season"
   },
   "MEDIA_INFO": {
+    "TITLE": "Details",
     "NO_DATA": "Information not available.",
     "GENERAL": {
       "TITLE": "General Information",

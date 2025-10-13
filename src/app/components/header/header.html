@@ -89,13 +89,12 @@
                     </div>
                 
                     <div class="header__language-options" [class.header__language-options--active]="openLanguage">
-                        @for( language of languages; track $index) {
-                            <a 
+                        @for(language of languages; track $index) {
+                            <a  
                                 class="header__language-option" 
                                 (click)="switchLanguage(language.code)"
-                                [class.language-selected]="language.code === selectedLanguage"
-                            >
-                            {{ language.name }}
+                                [class.language-selected]="language.code === selectedLanguage">
+                                {{ 'LANGUAGES.' + language.code | translate }}
                             </a>
                         }
                     </div>
@@ -189,13 +188,13 @@
             </div>
         
             <div class="nav__language-options" [class.nav__language-options--active]="openLanguage">
-                @for( language of languages; track $index) {
-                    <a
+                @for(language of languages; track $index) {
+                    <a  
                         class="nav__language-option" 
                         (click)="switchLanguage(language.code)"
                         [class.language-selected]="language.code === selectedLanguage"
                     >
-                        {{ language.name }}
+                        {{ 'LANGUAGES.' + language.code | translate }}
                     </a>
                 }
             </div>
