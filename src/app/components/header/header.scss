@@ -99,6 +99,10 @@
         display: none;
         z-index: var(--z-index-5);
     }
+
+    &__options {
+        display: none;
+    }
 }
 
 .nav{
@@ -124,68 +128,6 @@
 
     &__nav-active {
         transform: translateX(0%);
-    }
-
-    &__language-container{
-        @include flexbox();
-
-        position: relative;
-        width: 100%;
-    }
-
-    &__language{
-        @include flexbox(
-            $direction: row
-        );
-        padding: 0px 10px;
-        border: 2px solid rgba(255, 255, 255, .2);
-        gap: 10px;
-        border-radius: 10px;
-        cursor: pointer;
-
-        img{
-            width: 30px;
-            height: 30px;
-        }
-    }
-
-    &__selected-language{
-        @include text-style(
-            $size: var(--font-size-regular),
-        );
-    }
-
-    &__language-separator{
-        @include text-style(
-            $size: var(--font-size-regular),
-            $color: rgba(255, 255, 255, .2)
-        );
-    }
-
-    &__language-options{
-        @include flexbox();
-
-        position: absolute;
-        top: 50px;
-        gap: 15px;
-        list-style: none;
-        border: 1px solid rgba(255, 255, 255, .2);
-        border-radius: 10px;
-        padding: 10px;
-        transition: all .2s ease;
-        opacity: 0;
-    }
-
-    &__language-options--active{
-        opacity: 1;
-    }
-
-    &__language-option{
-        @include text-style(
-            $size: var(--font-size-regular),
-        );
-
-        font-weight: 300;
     }
 
     &__close-icon {
@@ -298,6 +240,74 @@
             }
         }
     }
+
+    &__language-container{
+        @include flexbox();
+
+        position: relative;
+        width: 100%;
+    }
+
+    &__language{
+        @include flexbox(
+            $direction: row
+        );
+        padding: 0px 10px;
+        border: 2px solid rgba(255, 255, 255, .2);
+        gap: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+
+        img{
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    &__selected-language{
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+    }
+
+    &__language-separator{
+        @include text-style(
+            $size: var(--font-size-regular),
+            $color: rgba(255, 255, 255, .2)
+        );
+    }
+
+    &__language-options{
+        @include flexbox();
+
+        position: absolute;
+        top: 50px;
+        gap: 15px;
+        list-style: none;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        padding: 10px;
+        transition: all .2s ease;
+        opacity: 0;
+    }
+
+    &__language-options--active{
+        opacity: 1;
+    }
+
+    &__language-option{
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+
+        font-weight: 300;
+        cursor: pointer;
+    }
+}
+
+.language-selected{
+    color: var(--primary-color) !important;
+    pointer-events: none;
 }
 
 //media queries
@@ -412,46 +422,6 @@
             font-weight: 500;
         }
 
-        &__language-container {
-            margin-top: 20px;
-        }
-
-        &__language {
-            padding: 5px 15px;
-            gap: 15px;
-
-            img {
-                width: 40px;
-                height: 40px;
-            }
-        }
-
-        &__selected-language {
-            @include text-style(
-                $size: calc(var(--font-size-regular) + .2rem),
-            );
-        }
-
-        &__language-separator {
-            @include text-style(
-                $size: calc(var(--font-size-regular) + .2rem),
-                $color: rgba(255, 255, 255, .2)
-            );
-        }
-
-        &__language-options {
-            top: 80px;
-            gap: 15px;
-            padding: 20px;
-            gap: 20px;
-        }
-
-        &__language-option {
-            @include text-style(
-                $size: calc(var(--font-size-regular) + .2rem),
-            );
-        }
-
         &__close-icon {
             @include icon-size(
                 $size: 3rem,
@@ -501,6 +471,46 @@
                     color: var(--primary-color);
                 }
             }
+        }
+
+        &__language-container {
+            margin-top: 20px;
+        }
+
+        &__language {
+            padding: 5px 15px;
+            gap: 15px;
+
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        &__selected-language {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+
+        &__language-separator {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .2)
+            );
+        }
+
+        &__language-options {
+            top: 80px;
+            gap: 15px;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        &__language-option {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
         }
     }
 }
@@ -567,6 +577,30 @@
                    color: var(--primary-color);
                 }
             }
+        }
+
+        &__selected-language {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
+        }
+
+        &__language-separator {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+                $color: rgba(255, 255, 255, .2)
+            );
+        }
+
+        &__language-options {
+            padding: 25px 20px;
+            gap: 30px;
+        }
+
+        &__language-option {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .4rem),
+            );
         }
     }
     
@@ -676,13 +710,104 @@
             }
         }
 
+        &__options{
+            @include flexbox(
+                $justify: space-between,
+                $direction: row
+            );
+
+            gap: 20px;
+            height: 100%;
+            z-index: var(--z-index-3);
+        }
+
+        &__language-container{
+            @include flexbox();
+
+            width: auto;
+            height: 100%;
+            z-index: var(--z-index-3);  
+        }
+
+        &__language{
+            @include flexbox(
+                $direction: row
+            );
+            padding: 8px;
+            border: 2px solid rgba(255, 255, 255, .2);
+            gap: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all .3s ease;
+            
+            img{
+                width: 22px;
+                height: 22px;
+            }
+
+            &:hover{
+                border-color: rgba(14, 236, 244, .5);
+            }
+        }
+
+        &__selected-language{
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+            );
+        }
+
+        &__language-separator{
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+                $color: rgba(255, 255, 255, .2)
+            );
+        }
+
+        &__language-options{
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-auto-rows: 1fr;
+            align-items: center;
+        
+            gap: 10px 20px;
+            position: absolute;
+            top: 75px;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all .3s ease;
+            opacity: 0;
+            pointer-events: all;
+            background: linear-gradient(30deg,
+                rgba(60, 66, 185, .2) 0%,
+                rgba(0, 0, 0, .5) 50%,
+                rgba(60, 66, 185, .2) 100%
+            );
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        
+            box-shadow: inset 0px 0px 5px rgba(60, 66, 185, .5);
+        }
+
+        &__language-options--active{
+            opacity: 1;
+        }
+
+        &__language-option{
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .1rem),
+            );
+
+            font-weight: 300;
+            cursor: pointer;
+        }
+
         &__search-container {
             @include flexbox(
                 $justify: space-between,
                 $direction: row
             );
 
-            width: 25%;
+            flex: 1;
             gap: 2px;
             border-radius: 10px;
             padding: 5px 15px;
@@ -741,6 +866,22 @@
             width: 180px;
         }
 
+        &__language{
+            @include flexbox(
+                $direction: row
+            );
+            padding: 8px;
+            border: 2px solid rgba(255, 255, 255, .2);
+            gap: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            
+            img{
+                width: 20px;
+                height: 20px;
+            }
+        }
+
         &__search-container {
 
             width: 20%;
@@ -755,7 +896,6 @@
                 $size: 1.8rem,
             );
         }
-
 
         &__search-input {
             @include text-style(

@@ -59,6 +59,9 @@ export class Header implements OnInit{
   }
 
   switchLanguage(lang: string) {
+
+    location.reload();
+    
     this.openLanguage = false;
     this.selectedLanguage = lang;
 
@@ -68,7 +71,6 @@ export class Header implements OnInit{
     this.langService.setLanguage(lang);
 
     console.log(`🌐 Idioma cambiado a: ${lang}`);
-    location.reload()
   }
 
   category(type: 'movie' | 'tv') {

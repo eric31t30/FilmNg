@@ -24,7 +24,7 @@
                     <h2 
                         class="header__title-dropdown" 
                         [class.header__title-dropdown--active]="openMovie" 
-                        (click)="openMovie = !openMovie; openTv = false"
+                        (click)="openMovie = !openMovie; openTv = false; openLanguage = false"
                     >
                         {{ "HEADER.CATEGORIES.MOVIES.TITLE" | translate }}
                     </h2>
@@ -49,7 +49,7 @@
                     <h2 
                         class="header__title-dropdown" 
                         [class.header__title-dropdown--active]="openTv"
-                        (click)="openTv = !openTv; openMovie = false"
+                        (click)="openTv = !openTv; openMovie = false; openLanguage = false"
                     >
                         {{ "HEADER.CATEGORIES.TV.TITLE" | translate }}
                     </h2>
@@ -79,18 +79,41 @@
             
             <!-- aparecen cuando se llega a 1280px -->
 
-            <div class="header__search-container">
-                <div class="header__icon-container">
-                    <mat-icon class="header__search-icon">search</mat-icon>
+            <div class="header__options">
+                <div class="header__language-container">
+                    <div 
+                        class="header__language" 
+                        (click)="openLanguage = !openLanguage; openMovie = false; openTv = false"
+                    >
+                        <img src="/icons/language.svg" alt="language">
+                    </div>
+                
+                    <div class="header__language-options" [class.header__language-options--active]="openLanguage">
+                        @for( language of languages; track $index) {
+                            <a 
+                                class="header__language-option" 
+                                (click)="switchLanguage(language.code)"
+                                [class.language-selected]="language.code === selectedLanguage"
+                            >
+                            {{ language.name }}
+                            </a>
+                        }
+                    </div>
                 </div>
-               
-                <input
-                    class="header__search-input"
-                    type="text"
-                    [formControl]="searchControl"
-                    [placeholder]="'HEADER.SEARCH' | translate"
-                    (keyup.enter)="onSearch()"
-                />
+
+                <div class="header__search-container">
+                    <div class="header__icon-container">
+                        <mat-icon class="header__search-icon">search</mat-icon>
+                    </div>
+                
+                    <input
+                        class="header__search-input"
+                        type="text"
+                        [formControl]="searchControl"
+                        [placeholder]="'HEADER.SEARCH' | translate"
+                        (keyup.enter)="onSearch()"
+                    />
+                </div>
             </div>
         
         </div>
@@ -167,7 +190,13 @@
         
             <div class="nav__language-options" [class.nav__language-options--active]="openLanguage">
                 @for( language of languages; track $index) {
-                    <a class="nav__language-option" (click)="switchLanguage(language.code)">{{ language.name }}</a>
+                    <a
+                        class="nav__language-option" 
+                        (click)="switchLanguage(language.code)"
+                        [class.language-selected]="language.code === selectedLanguage"
+                    >
+                        {{ language.name }}
+                    </a>
                 }
             </div>
         </div>

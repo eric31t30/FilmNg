@@ -143,9 +143,7 @@ export class MediaDetail implements OnInit{
 
     // Details
     const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
-    this.media.set(adapted);
-    console.log(this.media().production_companies);
-    
+    this.media.set(adapted);  
     
     // Trailer
     let trailer = details.videos.results.filter((video: any) => 
@@ -186,9 +184,7 @@ export class MediaDetail implements OnInit{
     this.mediaDirector.set(this.media().director) 
     this.mediaWriter.set(this.media().writer)
 
-    this.creation.set(this.media().creation);
-    console.log(this.creation());
-    
+    this.creation.set(this.media().creation);  
 
     // Idioma original
 
