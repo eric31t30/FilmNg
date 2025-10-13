@@ -8,6 +8,7 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 import { TmdbService } from '../../core/services/tmdb';
 import { MatIcon } from '@angular/material/icon';
 
+import { TranslateService } from '@ngx-translate/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -33,6 +34,35 @@ export class Header implements OnInit{
   openCategories = false;
   openTv = false;
   openMovie = false;
+
+  openLanguage = false;
+  selectedLanguage = 'en';
+
+  languages = [
+    { code: 'en', name: 'Inglés' },
+    { code: 'es', name: 'Español' },
+    { code: 'it', name: 'Italiano' }
+  ];
+
+  constructor(private translate: TranslateService) {
+    const savedLang = localStorage.getItem('lang');
+
+    this.translate.addLangs(['en', 'es', 'it']);
+    this.selectedLanguage = savedLang || 'en';
+
+    this.translate.setDefaultLang('en');
+    this.translate.use(this.selectedLanguage);
+  }
+
+  switchLanguage(lang: string) {
+    this.openLanguage = false;
+    this.selectedLanguage = lang;
+    this.translate.use(lang);
+
+    localStorage.setItem('lang', lang);
+
+    console.log(`🌐 Idioma cambiado a: ${lang}`);
+  }
 
   category(type: 'movie' | 'tv') {
     if (type === 'movie') {

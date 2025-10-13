@@ -1,14 +1,44 @@
 {
+  "GENRES": {
+    "ACTION": "Action",
+    "ADVENTURE": "Adventure",
+    "ANIMATION": "Animation",
+    "COMEDY": "Comedy",
+    "DRAMA": "Drama",
+    "FANTASY": "Fantasy",
+    "SCI_FI_FANTASY": "Sci-Fi & Fantasy",
+    "ACTION_ADVENTURE": "Action & Adventure",
+    "KIDS": "Kids",
+    "NEWS": "News",
+    "TALK": "Talk Show",
+    "REALITY": "Reality Show",
+    "WAR_POLITICS": "War & Politics",
+    "SOAP": "Soap Opera"
+  },
+  "CREW": {
+    "ACTING": "Acting",
+    "DIRECTING": "Directing",
+    "WRITING": "Writing",
+    "PRODUCTION": "Production",
+    "EDITING": "Editing",
+    "SOUND": "Sound",
+    "CAMERA": "Camera",
+    "ART": "Art",
+    "COSTUME_MAKEUP": "Costume & Makeup",
+    "CREW": "Crew",
+    "VISUAL_EFFECTS": "Visual Effects",
+    "LIGHTING": "Lighting"
+  },
   "ABOUT_PROJECT": {
-    "DESCRIPTION": "<strong>Filmng</strong> is a personal project created to practice and improve web development skills. The idea is to explore movies and discover what's trending using real-time data from the <strong>TMDB</strong> API. All with an attractive and easy-to-use visual focus.",
+    "DESCRIPTION": "<strong>Filmng</strong> is a personal project created to practice and improve web development skills. The idea is to explore movies and discover what's trending, using real-time data from the <strong>TMDB</strong> API — all with a visually appealing and user-friendly design.",
 
     "SECTION_KNOW": {
-      "TITLE": "Discover",
+      "TITLE": "Explore",
       "ITEMS": {
-        "POPULAR": "⚬ Catalog with popular, upcoming, and trending movies. (based on TMDB data)",
+        "POPULAR": "⚬ Catalog with popular, upcoming, and trending movies (based on TMDB data).",
         "TOP10": "⚬ Weekly Top 10.",
         "DETAILS": "⚬ Detail page with release date, synopsis, and cast.",
-        "TRAILERS": "⚬ Trailer viewing"
+        "TRAILERS": "⚬ Trailer viewing support."
       }
     },
 
@@ -23,11 +53,309 @@
 
     "SECTION_API": {
       "TITLE": "API",
-      "DESCRIPTION": "This project uses <strong>The Movie Database (TMDB)</strong> API to fetch updated information about movies such as releases, trends, and trailers. It’s not a commercial product, just a learning project."
+      "DESCRIPTION": "This project uses the <strong>The Movie Database (TMDB) API</strong> to fetch up-to-date movie information such as releases, trends, and trailers. It’s not a commercial product, only a learning project."
     }
   },
   "BANNER": {
-    "NO_TITLE": "nou,pa"
-
+    "NO_TITLE": "Title not available",
+    "MORE_INFO": "View more",
+    "BACKDROP_ALT": "{{title}} backdrop",
+    "BANNER.ALT": "media image"
+  },
+  "FOOTER": {
+    "SLOGAN": "Discover, explore, and enjoy the world of cinema.",
+    "MENU": {
+      "HOME": "Home",
+      "ABOUT_PROJECT": "About the project",
+      "TMDB": "TMDB"
+    },
+    "COPYRIGHT": "© 2025 filmng. Made with {{icon}} for movie lovers.",
+    "CREDITS": "Data provided by TMDB"
+  },
+  "HEADER": {
+    "SEARCH": "Search for movies or TV shows",
+    "CATEGORIES": {
+      "MOVIES": {
+        "TITLE": "Movies",
+        "TYPES": {
+          "UPCOMING": "Upcoming",
+          "POPULAR": "Popular",
+          "TOP_RATED": "Top Rated",
+          "NOW_PLAYING": "Now Playing"
+        }
+      },
+      "TV": {
+        "TITLE": "TV Shows",
+        "TYPES": {
+          "AIRING_TODAY": "Airing Today",
+          "ON_THE_AIR": "On The Air",
+          "POPULAR": "Popular",
+          "TOP_RATED": "Top Rated"
+        }
+      }
+    }
+  },
+  "MEDIA_LIST": {
+    "SEASONS": "Seasons",
+    "SEASON": "Season"
+  },
+  "MEDIA_CAST": {
+    "TITLE": "Cast",
+    "MORE_INFO": "View more",
+    "IMAGE_ALT": "Photo of {{name}}"
+  },
+  "MEDIA_GALLERY": {
+    "TITLE": "Gallery",
+    "MORE_INFO": "View more",
+    "POSTERS": "Posters",
+    "BACKDROPS": "Backdrops",
+    "POSTER_ALT": "{{title}} poster",
+    "BACKDROP_ALT": "{{title}} backdrop"
+  },
+  "MEDIA_HERO": {
+    "MEDIA_ALT": "{{title}} poster",
+    "PLACEHOLDER_MESSAGE": "Poster not available",
+    "SEASONS": "Seasons",
+    "SEASON": "Season"
+  },
+  "MEDIA_INFO": {
+    "NO_DATA": "Information not available.",
+    "GENERAL": {
+      "TITLE": "General Information",
+      "RELEASE_YEAR": "Release Date",
+      "RUNTIME": "Runtime",
+      "STATUS": "Status",
+      "ORIGINAL_LANGUAGE": "Original Language",
+      "WEBSITE": "Website"
+    },
+    "FINANCES": {
+      "TITLE": "Financial Information",
+      "BUDGET": "Budget",
+      "REVENUE": "Revenue",
+      "EARNS": "Earnings"
+    },
+    "ABOUT": {
+      "TITLE": "About the Show",
+      "SEASONS": "Number of Seasons",
+      "EPISODES": "Number of Episodes",
+      "TYPE": "Type"
+    },
+    "RATING": {
+      "TITLE": "Rating",
+      "VOTES": "Votes",
+      "NO_DATA": "No rating available"
+    },
+    "PRODUCTION": {
+      "TITLE": "Production Companies"
+    }
+  },
+  "MEDIA_SEASONS": {
+    "TITLE": "Seasons",
+    "EPISODES": "Episodes",
+    "EPISODE": "Episode"
+  },
+  "MEDIA_SYNOPSIS": {
+    "TITLE": "Synopsis",
+    "NO_DRESCRIPTION": "No synopsis available",
+    "DIRECTOR": "Director:",
+    "WRITER": "Writer:"
+  },
+  "MEDIA_TRAILER": {
+    "TITLE": "Trailer",
+    "NO_TRAILER": "No trailer available"
+  },
+  "MEDIA_WATCH": {
+    "TITLE": "Watch Now",
+    "NO_TRAILER": "No trailer available",
+    "TAB_OPTIONS": {
+      "FLATRATE": "Streaming",
+      "BUY": "Buy",
+      "RENT": "Rent"
+    },
+    "PROVIDER_LOGO": "Provider logo"
+  },
+  "CAST_MODEL": {
+    "CAST": "Cast",
+    "CREW": "Crew",
+    "IMAGE_ALT": "Crew member photo"
+  },
+  "IMAGES_MODEL": {
+    "SHOW_MORE": "View more",
+    "IMAGE_ALT": "Media image"
+  },
+  "SEASONS_MODEL": {
+    "EPISODES": "Episodes",
+    "EPISODE": "Episode",
+    "RATING": "Rating:",
+    "RELEASE_DATE": "Release:",
+    "FINALE": "Season Finale",
+    "NO_AVAILABLE": "Not yet available",
+    "NO_DATA": "Information not available",
+    "SHOW_MORE": "View more",
+    "SEASONS": "Seasons",
+    "POSTER_PLACEHOLDER": "Poster not available"
+  },
+  "MOVIE_SHOWCASE": {
+    "IMAGE_ALT": "Media poster",
+    "PLACEHOLDER_MESSAGE": "Poster not available",
+    "MORE_INFO": "More information"
+  },
+  "PAGINATED_LIST": {
+    "IMAGE_ALT": "Media poster",
+    "PLACEHOLDER_MESSAGE": "Poster not available"
+  },
+  "RECOMMENDATIONS": {
+    "TITLE": "Not sure what to watch?",
+    "TRY": "Try one of these options",
+    "OPTIONS": {
+      "FILTERS": "Filter search",
+      "POPULAR": "Popular",
+      "UPCOMING": "Upcoming Releases",
+      "TOP_RATED": "Weekly Top 10",
+      "ACTION_GENRE": "Action Genres",
+      "ADVENTURE_GENRE": "Adventure Genres"
+    }
+  },
+  "TOP_LIST": {
+    "TITLE": "Weekly Top 10",
+    "POSTER_ALT": "Poster not available",
+    "PLACEHOLDER_MESSAGE": "Poster not available"
+  },
+  "DISCOVER": {
+    "TITLE_1": "Explore",
+    "TITLE_2": "your way",
+    "MOVIE": "Movies",
+    "TV": "TV Shows",
+    "MOVIE_CATEGORIES": {
+      "popular": "Popular Movies",
+      "top_rated": "Top Rated Movies",
+      "upcoming": "Upcoming Movies",
+      "now_playing": "Now Playing",
+      "default": "Not available"
+    },
+    "TV_CATEGORIES": {
+      "popular": "Popular Series",
+      "top_rated": "Top Rated Series",
+      "on_the_air": "Currently Airing",
+      "airing_today": "Airing Today",
+      "default": "Not available"
+    },
+    "SELECTED_GENRES": "Selected genres:",
+    "FILTER_SEARCH": "Filter search",
+    "FILTERS": "Filters",
+    "FILTER": "Filter",
+    "SORT_SECTION": {
+      "TITLE": "Sort by",
+      "SORT": "Sort",
+      "OPTIONS": {
+        "POPULAR_DESC": "Most Popular",
+        "POPULAR_ASC": "Least Popular",
+        "RELEASE_DESC": "Newest First",
+        "RELEASE_ASC": "Oldest First",
+        "RATING_DESC": "Highest Rated",
+        "RATING_ASC": "Lowest Rated",
+        "TITLE_ASC": "Title A-Z",
+        "TITLE_DESC": "Title Z-A",
+        "NAME_ASC": "Name A-Z",
+        "NAME_DESC": "Name Z-A"
+      }
+    },
+    "GENRES_SECTION": {
+      "TITLE": "Genres",
+      "SELECT_ALL": "Select All"
+    },
+    "YEARS_SECTION": {
+      "TITLE": "Release Date",
+      "FROM": "From",
+      "TO": "To",
+      "YEAR": "Year"
+    },
+    "SCORE": "Score",
+    "RUNTIME": "Runtime",
+    "VOTES": "Number of votes",
+    "INCLUDE_ADULT": "Include adult content",
+    "RESET": "Reset",
+    "NO_RESULTS": "No movies match your search."
+  },
+  "GALLERY": {
+    "BACK": "Back",
+    "IMAGES": {
+      "DECO": "Imag",
+      "REST": "es"
+    },
+    "CAST": {
+      "DECO": "Cast",
+      "REST": " & Crew"
+    },
+    "SEASON": {
+      "DECO": "Seasons",
+      "REST": " & Episodes"
+    },
+    "POSTERS": "Posters",
+    "BACKDROPS": "Backdrops",
+    "NO_RESULTS": {
+      "IMAGES": "No images found",
+      "CAST": "No actors found",
+      "SEASON": "No seasons found"
+    }
+  },
+  "HOME": {
+    "CATEGORIES": {
+      "WEEK": "Trending This Week",
+      "UPCOMING": "Upcoming Releases",
+      "POPULAR_TV": "Popular Series"
+    },
+    "TOP_MOVIES": "Top 10 Movies of the Week",
+    "ALT": "media image"
+  },
+  "MEDIA_DETAIL": {
+    "SIMILAR": "Similar",
+    "RECOMMENDATIONS": "Recommendations"
+  },
+  "PAGE-404": {
+    "SORRY": "Sorry",
+    "TEXT": "The page you’re looking for doesn’t exist",
+    "BUTTON": "Return to home page"
+  },
+  "PERSON_DETAILS": {
+    "PLACEHOLDER_MESSAGE": "Image not available",
+    "AGE": "Age",
+    "DECEASED": "deceased",
+    "UNKNOWN": "Unknown",
+    "PERSONAL_INFO": {
+      "TITLE": "Personal Information",
+      "PROFESSION": "Profession",
+      "GENDER": "Gender",
+      "BIRTHDAY": "Birthday",
+      "DEATHDAY": "Death Date",
+      "BIRTHPLACE": "Place of Birth"
+    },
+    "BIOGRAPHY": {
+      "TITLE": "Biography",
+      "NO_BIO": "Biography not available",
+      "EXPAND": "Show more",
+      "COLLAPSE": "Show less",
+      "UNKNOWN": "Unknown"
+    },
+    "LAST_WORKS": "Latest works by {{name}}",
+    "NO_AVAILABLE": "Not available",
+    "PLACEHOLDER_ALT": "Placeholder image",
+    "MOVIE": "Movie",
+    "TV": "TV Show",
+    "ROLE": "As",
+    "SELF": "Self",
+    "SHOW_MORE": "View more",
+    "NO_RESULTS": "No works found for {{name}}",
+    "POPULAR_MOVIES": "Most viewed works by {{name}} right now"
+  },
+  "SEARCH_RESULTS": {
+    "SEARCH": "Search for movies or TV shows",
+    "MOVIES": "Movies",
+    "TV": "TV Shows",
+    "RESULTS": "Search results for",
+    "NO_RESULTS": "No movies match your search."
+  },
+  "PLACEHOLDER_NO_CONTENT": {
+    "TRY": "Try another search!"
   }
 }

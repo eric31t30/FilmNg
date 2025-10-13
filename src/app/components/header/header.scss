@@ -115,7 +115,7 @@
     gap: 40px;
     padding: 100px 30px;
     padding-left: 40px;
-    padding-top: 50px;
+    padding-top: 100px;
     background: rgba(0, 0, 0, .9);
     backdrop-filter: blur(20px);
     transition: all 1s ease;
@@ -126,8 +126,71 @@
         transform: translateX(0%);
     }
 
+    &__language-container{
+        @include flexbox();
+
+        position: relative;
+        width: 100%;
+    }
+
+    &__language{
+        @include flexbox(
+            $direction: row
+        );
+        padding: 0px 10px;
+        border: 2px solid rgba(255, 255, 255, .2);
+        gap: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+
+        img{
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    &__selected-language{
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+    }
+
+    &__language-separator{
+        @include text-style(
+            $size: var(--font-size-regular),
+            $color: rgba(255, 255, 255, .2)
+        );
+    }
+
+    &__language-options{
+        @include flexbox();
+
+        position: absolute;
+        top: 50px;
+        gap: 15px;
+        list-style: none;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        padding: 10px;
+        transition: all .2s ease;
+        opacity: 0;
+    }
+
+    &__language-options--active{
+        opacity: 1;
+    }
+
+    &__language-option{
+        @include text-style(
+            $size: var(--font-size-regular),
+        );
+
+        font-weight: 300;
+    }
+
     &__close-icon {
-        @include icon-size($size: 2.2rem,
+        @include icon-size(
+            $size: 2.2rem,
         );
 
         position: absolute;
@@ -331,7 +394,7 @@
 
         width: 70%;
         height: 100vh;
-        gap: 40px;
+        gap: 50px;
         padding: 150px 50px;
         padding-left: 60px;
         padding-top: 100px;
@@ -347,6 +410,46 @@
             );
 
             font-weight: 500;
+        }
+
+        &__language-container {
+            margin-top: 20px;
+        }
+
+        &__language {
+            padding: 5px 15px;
+            gap: 15px;
+
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        &__selected-language {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
+        }
+
+        &__language-separator {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+                $color: rgba(255, 255, 255, .2)
+            );
+        }
+
+        &__language-options {
+            top: 80px;
+            gap: 15px;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        &__language-option {
+            @include text-style(
+                $size: calc(var(--font-size-regular) + .2rem),
+            );
         }
 
         &__close-icon {
