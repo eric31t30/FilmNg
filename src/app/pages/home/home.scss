@@ -63,6 +63,17 @@ app-recommendations{
 }
 
 
+@media (max-width: 399px) {
+    .top-container{
+        h2{
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .2rem)
+            );
+        }
+    }
+}
+
+
 @media (min-width: 700px) {
     app-media-list,
     app-movie-showcase {

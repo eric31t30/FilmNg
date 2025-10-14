@@ -118,7 +118,7 @@ $fade: all .3s ease;
             $direction: row
         );
 
-        gap: 5px;
+        gap: 5px 3px;
         border: 2px solid rgba(14, 236, 244, .4);
         transition: $fade;
     }
@@ -165,16 +165,16 @@ $fade: all .3s ease;
     }
 
     &__genre {
+        @include flexbox();
         @include text-style(
-            $size: var(--font-size-regular)
+            $size: calc(var(--font-size-regular) - .1rem)
         );
 
-        font-weight: 400;
-        letter-spacing: .1rem;
-        border: 2px solid #ffffffc8;
+        font-weight: 300;
+        border: 1px solid rgba(255, 255, 255, .5);
         background-color: rgba(0, 0, 0, .2);
-        padding: 3px 15px;
-        border-radius: 10px;
+        padding: 4px 15px;
+        border-radius: 7px;
         cursor: pointer;
         pointer-events: all;
         transition: $fade;
@@ -267,7 +267,7 @@ swiper-container::part(pagination) {
     gap: 15px;
 
     left: auto !important;
-    right: 10px !important;
+    right: 15px !important;
     top: 50% !important;
     bottom: auto !important;
     transform: translateY(-50%) !important;
@@ -285,10 +285,9 @@ swiper-container::part(pagination) {
 
 swiper-container::part(bullet),
 swiper-container::part(bullet-active) {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     background-color: #ffffff;
-  
     border-radius: 50%;
     margin: 0 6px;
     transition: all .5s ease;
@@ -297,7 +296,6 @@ swiper-container::part(bullet-active) {
 }
 
 swiper-container::part(bullet-active) {
-
     background-color: var(--primary-color);
 }
 
@@ -331,10 +329,10 @@ swiper-container::part(bullet-active) {
 
         &__genre {
             @include text-style(
-                $size: calc(var(--font-size-regular) - .2rem)
+                $size: calc(var(--font-size-regular) - .1rem)
             );
 
-            padding: 2px 10px;
+            padding: 4px 10px;
             border-radius: 7px;
         }
 
@@ -346,19 +344,27 @@ swiper-container::part(bullet-active) {
                 );
                 padding: 4px 20px;
 
-                width: 40%;
+                width: 50%;
 
             }
 
             .banner__icon-further {
                 @include icon-size($size: calc(var(--font-size-regular) + .2rem));
+                transform: translateY(2px);
             }
         }
     }
-}
 
-@media (min-width: 400px) {
+    swiper-container::part(pagination) {
+        right: 15px !important;
+    }
 
+    swiper-container::part(bullet),
+    swiper-container::part(bullet-active) {
+        width: 10px;
+        height: 10px;
+        margin: 0 8px;
+    }
 }
 
 @media (min-width: 700px) {
@@ -397,7 +403,7 @@ swiper-container::part(bullet-active) {
 
         &__rating-text {
             @include text-style(
-                $size: calc(var(--font-size-regular) + .2rem)
+                $size: calc(var(--font-size-regular) + .1rem)
             );
             
             font-weight: 500;
@@ -438,12 +444,12 @@ swiper-container::part(bullet-active) {
 
         &__genre {
             @include text-style(
-                $size: calc(var(--font-size-regular) + .2rem)
+                $size: calc(var(--font-size-regular))
             );
             
-            padding: 9px 25px;
+            padding: 8px 20px;
             background-color: rgba(0, 0, 0, .4);
-            border: 3px solid #ffffffc8;
+            border: 2px solid rgba(255, 255, 255, .5);
             border-radius: 12px;
             
             &:hover {
@@ -560,7 +566,7 @@ swiper-container::part(bullet-active) {
             );
             padding: 7px 15px;
             background-color: rgba(0, 0, 0, .4);
-            border: 2px solid #ffffffc8;
+            border: 2px solid rgba(255, 255, 255, .5);
             border-radius: 12px;
 
             &:hover {
@@ -645,10 +651,10 @@ swiper-container::part(bullet-active) {
         }
 
         &__genre {
-            @include text-style($size: calc(var(--font-size-regular) - .2rem));
+            @include text-style($size: calc(var(--font-size-regular) - .1rem));
 
             padding: 9px 20px;
-            border: 2px solid #ffffffc8;
+            border: 2px solid rgba(255, 255, 255, .5);
         }
 
         &__information {
@@ -727,8 +733,10 @@ swiper-container::part(bullet-active) {
                 $size: calc(var(--font-size-regular) - .3rem)
             );
     
-            padding: 5px 20px;
-            border: 2px solid #ffffffc8;
+            font-weight: 400;
+            padding: 7px 20px;
+            border: 2px solid rgba(255, 255, 255, .5);
+            border-radius: 7px;
         }
     
         &__information {
@@ -825,7 +833,6 @@ swiper-container::part(bullet-active) {
             @include text-style($size: calc(var(--font-size-regular) - .3rem));
 
             padding: 5px 20px;
-            border: 2px solid #ffffffc8;
         }
 
         &__information {
