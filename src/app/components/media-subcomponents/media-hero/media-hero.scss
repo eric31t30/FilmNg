@@ -229,6 +229,29 @@
     }
 }
 
+@media (max-width: 399px) {
+    .hero{
+        &__overlay {
+            transform: translateY(-30px);
+        }
+
+        &__poster-wrapper{
+            width: 160px;
+        }
+
+
+        &__genre {
+            padding: 6px 8px;
+        }
+
+        &__action-icon {
+            @include icon-size(
+                $size: calc(var(--font-size-regular) + .4rem)
+            );
+        }
+    }
+}
+
 @media (min-width: 700px) {
     .hero{
         

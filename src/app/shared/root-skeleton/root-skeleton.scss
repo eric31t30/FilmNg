@@ -67,8 +67,10 @@ $loader-animation: loader .5s linear alternate infinite;
     }
 
     &__slides {
-        @include flexbox($justify: space-between,
-            $direction: row);
+        @include flexbox(
+            $justify: space-between,
+            $direction: row
+        );
         width: 100%;
     }
 
@@ -95,6 +97,15 @@ $loader-animation: loader .5s linear alternate infinite;
 
     100% {
         background-color: rgb(5, 15, 28);
+    }
+}
+
+@media (max-width: 399px) {
+    .skeleton{
+        &__slide {
+            width: 150px;
+            height: 240px;
+        }
     }
 }
 

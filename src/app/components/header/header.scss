@@ -223,7 +223,7 @@
 
 
         width: 100%;
-        gap: 10px 0px;
+        gap: 10px;
 
         a{
             @include text-style(
@@ -252,15 +252,15 @@
         @include flexbox(
             $direction: row
         );
-        padding: 0px 10px;
+        padding: 5px 10px;
         border: 2px solid rgba(255, 255, 255, .2);
         gap: 10px;
         border-radius: 10px;
         cursor: pointer;
 
         img{
-            width: 30px;
-            height: 30px;
+            width: 15px;
+            height: 15px;
         }
     }
 
@@ -278,7 +278,9 @@
     }
 
     &__language-options{
-        @include flexbox();
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
 
         position: absolute;
         top: 50px;
@@ -314,6 +316,11 @@
 
 @media (max-width: 399px) {
     .nav{
+
+        gap: 40px;
+        padding: 100px 30px;
+        padding-left: 40px;
+        padding-top: 50px;
 
         &__list-title {
             @include text-style(
@@ -355,7 +362,7 @@
         }
 
         &__list-options {
-            gap: 5px 0px;
+            gap: 5px;
 
             a {
                 @include text-style(
@@ -367,6 +374,38 @@
                     color: var(--primary-color);
                 }
             }
+        }
+
+
+        &__language {
+            padding: 7px;
+            gap: 7px;
+
+            img {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        &__selected-language {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+            );
+
+            transform: translateY(1px);
+        }
+
+        &__language-separator {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+                $color: rgba(255, 255, 255, .2)
+            );
+        }
+
+        &__language-option {
+            @include text-style(
+                $size: calc(var(--font-size-regular) - .2rem),
+            );
         }
     }
 }
@@ -455,11 +494,10 @@
 
         &__list-container {
             gap: 20px;
-
         }
         
         &__list-options {
-            gap: 20px 20px;
+            gap: 20px;
 
             a {
                 @include text-style(
@@ -478,12 +516,12 @@
         }
 
         &__language {
-            padding: 5px 15px;
+            padding: 10px 15px;
             gap: 15px;
 
             img {
-                width: 40px;
-                height: 40px;
+                width: 25px;
+                height: 25px;
             }
         }
 
@@ -565,8 +603,7 @@
         }
 
         &__list-options {
-            gap: 25px 0px;
-            
+            gap: 25px 20px;       
             a {
                 @include text-style(
                     $size: calc(var(--font-size-regular) + .4rem),
@@ -576,6 +613,16 @@
                 &:hover {
                    color: var(--primary-color);
                 }
+            }
+        }
+
+        &__language {
+            padding: 15px 20px;
+            gap: 15px;
+
+            img {
+                width: 25px;
+                height: 25px;
             }
         }
 

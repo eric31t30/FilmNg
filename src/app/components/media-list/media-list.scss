@@ -13,10 +13,11 @@
 
 
     &__category {
-        @include text-style($size: calc(var(--font-size-medium) + .4rem));
+        @include text-style(
+            $size: calc(var(--font-size-medium) + .4rem)
+        );
 
         letter-spacing: 1px;
-        line-height: 1;
     }
 
     &__container {
@@ -135,6 +136,30 @@
     &__poster-placeholder {
         width: 100%;
         height: 100%;
+    }
+}
+
+@media (max-width: 399px) {
+    .media-list {
+
+        gap: 30px;
+
+        &__category {
+            @include text-style(
+                $size: calc(var(--font-size-medium) + .1rem)
+            );
+    
+            letter-spacing: 1px;
+        }
+
+        &__card {
+            width: 165px;
+        }
+
+        &__poster-container {
+            height: 260px;
+        }
+
     }
 }
 
