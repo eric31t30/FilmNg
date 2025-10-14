@@ -3,18 +3,17 @@ import { ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@an
 import { RouterModule } from '@angular/router';
 import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { register } from 'swiper/element/bundle';
 import Swiper from 'swiper';
 
 register();
 
-
-
 @Component({
   selector: 'app-banner',
   standalone: true,
-  imports: [CommonModule, RouterModule, RuntimeFormatPipe, MatIconModule],
+  imports: [CommonModule, RouterModule, RuntimeFormatPipe, MatIconModule, TranslateModule],
   templateUrl: './banner.html',
   styleUrls: ['./banner.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

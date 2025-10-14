@@ -15,14 +15,14 @@
                                 <img
                                 class="person__profile"
                                 [src]="'https://image.tmdb.org/t/p/w500' + person().profile_path"
-                                [alt]="person().name || 'imagen de persona'"
+                                [alt]="person().name"
                                 />
                             }@else{
                                 <app-placeholder
-                                class="person__placeholder"
-                                type="poster"
-                                message="Imagen no disponible"
-                                icon="/icons/sad.svg"
+                                    class="person__placeholder"
+                                    type="poster"
+                                    [message]=" 'PERSON_DETAILS.PLACEHOLDER_MESSAGE' | translate"
+                                    icon="/icons/sad.svg"
                                 />
                             }
                         </div>
@@ -30,9 +30,9 @@
                             <h1 class="person__name">{{person().name}}</h1>
                             @if(personAge){
                                 <span class="person__age">
-                                    {{personAge}} años
+                                    {{personAge}} {{ 'PERSON_DETAILS.AGE' | translate }}
                                     @if(person().deathday){
-                                        (fallecid&#64;)
+                                        ({{ 'PERSON_DETAILS.DECEASED' | translate }})
                                     }
                                 </span>
                             }
@@ -51,32 +51,32 @@
                     <div class="person__text">
                         <section class="person__personal-info">
                             <div class="person__info-title">
-                                <h2 class="person__subtitle">Informacion Personal</h2>
+                                <h2 class="person__subtitle">{{ 'PERSON_DETAILS.PERSONAL_INFO.TITLE' | translate}}</h2>
                                 <mat-icon class="person__info-icon">info</mat-icon>
                             </div>
                             <dl class="person__personal-info-container">
                                 <div class="person__detail">
-                                    <dt>Profesion </dt>
+                                    <dt>{{ 'PERSON_DETAILS.PERSONAL_INFO.PROFESSION' | translate}} </dt>
                                     <dt>{{mapDepartment(person().known_for_department)}}</dt>
                                 </div>
                                 <div class="person__detail">
-                                    <dt>Genero </dt>
+                                    <dt>{{ 'PERSON_DETAILS.PERSONAL_INFO.GENDER' | translate}} </dt>
                                     <dt>{{mapGender(person().gender)}}</dt>
                                 </div>
                                 <div class="person__detail">
-                                    <dt>Cumpleaños </dt>
+                                    <dt>{{ 'PERSON_DETAILS.PERSONAL_INFO.BIRTHDAY' | translate}} </dt>
                                      @if (person().birthday) {
                                         <dt class="person__detail-end">{{person().birthday | date:'longDate' }}</dt>
                                     }@else{
-                                        <dt class="person__detail-end">Desconocido</dt>
+                                        <dt class="person__detail-end">{{ 'PERSON_DETAILS.UNKNOWN' | translate}}</dt>
                                     }
                                 </div>
                                 <div class="person__detail">
-                                    <dt>Lugar de Nacimiento </dt>
+                                    <dt>{{ 'PERSON_DETAILS.PERSONAL_INFO.BIRTHPLACE' | translate}} </dt>
                                     @if (person().place_of_birth) {
                                         <dt class="person__detail-end">{{person().place_of_birth}}</dt>
                                     }@else{
-                                        <dt class="person__detail-end">Desconocido</dt>
+                                        <dt class="person__detail-end">{{ 'PERSON_DETAILS.UNKNOWN' | translate}}</dt>
                                     }
                                 </div>
                             </dl>
@@ -86,25 +86,29 @@
 
                 <div class="person__division person__division--2">
                     <div class="person__biography">
-                        <h2 class="person__subtitle">Biografia</h2>
+                        <h2 class="person__subtitle">{{ 'PERSON_DETAILS.BIOGRAPHY.TITLE' | translate}}</h2>
                         <p>
                             @if(person().biography.length <= 0){
-                                Biografia no disponible
+                                {{ 'PERSON_DETAILS.BIOGRAPHY.NO_BIO' | translate}}
                             }
                             @else if (!showAllBiography) {
                                 {{ cutBiography }}
                                 @if( cutBiography.length < person().biography.length){
-                                    <button class="person__biography-further" (click)="showAllBiography = true">ver más</button>
+                                    <button class="person__biography-further" (click)="showAllBiography = true">
+                                        {{ 'PERSON_DETAILS.BIOGRAPHY.EXPAND' | translate}}
+                                    </button>
                                 }
                             } @else {
                                 {{ person()?.biography }}
-                                <button class="person__biography-further" (click)="showAllBiography = false">ver menos</button>
+                                <button class="person__biography-further" (click)="showAllBiography = false">
+                                    {{ 'PERSON_DETAILS.BIOGRAPHY.COLLAPSE' | translate}}
+                                </button>
                             }
                         </p>
                     </div>
                     
                     <section class="person__all-media">
-                        <h2 class="person__subtitle">ultimos trabajos de {{person().name}}</h2>
+                        <h2 class="person__subtitle">{{ 'PERSON_DETAILS.LAST_WORKS' | translate:{ name: person().name} }}</h2>
                         @if(groupedMedia().length > 0){
                         @for (group of groupedMedia().slice(0, count); track $index) {
                             <h2 class="person__media-year" >{{group.year}}</h2>
@@ -120,8 +124,8 @@
                                     }@else{
 
                                         <div class="person__poster-placeholder">
-                                            <p>no disponible</p>
-                                            <img class="person__icon-placeholder"src="/icons/sad.svg" alt="imagen de placeholder">
+                                            <p>{{ 'PERSON_DETAILS.NO_AVAILABLE' | translate }}</p>
+                                            <img class="person__icon-placeholder"src="/icons/sad.svg" [alt]=" 'PERSON_DETAILS.PLACEHOLDER_ALT' | translate">
                                         </div>
                                       
                                     }
@@ -135,16 +139,16 @@
                                             </span>
                                         </div>
                                         <div class="person__media-date">
-                                            <p class="person__media-type person__media-text">{{item.media_type == 'movie' ? 'Pelicula' : 'Serie'}}</p>
+                                            <p class="person__media-type person__media-text">{{item.media_type == 'movie' ? ('PERSON_DETAILS.MOVIE' | translate) : ('PERSON_DETAILS.TV' | translate)}}</p>
                                             <p class="person__media-text">{{(item.media_type == 'movie' ? item.release_date : item.first_air_date) | date:'yyyy'}}</p>
                                         </div>
                                         <p class="person__media-text"> 
-                                            como:   
+                                            {{ 'PERSON_DETAILS.ROLE' | translate}}:   
                                             @if(isActor()){
                                                 @if(item.character == "Self" || item.character == "self"){
-                                                    El mismo
+                                                    {{ 'PERSON_DETAILS.SELF' | translate}}
                                                 }@else if(item.character.length <= 0){
-                                                    Desconocido
+                                                    {{ 'PERSON_DETAILS.UNKNOWN' | translate}}
                                                 }@else{
                                                     {{item.character}}
                                                 }
@@ -159,11 +163,11 @@
                         }
                         @if (count <= groupedMedia().length - 1) {
                             <div class="person__add-media">
-                                <button (click)="count += 2">Ver mas <mat-icon>arrow_downward</mat-icon></button>
+                                <button (click)="count += 2">{{ 'PERSON_DETAILS.SHOW_MORE' | translate}} <mat-icon>arrow_downward</mat-icon></button>
                             </div>
                         }
                     }@else {
-                        <app-placeholder-no-content message="No se han encontrado trabajos de {{person().name}}"></app-placeholder-no-content>
+                        <app-placeholder-no-content [message]=" 'PERSON_DETAILS.NO_RESULTS' | translate:{ name: person().name}"></app-placeholder-no-content>
                     }
                     </section>
                 </div>
@@ -173,7 +177,7 @@
             <section class="person__popular-media">
                 <app-media-list 
                     type="movie"
-                    [category]="'Lo más visto de ' + person()?.name + ' en este momento' "  
+                    [category]=" 'PERSON_DETAILS.POPULAR_MOVIES' | translate:{ name: person().name} "  
                     [mediaList]="personMedia()">
                 </app-media-list>
             </section>

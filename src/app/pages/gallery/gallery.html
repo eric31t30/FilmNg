@@ -11,7 +11,7 @@
         <div class="gallery__back">
           <a class="gallery__link" (click)="goBack()">
             <mat-icon class="gallery__icon">keyboard_double_arrow_left</mat-icon>
-            Volver
+            {{ 'GALLERY.BACK' | translate }}
           </a>
         </div>
 
@@ -27,11 +27,17 @@
   <div class="gallery__container">
 
     @if (mode() === 'images') {
-      <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Imág</span>enes</h1>
-    }@else if (mode() === 'cast') {
-      <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Elenco</span> y Equipo</h1>
-    }@else if (mode() === 'season') {
-      <h1 class="gallery__mode-title"><span class="gallery__mode-title--deco">Temporadas</span> y Episodios</h1>
+      <h1 class="gallery__mode-title">
+        <span class="gallery__mode-title--deco">{{ 'GALLERY.IMAGES.DECO' | translate }}</span>{{ 'GALLERY.IMAGES.REST' |translate }}
+      </h1>
+    } @else if (mode() === 'cast') {
+      <h1 class="gallery__mode-title">
+        <span class="gallery__mode-title--deco">{{ 'GALLERY.CAST.DECO' | translate }}</span>{{ 'GALLERY.CAST.REST' | translate}}
+      </h1>
+    } @else if (mode() === 'season') {
+      <h1 class="gallery__mode-title">
+        <span class="gallery__mode-title--deco">{{ 'GALLERY.SEASON.DECO' | translate }}</span>{{ 'GALLERY.SEASON.REST' | translate }}
+      </h1>
     }
     
     <div class="gallery__content">
@@ -46,7 +52,7 @@
                 [class.gallery__tabs-button--active]="selectedTab() === 'posters'"
                 (click)="changeTab('posters')"
               >
-                Posters ({{ collection()?.posters.length }})
+                {{ 'GALLERY.POSTERS' | translate }} ({{ collection()?.posters.length }})
               </button>
             }
 
@@ -56,7 +62,7 @@
                 [class.gallery__tabs-button--active]="selectedTab() === 'backdrops'"
                 (click)="changeTab('backdrops')"
               >
-                Backdrops ({{ collection()?.backdrops.length }})
+                {{ 'GALLERY.BACKDROPS' | translate }} ({{ collection()?.backdrops.length }})
               </button>
             }
           </nav>
@@ -67,19 +73,19 @@
             <app-images-model [images]="collection().backdrops" [type]="selectedTab()"></app-images-model>
           }
         }@else {
-          <app-placeholder-no-content message="No se han encontrado imagenes"></app-placeholder-no-content>
+          <app-placeholder-no-content [message]=" 'GALLERY.NO_RESULTS.IMAGES' | translate"></app-placeholder-no-content>
         }
       }@else if(mode() === 'cast'){
         @if(cast().length > 0){
           <app-cast-model [castData]="cast()" [crewData]="crew()" [crewLength]="crewLength()"></app-cast-model>
         }@else{
-          <app-placeholder-no-content message="No se han encontrado actores"></app-placeholder-no-content>
+          <app-placeholder-no-content [message]=" 'GALLERY.NO_RESULTS.CAST' | translate"></app-placeholder-no-content>
         }
       }@else if (mode() === 'season'){
         @if(season().episodes.length > 0){
           <app-season-model [media]="media()" [season]="season()"></app-season-model>
         }@else {
-          <app-placeholder-no-content message="No se han encontrado episodios"></app-placeholder-no-content>
+          <app-placeholder-no-content [message]=" 'GALLERY.NO_RESULTS.SEASON' | translate"></app-placeholder-no-content>
         }
       }
     </div>

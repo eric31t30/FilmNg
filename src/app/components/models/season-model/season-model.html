@@ -14,12 +14,12 @@
                 •
             }
             <p class="season__episodes">
-                {{season.episodes.length}} episodios
+                {{season.episodes.length}} {{ 'SEASONS_MODEL.EPISODES' | translate }}
             </p>
         </div>
 
         <div class="season__rate">
-            Calificacion: <span>{{season.vote_average.toFixed(1)}}</span>
+            {{ 'SEASONS_MODEL.RATING' | translate }} <span>{{season.vote_average.toFixed(1)}}</span>
         </div>
 
         @if (season.overview) {
@@ -44,7 +44,7 @@
                                 loading="lazy" 
                             />
                         <div class="season__episode-number season__poster-data">
-                            episodio {{episode.episode_number}}
+                            {{ 'SEASONS_MODEL.EPISODE' | translate }} {{episode.episode_number}}
                         </div>
                         <div class="season__episode-rate season__poster-data season__rate-poster">
                             {{episode.vote_average.toFixed(1)}}
@@ -54,23 +54,23 @@
                 <div class="season__episode-info">
                     @if (getEpisodeStatus(episode) === 'upcoming') {
                         <p class="season__episode-title">
-                            {{episode.name}} (aún no disponible)
+                            {{episode.name}} ({{ 'SEASONS_MODEL.NO_AVAILABLE' | translate }})
                         </p>
                         <div class="season__episode-data">
                             <p class="season__episode-date">
-                                Estreno: {{episode.air_date | date:'dd/MM/yyyy'}}
+                                {{ 'SEASONS_MODEL.RELEASE_DATE' | translate}} {{episode.air_date | date:'dd/MM/yyyy'}}
                             </p>
                         </div>
                         @if (episode.episode_type == 'finale') {
-                            <p class="season__episode-overview">Fin de temporada</p>
+                            <p class="season__episode-overview">{{ 'SEASONS_MODEL.FINALE' | translate}}</p>
                         }
-                        <p class="season__episode-overview">Información no disponible</p>
+                        <p class="season__episode-overview">{{ 'SEASONS_MODEL.NO_DATA' | translate}}</p>
                     }@else {
                         <p class="season__episode-title">
                             @if (episode.name) {
-                            {{episode.name}}
+                                {{episode.name}}
                             } @else {
-                                Información no disponible
+                                {{ 'SEASONS_MODEL.NO_DATA' | translate}}
                             }
                         </p>
                         <div class="season__episode-data">
@@ -93,11 +93,11 @@
                             @if (episode.overview) {
                                 {{episode.overview}}
                             } @else {
-                                Información no disponible
+                                {{ 'SEASONS_MODEL.NO_DATA' | translate}}
                             }
                         </p>
                         @if (episode.episode_type == 'finale') {
-                         <p class="season__episode-overview">Final de temporada</p>
+                         <p class="season__episode-overview">{{ 'SEASONS_MODEL.FINALE' | translate}}</p>
                         }
                     }
                 </div>
@@ -107,13 +107,13 @@
         @if(season.episodes.length > count) {
             <div class="season__more">
                 <button class="season__more-episodes" (click)="showMoreEpisodes()">
-                    Mostrar mas <mat-icon class="season__icon-more">unfold_more</mat-icon>
+                    {{ 'SEASONS_MODEL.SHOW_MORE' | translate}} <mat-icon class="season__icon-more">unfold_more</mat-icon>
                 </button>
             </div>
         }
     </div>
     <div class="season__seasons">
-        <h2 class="season__title">Temporadas</h2>
+        <h2 class="season__title">{{ 'SEASONS_MODEL.SEASONS' | translate}}</h2>
     
         <swiper-container 
             class="season__swiper" 
@@ -124,10 +124,14 @@
                 
                     <div class="season__slider-poster-container">
                         @if(season.poster_path){
-                        <img class="season__slider-poster" [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
-                            [alt]="media.title" loading="lazy" />
+                            <img 
+                                class="season__slider-poster" 
+                                [src]="'https://image.tmdb.org/t/p/w780' + season.poster_path"
+                                [alt]="media.title" 
+                                loading="lazy" 
+                            />
                         }@else {
-                        <app-placeholder type="poster" message="Póster no disponible" icon="/icons/sad.svg" />
+                            <app-placeholder type="poster" [message]="'SEASONS_MODEL.POSTER_PLACEHOLDER' | translate" icon="/icons/sad.svg" />
                         }
                     </div>
                 
@@ -136,7 +140,12 @@
                             {{season.name}}
                         </p>
                         <p class="season__slide-episodes">
-                            {{season.episode_count}} Episodios
+                            {{season.episode_count}} 
+                            @if (season.episode_count > 1) {
+                                {{ "SEASONS_MODEL.EPISODES" | translate}}
+                            }   @else{
+                                {{ "SEASONS_MODEL.EPISODE" | translate}}
+                            }
                         </p>
                     
                     </div>
@@ -144,5 +153,4 @@
             }
         </swiper-container>
     </div>
-    
 </section>

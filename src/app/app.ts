@@ -1,7 +1,7 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
+import {NavigationEnd, Router } from '@angular/router';
 
 import { Footer } from './components/footer/footer';
 import { Header } from './components/header/header';
@@ -9,8 +9,6 @@ import { RootSkeleton } from './shared/root-skeleton/root-skeleton';
 
 import { LoaderBar } from './core/services/loader-bar';
 import { filter } from 'rxjs';
-
-
 
 @Component({
   selector: 'app-root',
@@ -36,5 +34,4 @@ export class App{
         }
       });
   }
-  
 }

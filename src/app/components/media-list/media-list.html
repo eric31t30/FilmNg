@@ -44,9 +44,9 @@
                                 } @else if (type === 'tv' && media.number_of_seasons) {
                                     {{ media.number_of_seasons }} 
                                     @if(media.number_of_seasons > 1){
-                                        Temporadas
+                                        {{ "MEDIA_LIST.SEASONS" | translate }}
                                     }@else {
-                                        Temporada
+                                        {{ "MEDIA_LIST.SEASON" | translate }}
                                     }
                                 }
                             </ng-container>

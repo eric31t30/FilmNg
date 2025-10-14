@@ -1,5 +1,5 @@
 <div class="trailer">
-    <h2 class="trailer__title info-title">Trailer</h2>
+    <h2 class="trailer__title info-title">{{ "MEDIA_TRAILER.TITLE" | translate}}</h2>
   
     @if (mediaTrailer.length > 0) {
         <div class="trailer__container">
@@ -28,7 +28,7 @@
         <div class="trailer__wrapper trailer__empty-wrapper">
             <div class="trailer__empty">
                 <img src="/icons/sad.svg" alt="no-trailer" loading="lazy">
-                <p>No hay trailer disponible</p>
+                <p>{{ "MEDIA_TRAILER.NO_TRAILER" | translate}}</p>
             </div>
         </div>
     }

@@ -497,22 +497,6 @@
         gap: 30px;
         margin-top: 60px;
     }
-
-    &__none-text {
-        @include text-style($size: calc(var(--font-size-medium) - .2rem),
-        );
-        text-align: center;
-    }
-
-    &__none-text--cyan {
-        color: var(--primary-color)
-    }
-
-    &__none-icon {
-        width: 50px;
-        height: 50px;
-    }
-
 }
 
 @media (min-width: 700px) {
@@ -707,16 +691,6 @@
             margin-top: 80px;
             margin-bottom: 100px;
         }
-
-        &__none-text {
-            @include text-style($size: calc(var(--font-size-medium)),
-            );
-        }
-
-        &__none-icon {
-            width: 80px;
-            height: 80px;
-        }
     }
 }
 
@@ -847,12 +821,6 @@
 
         &__filter-icon {
             @include icon-size($size: calc(var(--font-size-regular) + .6rem));
-        }
-
-        &__none-text {
-            @include text-style(
-                $size: calc(var(--font-size-medium) + .3rem),
-            );
         }
     }
 }
@@ -1070,12 +1038,6 @@
             margin-bottom: 0px;
             margin-top: 0px;
         }
-
-        &__none-text {
-            @include text-style(
-                $size: calc(var(--font-size-medium) - .2rem),
-            );
-        }
     }
 
     app-paginated-list {
@@ -1231,12 +1193,6 @@
         &__mini-button {
             @include flexbox();
             padding: 8px 16px;
-        }
-
-        &__none-text {
-            @include text-style(
-                $size: calc(var(--font-size-medium) - .2rem),
-            );
         }
     }
 

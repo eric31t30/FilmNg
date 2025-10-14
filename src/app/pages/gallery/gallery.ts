@@ -13,6 +13,8 @@ import { SeasonModel } from '../../components/models/season-model/season-model';
 
 import { PlaceholderNoContent } from '../../shared/placeholder-no-content/placeholder-no-content';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 
 export interface Crew {
   id: number;
@@ -25,7 +27,7 @@ export interface Crew {
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [CommonModule, ImagesModel, CastModel, SeasonModel, MatIcon, RouterModule, PlaceholderNoContent],
+  imports: [CommonModule, ImagesModel, CastModel, SeasonModel, MatIcon, RouterModule, PlaceholderNoContent, TranslateModule],
   templateUrl: './gallery.html',
   styleUrl: './gallery.scss'
 })

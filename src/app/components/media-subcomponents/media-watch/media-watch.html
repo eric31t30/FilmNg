@@ -1,6 +1,6 @@
 <div class="watch">
 
-    <h2 class="watch__title info-title">Ver ahora</h2>
+    <h2 class="watch__title info-title">{{ "MEDIA_WATCH.TITLE" | translate }}</h2>
     <div class="watch__container">
         
         <div class="watch__tab">
@@ -10,11 +10,11 @@
                     [ngClass]="{'watch__tab-option--active': tabType === option}"
                     (click)="tabType = option">
                     @if (option == 'flatrate') {
-                        Streaming
+                        {{ "MEDIA_WATCH.TAB_OPTIONS.FLATRATE" | translate }}
                     }@else if (option == 'buy') {
-                        Comprar
+                        {{ "MEDIA_WATCH.TAB_OPTIONS.BUY" | translate }}
                     }@else if (option == 'rent') {
-                        Alquilar
+                        {{ "MEDIA_WATCH.TAB_OPTIONS.RENT" | translate }}
                     }
                 </p>
             }
@@ -27,7 +27,7 @@
                 >
                     <img
                     [src]="'https://image.tmdb.org/t/p/w154' + provider.logo_path"
-                    [alt]="provider.provider_name || 'Logo de la productora'"
+                    [alt]="'MEDIA_WATCH.PROVIDER_LOGO' | translate"
                     loading="lazy"
                     />
                     <p>{{ provider.provider_name }}</p>

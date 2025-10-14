@@ -15,21 +15,49 @@
         </div>
         
         <div class="recommendations__text">
-            <h2 class="recommendations__title">¿No sabes qué ver?</h2>
-            <p class="recommendations__subtitle">Prueba una de estas opciones</p>
+            <h2 class="recommendations__title">{{ "RECOMMENDATIONS.TITLE" | translate}}</h2>
+            <p class="recommendations__subtitle">{{ "RECOMMENDATIONS.TRY" | translate}}</p>
         </div>
 
         <div class="recommendations__options">
-            <a [routerLink]="['/discover/movie']">Busqueda por filtros</a>
-            <a [routerLink]="['/discover/movie']" [queryParams]="{ page: 1, category: 'popular'}">Populares</a>
-            <a [routerLink]="['/discover/movie']" [queryParams]="{ page: 1, category: 'upcoming'}">Proximamente</a>
-            <a [routerLink]="['/discover/movie']" [queryParams]="{ page: 1, category: 'top_rated'}">Mejor valoradas</a>
-            <a [routerLink]="['/discover/movie']" [queryParams]="{ page: 1, genres: 'true', with_genres: 28}">Generos de accion</a>
-            <a [routerLink]="['/discover/movie']" [queryParams]="{ page: 1, genres: 'true', with_genres: 12}">Generos de aventura</a>
+            <a [routerLink]="['/discover/movie']">{{ "RECOMMENDATIONS.OPTIONS.FILTERS" | translate}}</a>
+            
+            <a 
+                [routerLink]="['/discover/movie']" 
+                [queryParams]="{ page: 1, category: 'popular'}"
+            >
+                {{ "RECOMMENDATIONS.OPTIONS.POPULAR" | translate}}
+            </a>
+
+            <a 
+                [routerLink]="['/discover/movie']" 
+                [queryParams]="{ page: 1, category: 'upcoming'}"
+            >
+                {{ "RECOMMENDATIONS.OPTIONS.UPCOMING" | translate}}
+            </a>
+            
+            <a 
+                [routerLink]="['/discover/movie']" 
+                [queryParams]="{ page: 1, category: 'top_rated'}"
+            >
+                {{ "RECOMMENDATIONS.OPTIONS.TOP_RATED" | translate}}
+            </a>
+
+            <a 
+                [routerLink]="['/discover/movie']" 
+                [queryParams]="{ page: 1, genres: 'true', with_genres: 28}"
+            >
+                {{ "RECOMMENDATIONS.OPTIONS.ACTION_GENRE" | translate}}
+            </a>
+            
+            <a 
+                [routerLink]="['/discover/movie']" 
+                [queryParams]="{ page: 1, genres: 'true', with_genres: 12}"
+            >
+                {{ "RECOMMENDATIONS.OPTIONS.ADVENTURE_GENRE" | translate}}
+            </a>
         </div>
     
         <img class="recommendations__decoration" src="/assets/background/spiral.svg" alt="">
-
     </div>
-
 </section>

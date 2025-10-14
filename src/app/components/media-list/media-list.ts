@@ -6,11 +6,13 @@ import { RuntimeFormatPipe } from '../../core/pipes/runtime-format-pipe';
 import { MatIcon } from '@angular/material/icon';
 
 import { Placeholder } from '../../shared/placeholder/placeholder';
-import { mapGenre } from '../../shared/utils/mapGenre';
+import { GenreMapService } from '../../core/services/genre-map';
+
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-media-list',
-  imports: [RuntimeFormatPipe, MatIcon, CommonModule, RouterModule, Placeholder],
+  imports: [RuntimeFormatPipe, MatIcon, CommonModule, RouterModule, Placeholder, TranslateModule],
   templateUrl: './media-list.html',
   styleUrl: './media-list.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -19,6 +21,8 @@ export class MediaList {
   @Input() type: 'movie' | 'tv' = 'movie'
   @Input() category:string = ''
   @Input() mediaList:any[] = []
+
+  constructor(private genreMap: GenreMapService) {}
 
   getItemTitle(item: any): string {
     return this.type === 'movie' ? item.title : item.name;
@@ -36,6 +40,6 @@ export class MediaList {
   }
 
   getMappedGenre(genre: string){
-    return mapGenre(genre);
+    return this.genreMap.getGenreName(genre);
   }
 }

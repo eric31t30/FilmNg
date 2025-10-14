@@ -9,7 +9,7 @@
                             <img 
                             class="list__poster"
                             [src]="'https://image.tmdb.org/t/p/w500' + item.poster_path" 
-                            [alt]="item.title || 'Póster de la película'"
+                            [alt]="item.title || 'PAGINATED_LIST.IMAGE_ALT' | translate"
                             loading="lazy"
                             >
                         </div>

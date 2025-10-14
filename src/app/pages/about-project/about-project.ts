@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-about-project',
-  imports: [],
+  imports: [ TranslateModule ],
   templateUrl: './about-project.html',
   styleUrl: './about-project.scss'
 })

@@ -10,10 +10,12 @@ import { ActivatedRoute } from '@angular/router';
 
 import { Placeholder } from '../../../shared/placeholder/placeholder';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-season-model',
   standalone: true,
-  imports: [CommonModule, RuntimeFormatPipe, MatIcon, RouterModule, Placeholder],
+  imports: [CommonModule, RuntimeFormatPipe, MatIcon, RouterModule, Placeholder, TranslateModule],
   templateUrl: './season-model.html',
   styleUrl: './season-model.scss',
   schemas: [ CUSTOM_ELEMENTS_SCHEMA ]

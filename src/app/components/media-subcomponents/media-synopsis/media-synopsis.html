@@ -1,12 +1,12 @@
 <div class="synopsis" id="synopsis">
                         
-    <h2 class="synopsis__title info-title">Sinopsis</h2>  
+    <h2 class="synopsis__title info-title">{{ "MEDIA_SYNOPSIS.TITLE" | translate }}</h2>  
     @if (media.overview) {
         <p class="synopsis__description">
             {{ media.overview }}
         </p>
     }@else {
-        <p class="synopsis__no-description">No hay Sinopsis</p>
+        <p class="synopsis__no-description">{{ "MEDIA_SYNOPSIS.NO_DESCRIPTION" | translate }}</p>
     }
     @if (media.genres.length > 0) {
         <ul class="synopsis__genres synopsis__genres--synopsis">
@@ -25,12 +25,12 @@
 
     @if (creation.director.name) {
         <p class="synopsis__director">
-            Director: <span [routerLink]="['/person', creation.director.id]">{{ creation.director.name }}</span>
+            {{ "MEDIA_SYNOPSIS.DIRECTOR" | translate }} <span [routerLink]="['/person', creation.director.id]">{{ creation.director.name }}</span>
         </p>
     }
-    @if (creation.writer.name) {
+    @if (creation?.writer?.name) {
         <p class="synopsis__writer">
-            Escritor: <span [routerLink]="['/person', creation.writer.id]">{{ creation.writer['name'] }}</span>
+            {{ "MEDIA_SYNOPSIS.WRITER" | translate }} <span [routerLink]="['/person', creation.writer.id]">{{ creation.writer['name'] }}</span>
         </p>
     }
 </div>

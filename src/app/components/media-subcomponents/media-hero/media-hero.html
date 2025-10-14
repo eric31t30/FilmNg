@@ -5,13 +5,18 @@
             <img 
                 class="hero__banner" 
                 [src]="'https://image.tmdb.org/t/p/original' + media.backdrop_path"
-                [alt]="media.title || 'Póster de la película'" 
+                [alt]="'MEDIA_HERO.MEDIA_ALT' | translate:{ title: media.title }" 
             />
             <div class="hero__gradient" [ngClass]="{'less-gradient': isHovered}"></div>
         </div>
     }@else {
         <div class="hero__banner-container">
-            <app-placeholder type="backdrop" message="Póster no disponible" icon="/icons/sad.svg" />
+            <app-placeholder 
+                type="backdrop" 
+                [message]="'MEDIA_HERO.PLACEHOLDER_MESSAGE' | translate" 
+                [icon]="'/icons/sad.svg'" 
+                icon="/icons/sad.svg" 
+            />
         </div>
     }
 
@@ -22,14 +27,14 @@
                 <img 
                 class="hero__poster" 
                 [src]="'https://image.tmdb.org/t/p/w780' + media.poster_path"
-                [alt]="media.title || 'Póster de la película'" 
+                [alt]="'MEDIA_HERO.MEDIA_ALT' | translate:{ title: media.title }" 
                 />
             } @else {
                 <app-placeholder 
-                type="poster" 
-                message="Póster no disponible" 
-                icon="/icons/sad.svg"
-                class="hero__poster-placeholder" 
+                    type="poster" 
+                    [message]="'MEDIA_HERO.PLACEHOLDER_MESSAGE' | translate" 
+                    icon="/icons/sad.svg"
+                    class="hero__poster-placeholder" 
                 />
             }
         </div>
@@ -61,7 +66,12 @@
                     @if(media.runtime && media.type === 'movie') {
                         {{ media.runtime | runtimeFormat }}
                     }@else if(media.number_of_seasons && media.type === 'tv'){
-                        {{ media.number_of_seasons }} Temporadas
+                        {{ media.number_of_seasons }}
+                        @if(media.number_of_seasons > 1){
+                            {{ "MEDIA_HERO.SEASONS" | translate }}
+                        }@else {
+                            {{ "MEDIA_HERO.SEASON" | translate }}
+                        }
                     }
                 </p>
             </div>

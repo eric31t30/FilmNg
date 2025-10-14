@@ -8,10 +8,14 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 import { TmdbService } from '../../core/services/tmdb';
 import { MatIcon } from '@angular/material/icon';
 
+import { TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { LanguageService } from '../../core/services/language-service';
+
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule],
+  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule, TranslateModule],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
@@ -32,38 +36,54 @@ export class Header implements OnInit{
   openTv = false;
   openMovie = false;
 
-  categories = [
-    {
-      category: 'Proximamente', endpoint: 'upcoming'
-    },
-    {
-      category: 'Populares', endpoint: 'popular'
-    },
-    {
-      category: 'Mejor valoradas', endpoint: 'top_rated'
-    },
-    {
-      category: 'En cines', endpoint: 'now_playing'
-    }
-  ]
+  openLanguage = false;
+  selectedLanguage = 'en';
+  languages = [
+    { code: 'en', name: 'Inglés' },
+    { code: 'es', name: 'Español' },
+    { code: 'it', name: 'Italiano' },
+    { code: 'fr', name: 'Frances' },
+    { code: 'de', name: 'Aleman' },
+    { code: 'pt', name: 'Português' },
+    { code: 'ja', name: 'Japones' },
+  ];
+
+  constructor(
+    private translate: TranslateService,
+    private langService: LanguageService
+  ) {
+    const savedLang = localStorage.getItem('lang') || 'en';
+
+    this.translate.addLangs(['en', 'es', 'it']);
+    this.translate.setDefaultLang('en');
+    this.translate.use(savedLang);
+
+    this.selectedLanguage = savedLang;
+    this.langService.setLanguage(savedLang);
+  }
+
+  switchLanguage(lang: string) {
+
+    location.reload();
+    
+    this.openLanguage = false;
+    this.selectedLanguage = lang;
+
+    this.translate.use(lang);
+    localStorage.setItem('lang', lang);
+
+    this.langService.setLanguage(lang);
+
+    console.log(`🌐 Idioma cambiado a: ${lang}`);
+  }
 
   category(type: 'movie' | 'tv') {
-    if(type == 'movie'){
-      return [
-        { category: 'Próximamente',     endpoint: 'upcoming' },
-        { category: 'Populares',        endpoint: 'popular' },
-        { category: 'Mejor valoradas',  endpoint: 'top_rated' },
-        { category: 'En cines',         endpoint: 'now_playing' }
-      ]
-    }else{
-      return [
-        { category: 'En emisión hoy',           endpoint: 'airing_today' },
-        { category: 'Actualmente en emisión',   endpoint: 'on_the_air' },
-        { category: 'Populares',                endpoint: 'popular' },
-        { category: 'Mejor valoradas',          endpoint: 'top_rated' }
-      ]
+    if (type === 'movie') {
+      return ['upcoming', 'popular', 'top_rated', 'now_playing'];
+    } else {
+      return ['airing_today', 'on_the_air', 'popular', 'top_rated'];
     }
-  };
+  }
 
   @HostListener('document:click', ['$event'])
   handleClickOutside(event: Event) {

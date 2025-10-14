@@ -7,10 +7,9 @@
                 class="results__search-input"
                 type="text"
                 [formControl]="searchControl"
-                placeholder="Buscar películas o series"
+                [placeholder]=" 'SEARCH_RESULTS.SEARCH' | translate"
                 (keyup.enter)="onSearch()"
             />
-        
 
             <div class="results__media">
                 <button 
@@ -19,7 +18,7 @@
                     [routerLink]="['/search/page/movie/1']"
                     [queryParams]="{ q: search }"
                 >
-                    <mat-icon class="results__icon">movie</mat-icon> Peliculas
+                    <mat-icon class="results__icon">movie</mat-icon> {{ 'SEARCH_RESULTS.MOVIES' | translate }}
                 </button>
                 <button 
                     class="results__media-button" 
@@ -27,13 +26,13 @@
                     [routerLink]="['/search/page/tv/1']"
                     [queryParams]="{ q: search }"
                 >
-                    <mat-icon class="results__icon">live_tv</mat-icon> Series
+                    <mat-icon class="results__icon">live_tv</mat-icon> {{ 'SEARCH_RESULTS.TV' | translate }}
                 </button>
             </div>
         </div>
 
         <div class="results__container">
-            <h2 class="results__title">Resultados de busqueda para: "<span class="results__search">{{search}}</span>"</h2>
+            <h2 class="results__title">{{ 'SEARCH_RESULTS.RESULTS' | translate}}: "<span class="results__search">{{search}}</span>"</h2>
         </div>
     </div>
 
@@ -50,9 +49,10 @@
         
     }@else{
         <div class="results__none">
-            <p class="results__none-text">No tenemos películas que coincidan con tu búsqueda.</p>
-            <img class="results__none-icon" src="icons/sad.svg" alt="">
-            <p class="results__none-text results__none-text--cyan">¡prueba otra búsqueda!</p>
+            <app-placeholder-no-content 
+                [message]="'SEARCH_RESULTS.NO_RESULTS' | translate"
+            >
+            </app-placeholder-no-content>
         </div>
     }
 

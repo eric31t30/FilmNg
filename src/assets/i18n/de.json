@@ -1,0 +1,371 @@
+{
+  "GENRES": {
+    "ACTION": "Action",
+    "ADVENTURE": "Abenteuer",
+    "ANIMATION": "Animation",
+    "COMEDY": "Komödie",
+    "DRAMA": "Drama",
+    "FANTASY": "Fantasie",
+    "SCI_FI_FANTASY": "Science-Fiction und Fantasie",
+    "ACTION_ADVENTURE": "Action und Abenteuer",
+    "KIDS": "Kinder",
+    "NEWS": "Nachrichten",
+    "TALK": "Talkshow",
+    "REALITY": "Realityshow",
+    "WAR_POLITICS": "Krieg und Politik",
+    "SOAP": "Seifenoper"
+  },
+  "CREW": {
+    "ACTING": "Schauspiel",
+    "DIRECTING": "Regie",
+    "WRITING": "Drehbuch",
+    "PRODUCTION": "Produktion",
+    "EDITING": "Schnitt",
+    "SOUND": "Ton",
+    "CAMERA": "Kamera",
+    "ART": "Kunst",
+    "COSTUME_MAKEUP": "Kostüm und Make-up",
+    "CREW": "Technisches Team",
+    "VISUAL_EFFECTS": "Visuelle Effekte",
+    "LIGHTING": "Beleuchtung"
+  },
+  "LANGUAGES": {
+    "en": "Englisch",
+    "es": "Spanisch",
+    "it": "Italienisch",
+    "fr": "Französisch",
+    "de": "Deutsch",
+    "pt": "Portugiesisch",
+    "jp": "Japanisch"
+  },
+  "ABOUT_PROJECT": {
+    "DESCRIPTION": "<strong>Filmng</strong> ist ein persönliches Projekt, das entwickelt wurde, um Webentwicklungsfähigkeiten zu üben und zu verbessern. Die Idee ist, Filme zu erkunden und Trends zu entdecken, indem Echtzeitdaten der <strong>TMDB</strong>-API verwendet werden. Alles in einem optisch ansprechenden und benutzerfreundlichen Design.",
+    "SECTION_KNOW": {
+      "TITLE": "Erkunde",
+      "ITEMS": {
+        "POPULAR": "⚬ Katalog mit beliebten, kommenden und trendigen Filmen und Serien (basierend auf TMDB-Daten).",
+        "TOP10": "⚬ Wöchentliches Top 10 Ranking.",
+        "DETAILS": "⚬ Detailseite mit Erscheinungsdatum, Handlung, Besetzung und mehr.",
+        "TRAILERS": "⚬ Anzeige von Trailern.",
+        "SEARCH": "⚬ Suche nach Filmen und Serien mit Filtern.",
+        "TRANSLATION": "⚬ Übersetzungen in mehreren Sprachen."
+      }
+    },
+    "SECTION_TECH": {
+      "TITLE": "Technologien",
+      "ITEMS": {
+        "FRONTEND": "<strong>Frontend:</strong> Angular, TypeScript, SCSS, Swiper.js.",
+        "API": "<strong>API:</strong> The Movie Database (TMDB).",
+        "DESIGN": "<strong>Design:</strong> Figma, optimiertes SVG.",
+        "TRANSLATION": "<strong>Übersetzung:</strong> ngx-translate."
+      }
+    },
+    "SECTION_API": {
+      "TITLE": "API",
+      "DESCRIPTION": "Dieses Projekt verwendet die <strong>API von The Movie Database (TMDB)</strong>, um aktuelle Informationen zu Filmen wie Neuerscheinungen, Trends und Trailern zu erhalten. Es handelt sich nicht um ein kommerzielles Produkt, sondern um ein Lernprojekt."
+    }
+  },
+  "BANNER": {
+    "NO_TITLE": "Titel nicht verfügbar",
+    "MORE_INFO": "Mehr erfahren",
+    "BACKDROP_ALT": "Hintergrundbild von {{title}}",
+    "BANNER.ALT": "Medienbild"
+  },
+  "FOOTER": {
+    "SLOGAN": "Entdecke, erkunde und genieße die Welt des Films.",
+    "MENU": {
+      "HOME": "Startseite",
+      "ABOUT_PROJECT": "Über das Projekt",
+      "TMDB": "TMDB"
+    },
+    "COPYRIGHT": "© 2025 Filmng. Mit {{icon}} gemacht für Filmliebhaber.",
+    "CREDITS": "Daten bereitgestellt von TMDB"
+  },
+  "HEADER": {
+    "SEARCH": "Filme oder Serien suchen",
+    "CATEGORIES": {
+      "MOVIES": {
+        "TITLE": "Filme",
+        "TYPES": {
+          "UPCOMING": "Demnächst",
+          "POPULAR": "Beliebt",
+          "TOP_RATED": "Am besten bewertet",
+          "NOW_PLAYING": "Im Kino"
+        }
+      },
+      "TV": {
+        "TITLE": "Serien",
+        "TYPES": {
+          "AIRING_TODAY": "Heute ausgestrahlt",
+          "ON_THE_AIR": "Derzeit im Fernsehen",
+          "POPULAR": "Beliebt",
+          "TOP_RATED": "Am besten bewertet"
+        }
+      }
+    }
+  },
+  "MEDIA_LIST": {
+    "SEASONS": "Staffeln",
+    "SEASON": "Staffel"
+  },
+  "MEDIA_CAST": {
+    "TITLE": "Besetzung",
+    "MORE_INFO": "Mehr erfahren",
+    "IMAGE_ALT": "Foto von {{name}}"
+  },
+  "MEDIA_GALLERY": {
+    "TITLE": "Galerie",
+    "MORE_INFO": "Mehr anzeigen",
+    "POSTERS": "Poster",
+    "BACKDROPS": "Hintergrundbilder",
+    "POSTER_ALT": "Poster von {{title}}",
+    "BACKDROP_ALT": "Hintergrundbild von {{title}}"
+  },
+  "MEDIA_HERO": {
+    "MEDIA_ALT": "Poster von {{title}}",
+    "PLACEHOLDER_MESSAGE": "Poster nicht verfügbar",
+    "SEASONS": "Staffeln",
+    "SEASON": "Staffel"
+  },
+  "MEDIA_INFO": {
+    "TITLE": "Details",
+    "NO_DATA": "Keine Informationen verfügbar.",
+    "GENERAL": {
+      "TITLE": "Allgemeine Informationen",
+      "RELEASE_YEAR": "Veröffentlichungsdatum",
+      "RUNTIME": "Laufzeit",
+      "STATUS": "Status",
+      "ORIGINAL_LANGUAGE": "Originalsprache",
+      "WEBSITE": "Webseite"
+    },
+    "FINANCES": {
+      "TITLE": "Finanzinformationen",
+      "BUDGET": "Budget",
+      "REVENUE": "Einnahmen",
+      "EARNS": "Gewinn"
+    },
+    "ABOUT": {
+      "TITLE": "Über die Serie",
+      "SEASONS": "Anzahl der Staffeln",
+      "EPISODES": "Anzahl der Episoden",
+      "TYPE": "Typ"
+    },
+    "RATING": {
+      "TITLE": "Bewertung",
+      "VOTES": "Stimmen",
+      "NO_DATA": "Keine Bewertung"
+    },
+    "PRODUCTION": {
+      "TITLE": "Produktionsfirmen"
+    }
+  },
+  "MEDIA_SEASONS": {
+    "TITLE": "Staffeln",
+    "EPISODES": "Episoden",
+    "EPISODE": "Episode"
+  },
+  "MEDIA_SYNOPSIS": {
+    "TITLE": "Zusammenfassung",
+    "NO_DESCRIPTION": "Keine Zusammenfassung verfügbar",
+    "DIRECTOR": "Regisseur:",
+    "WRITER": "Drehbuchautor:"
+  },
+  "MEDIA_TRAILER": {
+    "TITLE": "Trailer",
+    "NO_TRAILER": "Kein Trailer verfügbar"
+  },
+  "MEDIA_WATCH": {
+    "TITLE": "Jetzt ansehen",
+    "NO_TRAILER": "Kein Trailer verfügbar",
+    "TAB_OPTIONS": {
+      "FLATRATE": "Streaming",
+      "BUY": "Kaufen",
+      "RENT": "Mieten"
+    },
+    "PROVIDER_LOGO": "Anbieterlogo"
+  },
+  "CAST_MODEL": {
+    "CAST": "Besetzung",
+    "CREW": "Team",
+    "IMAGE_ALT": "Foto des Mitglieds"
+  },
+  "IMAGES_MODEL": {
+    "SHOW_MORE": "Mehr anzeigen",
+    "IMAGE_ALT": "Medienbild"
+  },
+  "SEASONS_MODEL": {
+    "EPISODES": "Episoden",
+    "EPISODE": "Episode",
+    "RATING": "Bewertung:",
+    "RELEASE_DATE": "Veröffentlichung:",
+    "FINALE": "Staffelfinale",
+    "NO_AVAILABLE": "Noch nicht verfügbar",
+    "NO_DATA": "Keine Informationen verfügbar",
+    "SHOW_MORE": "Mehr anzeigen",
+    "SEASONS": "Staffeln",
+    "POSTER_PLACEHOLDER": "Poster nicht verfügbar"
+  },
+  "MOVIE_SHOWCASE": {
+    "IMAGE_ALT": "Poster des Mediums",
+    "PLACEHOLDER_MESSAGE": "Poster nicht verfügbar",
+    "MORE_INFO": "Mehr Informationen"
+  },
+  "PAGINATED_LIST": {
+    "IMAGE_ALT": "Poster des Mediums",
+    "PLACEHOLDER_MESSAGE": "Poster nicht verfügbar"
+  },
+  "RECOMMENDATIONS": {
+    "TITLE": "Weißt du nicht, was du sehen sollst?",
+    "TRY": "Probiere eine dieser Optionen",
+    "OPTIONS": {
+      "FILTERS": "Suche nach Filtern",
+      "POPULAR": "Beliebt",
+      "UPCOMING": "Bevorstehende Veröffentlichungen",
+      "TOP_RATED": "Top 10 der Woche",
+      "ACTION_GENRE": "Action-Genres",
+      "ADVENTURE_GENRE": "Abenteuer-Genres"
+    }
+  },
+  "TOP_LIST": {
+    "TITLE": "Top 10 der Woche",
+    "POSTER_ALT": "Poster nicht verfügbar",
+    "PLACEHOLDER_MESSAGE": "Poster nicht verfügbar"
+  },
+  "DISCOVER": {
+    "TITLE_1": "Entdecke",
+    "TITLE_2": "auf deine Weise",
+    "MOVIE": "Filme",
+    "TV": "Serien",
+    "MOVIE_CATEGORIES": {
+      "popular": "Beliebte Filme",
+      "top_rated": "Bestbewertete Filme",
+      "upcoming": "Kommende Filme",
+      "now_playing": "Filme im Kino",
+      "default": "Nicht verfügbar"
+    },
+    "TV_CATEGORIES": {
+      "popular": "Beliebte Serien",
+      "top_rated": "Bestbewertete Serien",
+      "on_the_air": "Laufende Serien",
+      "airing_today": "Heute ausgestrahlt",
+      "default": "Nicht verfügbar"
+    },
+    "SELECTED_GENRES": "Ausgewählte Genres:",
+    "FILTER_SEARCH": "Filtersuche",
+    "FILTERS": "Filter",
+    "FILTER": "Filtern",
+    "SORT_SECTION": {
+      "TITLE": "Sortieren nach",
+      "SORT": "Sortieren",
+      "OPTIONS": {
+        "POPULAR_DESC": "Am beliebtesten",
+        "POPULAR_ASC": "Am wenigsten beliebt",
+        "RELEASE_DESC": "Neueste",
+        "RELEASE_ASC": "Älteste",
+        "RATING_DESC": "Am besten bewertet",
+        "RATING_ASC": "Am schlechtesten bewertet",
+        "TITLE_ASC": "Titel A-Z",
+        "TITLE_DESC": "Titel Z-A",
+        "NAME_ASC": "Name A-Z",
+        "NAME_DESC": "Name Z-A"
+      }
+    },
+    "GENRES_SECTION": {
+      "TITLE": "Genres",
+      "SELECT_ALL": "Alle auswählen"
+    },
+    "YEARS_SECTION": {
+      "TITLE": "Veröffentlichungsdatum",
+      "FROM": "Von",
+      "TO": "Bis",
+      "YEAR": "Jahr"
+    },
+    "SCORE": "Bewertung",
+    "RUNTIME": "Laufzeit",
+    "VOTES": "Anzahl der Stimmen",
+    "INCLUDE_ADULT": "Erwachseneninhalt einbeziehen",
+    "RESET": "Zurücksetzen",
+    "NO_RESULTS": "Keine Filme entsprechen deiner Suche."
+  },
+  "GALLERY": {
+    "BACK": "Zurück",
+    "IMAGES": {
+      "DECO": "Bild",
+      "REST": "er"
+    },
+    "CAST": {
+      "DECO": "Besetzung",
+      "REST": " und Team"
+    },
+    "SEASON": {
+      "DECO": "Staffeln",
+      "REST": " und Episoden"
+    },
+    "POSTERS": "Poster",
+    "BACKDROPS": "Hintergrundbilder",
+    "NO_RESULTS": {
+      "IMAGES": "Keine Bilder gefunden",
+      "CAST": "Keine Schauspieler gefunden",
+      "SEASON": "Keine Staffeln gefunden"
+    }
+  },
+  "HOME": {
+    "CATEGORIES": {
+      "WEEK": "Trends der Woche",
+      "UPCOMING": "Kommende Veröffentlichungen",
+      "POPULAR_TV": "Beliebte Serien"
+    },
+    "TOP_MOVIES": "Top 10 Filme dieser Woche",
+    "ALT": "Medienbild"
+  },
+  "MEDIA_DETAIL": {
+    "SIMILAR": "Ähnlich",
+    "RECOMMENDATIONS": "Empfehlungen"
+  },
+  "PAGE-404": {
+    "SORRY": "Entschuldigung",
+    "TEXT": "Die Seite, die du suchst, existiert nicht",
+    "BUTTON": "Zur Startseite zurückkehren"
+  },
+  "PERSON_DETAILS": {
+    "PLACEHOLDER_MESSAGE": "Bild nicht verfügbar",
+    "AGE": "Alter",
+    "DECEASED": "Verstorben",
+    "UNKNOWN": "Unbekannt",
+    "PERSONAL_INFO": {
+      "TITLE": "Persönliche Informationen",
+      "PROFESSION": "Beruf",
+      "GENDER": "Geschlecht",
+      "BIRTHDAY": "Geburtstag",
+      "DEATHDAY": "Todesdatum",
+      "BIRTHPLACE": "Geburtsort"
+    },
+    "BIOGRAPHY": {
+      "TITLE": "Biografie",
+      "NO_BIO": "Biografie nicht verfügbar",
+      "EXPAND": "Mehr anzeigen",
+      "COLLAPSE": "Weniger anzeigen",
+      "UNKNOWN": "Unbekannt"
+    },
+    "LAST_WORKS": "Letzte Arbeiten von {{name}}",
+    "NO_AVAILABLE": "Nicht verfügbar",
+    "PLACEHOLDER_ALT": "Platzhalterbild",
+    "MOVIE": "Film",
+    "TV": "Serie",
+    "ROLE": "Als",
+    "SELF": "Selbst",
+    "SHOW_MORE": "Mehr anzeigen",
+    "NO_RESULTS": "Keine Arbeiten von {{name}} gefunden",
+    "POPULAR_MOVIES": "Das Beste von {{name}} im Moment"
+  },
+  "SEARCH_RESULTS": {
+    "SEARCH": "Filme oder Serien suchen",
+    "MOVIES": "Filme",
+    "TV": "Serien",
+    "RESULTS": "Suchergebnisse für",
+    "NO_RESULTS": "Keine Filme entsprechen deiner Suche."
+  },
+  "PLACEHOLDER_NO_CONTENT": {
+    "TRY": "Versuche eine andere Suche!"
+  }
+}

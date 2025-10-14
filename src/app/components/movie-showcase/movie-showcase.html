@@ -16,13 +16,13 @@
                             <img
                                 class="showcase__backdrop"
                                 [src]="'https://image.tmdb.org/t/p/w1920' + movie.backdrop_path"
-                                [alt]="movie.title || 'Póster de la película'"
+                                [alt]="movie.title || 'MOVIE_SHOWCASE.IMAGE_ALT' | translate "
                                 loading="lazy"
                             />
                         }@else {
                             <app-placeholder
                                 type="backdrop"
-                                message="Póster no disponible"
+                                [message]="'MOVIE_SHOWCASE.PLACEHOLDER_MESSAGE' | translate"
                                 icon="/icons/sad.svg"
                                 class="showcase__backdrop-placeholder"
                             />
@@ -46,12 +46,12 @@
                             @if (movie.poster_path) {
                                 <img
                                     [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
-                                    [alt]="movie.title || 'Póster de la película'"
+                                    [alt]="movie.title || 'MOVIE_SHOWCASE.IMAGE_ALT' | translate "
                                 />
                             }@else {
                                 <app-placeholder
                                     type="poster"
-                                    message="Póster no disponible"
+                                    [message]="'MOVIE_SHOWCASE.PLACEHOLDER_MESSAGE' | translate"
                                     icon="/icons/sad.svg"
                                 />
                             }
@@ -80,7 +80,7 @@
 
                         <button class="showcase__button" [routerLink]="['/movie', movie.id]">
                             <mat-icon class="showcase__icon-details">info</mat-icon>
-                            <p>Mas informacion</p>
+                            <p>{{ 'MOVIE_SHOWCASE.MORE_INFO' | translate}}</p>
                         </button>
                     </div>
                 </swiper-slide>

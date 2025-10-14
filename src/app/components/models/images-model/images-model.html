@@ -11,7 +11,7 @@
             class="images-grid__item"
             [ngClass]="'images-grid__item--' + type"
             [src]="'https://image.tmdb.org/t/p/' + imageSize + item.file_path"
-            [alt]="type"
+            [alt]="'IMAGES_MODEL.IMAGE_ALT' | translate"
             loading="lazy"
           />
         </a>
@@ -22,7 +22,7 @@
   @if(images.length > count) {
     <div class="images-grid__more">
       <button class="images-grid__more-episodes" (click)="showMoreEpisodes()">
-        Mostrar mas <mat-icon class="images-grid__icon-more">unfold_more</mat-icon>
+        {{ 'IMAGES_MODEL.SHOW_MORE' | translate}} <mat-icon class="images-grid__icon-more">unfold_more</mat-icon>
       </button>
     </div>
   }

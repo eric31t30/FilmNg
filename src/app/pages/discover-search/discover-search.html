@@ -1,13 +1,17 @@
 <section class="discover">
 
   <div class="discover__info">
-    <h1 class="discover__title"><span>Explora</span> {{mediaType() === 'movie'  ? 'peliculas' : 'series'}} a tu manera</h1>
+    <h1 class="discover__title">
+      <span>{{ 'DISCOVER.TITLE_1' | translate}}</span> 
+      {{mediaType() === 'movie'  ? ('DISCOVER.MOVIE' | translate) : ('DISCOVER.TV' | translate)}} 
+      {{ 'DISCOVER.TITLE_2' | translate}}
+    </h1>
 
     @if(isCategory){
       <h2 class="discover__search-info">{{categoryType(categoryTitle())}}</h2>
     }@else if(isWithGenres){
       <div class="discover__genres-selected">
-        <h2 class="discover__search-info">Géneros seleccionados:</h2>
+        <h2 class="discover__search-info">{{ 'DISCOVER.SELECTED_GENRES' | translate}}</h2>
         <div class="discover__show-genres">
           @for (item of withGenres(); track $index) {
             <p class="discover__genre-selected">{{ getGenreName(item) }}</p>
@@ -15,7 +19,7 @@
         </div>
       </div>
     }@else {
-      <h2 class="discover__search-info">Busqueda por filtros</h2>
+      <h2 class="discover__search-info">{{ 'DISCOVER.FILTER_SEARCH' | translate}}</h2>
     }
       
   </div>
@@ -26,14 +30,14 @@
       <mat-accordion class="discover__full-filter" >
         <mat-expansion-panel class="discover__panel" hideToggle #fullPanel [expanded]="openFilter" [disabled]="openFilter">
           <mat-expansion-panel-header class="discover__filter-header discover__full-header">
-            <mat-panel-title class="discover__filter-label">Filtros</mat-panel-title>
+            <mat-panel-title class="discover__filter-label">{{ 'DISCOVER.FILTERS' | translate}}</mat-panel-title>
             @if (!openFilter) {
               <mat-icon class="discover__filter-icon" matExpansionPanelToggleIndicator>
                 filter_alt
               </mat-icon>
             }@else{
               <button type="button" class="discover__mini-button discover__filter-label"(click)="filters()">
-                Filtrar
+                {{ 'DISCOVER.FILTER' | translate}}
               </button>
             }
           </mat-expansion-panel-header >
@@ -43,7 +47,7 @@
             <mat-accordion class="discover__filter discover__filter--border">
               <mat-expansion-panel class="discover__panel" #sortPanel hideToggle>
                 <mat-expansion-panel-header class="discover__filter-header">
-                  <mat-panel-title class="discover__filter-label">Ordenar por</mat-panel-title>
+                  <mat-panel-title class="discover__filter-label">{{ 'DISCOVER.SORT_SECTION.TITLE' | translate}}</mat-panel-title>
                   <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator [class.discover__rotate]="sortPanel.expanded">
                     expand_more
                   </mat-icon>
@@ -54,7 +58,7 @@
                       <mat-expansion-panel-header class="discover__filter-header">
                         <mat-panel-title class="discover__filter-value">
                           @if(!currentSort()){
-                            ordernar
+                            {{ 'DISCOVER.SORT_SECTION.SORT' | translate}}
                           }@else{
                             {{currentSort()}}
                           }
@@ -92,7 +96,7 @@
             <mat-accordion class="discover__filter discover__filter--border">
               <mat-expansion-panel class="discover__panel" #genrePanel hideToggle [expanded]="openGenres">
                 <mat-expansion-panel-header class="discover__filter-header">
-                  <mat-panel-title class="discover__filter-label">Generos</mat-panel-title>
+                  <mat-panel-title class="discover__filter-label">{{ 'DISCOVER.GENRES_SECTION.TITLE' | translate}}</mat-panel-title>
                     <mat-icon class="discover__panel-icon" matExpansionPanelToggleIndicator [class.discover__rotate]="genrePanel.expanded">
                       expand_more
                     </mat-icon>
@@ -100,7 +104,8 @@
                 <div class="discover__options discover__genres-options">
                   @for (item of genreList(); track $index) {
                     @if (this.selectedGenres().includes(item.id)) {
-                      <div class="discover__option discover__filter-value discover__genre-option discover__option--selected"
+                      <div 
+                        class="discover__option discover__filter-value discover__genre-option discover__option--selected"
                         (click)="setGenres(item.id)"
                       >
                       {{ getMappedGenre(item.name) }}
@@ -114,10 +119,10 @@
             </mat-accordion>
             
             <div class="discover__options discover__release-container">
-              <h2 class="discover__filter-label">Fecha de salida</h2>
+              <h2 class="discover__filter-label">{{ 'DISCOVER.YEARS_SECTION.TITLE' | translate}}</h2>
               <div class="discover__inputs">
                 <div class="discover__input-container">
-                  <label class="discover__filter-value">Desde</label>
+                  <label class="discover__filter-value">{{ 'DISCOVER.YEARS_SECTION.FROM' | translate}}</label>
                   <div class="discover__input-wrapper">
                     <mat-icon class="discover__year-icon">calendar_today</mat-icon>
                     <input
@@ -125,14 +130,14 @@
                       type="text"
                       [value]="selectedYearFrom() ?? null"
                       (input)="setYearFrom($event)"
-                      placeholder="Año"
+                      [placeholder]="'DISCOVER.YEARS_SECTION.YEAR' | translate"
                       maxlength="4"
                       pattern="\d*"
                     >
                   </div>
                 </div>
                 <div class="discover__input-container">
-                  <label class="discover__filter-value">Hasta</label>
+                  <label class="discover__filter-value">{{ 'DISCOVER.YEARS_SECTION.TO' | translate}}</label>
                   <div class="discover__input-wrapper">
                     <mat-icon class="discover__year-icon">calendar_today</mat-icon>
                     <input
@@ -140,7 +145,7 @@
                       type="text"
                       [value]="selectedYearTo() ?? null"
                       (input)="setYearTo($event)"
-                      placeholder="Año"
+                      [placeholder]="'DISCOVER.YEARS_SECTION.YEAR' | translate"
                       maxlength="4"
                       pattern="\d*"
                     >
@@ -151,7 +156,7 @@
             
             <div class="discover__options discover__bar-container">
               <div class="discover__header">
-                <h2 class="discover__filter-label">Puntuacion</h2>
+                <h2 class="discover__filter-label">{{ 'DISCOVER.SCORE' | translate}}</h2>
                 <p class="discover__show-rating discover__filter-value">{{selectedRate()}} - 10</p>
               </div>
               <div class="discover__bar">
@@ -169,7 +174,7 @@
             @if( mediaType() === 'movie'){
               <div class="discover__options discover__bar-container">
                 <div class="discover__header">
-                  <h2 class="discover__filter-label">Duracion</h2>
+                  <h2 class="discover__filter-label">{{ 'DISCOVER.RUNTIME' | translate}}</h2>
                   <p class="discover__show-rating discover__filter-value">{{selectedRuntime()}} - 240</p>
                 </div>
               
@@ -182,7 +187,7 @@
             }
             <div class="discover__options discover__bar-container">
               <div class="discover__header">
-                <h2 class="discover__filter-label">Cantidad de votos</h2>
+                <h2 class="discover__filter-label">{{ 'DISCOVER.VOTES' | translate}}</h2>
                 <p class="discover__show-rating discover__filter-value">{{selectedVoteCount()}}</p>
               </div>
     
@@ -205,16 +210,15 @@
                   [class.discover__switch-button--active]="includeAdult">
                   <div class="discover__switch-circle" [class.discover__switch-circle--active]="includeAdult"></div>
                 </div>
-                <p class="discover__filter-value">Incluir adultos</p>
+                <p class="discover__filter-value">{{ 'DISCOVER.INCLUDE_ADULT' | translate}}</p>
               </div>
             }
             <div class="discover__switch">
-              <button class="discover__reset discover__filter-value" (click)="clearFilters()">Reiniciar</button>
-            </div>
-    
+              <button class="discover__reset discover__filter-value" (click)="clearFilters()">{{ 'DISCOVER.RESET' | translate}}</button>
+            </div>   
     
             <button type="button" class="discover__filter-button"(click)="filters()">
-              Filtrar
+              {{ 'DISCOVER.FILTER' | translate}}
               <mat-icon class="discover__filter-icon">filter_alt</mat-icon>
             </button>
     
@@ -234,11 +238,11 @@
         (pageChange)="onPageChange($event)">
       </app-paginated-list>     
     }@else{
-      <div class="discover__none">
-        <p class="discover__none-text">No tenemos películas que coincidan con tu búsqueda.</p>
-        <img class="discover__none-icon" src="icons/sad.svg" alt="">
-        <p class="discover__none-text discover__none-text--cyan">¡prueba otra búsqueda!</p>
-      </div>
+      <app-placeholder-no-content 
+        class="discover__none" 
+        [message]="'DISCOVER.NO_RESULTS' | translate"
+      >
+      </app-placeholder-no-content>
     }
   </div>
 </section>

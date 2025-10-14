@@ -28,13 +28,13 @@
                         @if (element.poster_path) {
                             <img
                                 [src]="'https://image.tmdb.org/t/p/w500' + element.poster_path"
-                                [alt]="element.title || 'Póster de la película'"
+                                [alt]="element.title || 'TOP_LIST.POSTER_ALT' | translate"
                                 loading="lazy"
                             />
                         }@else {
                             <app-placeholder
                                 type="poster"
-                                message="Póster no disponible"
+                                [message]="'TOP_LIST.PLACEHOLDER_MESSAGE' | translate"
                                 icon="/icons/sad.svg"
                             />
                         }

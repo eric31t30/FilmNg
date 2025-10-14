@@ -3,10 +3,10 @@
     <div class="not-found__container">
 
         <div class="not-found__text-container">
-            <h1 class="not-found__sorry">Lo sentimos</h1>
-            <p class="not-found__text">La pagina que buscas no existe</p>
+            <h1 class="not-found__sorry">{{ 'PAGE-404.SORRY' | translate}}</h1>
+            <p class="not-found__text">{{ 'PAGE-404.TEXT' | translate}}</p>
             <button class="not-found__button" routerLink="/">
-                Volver a la pagina principal
+                {{ 'PAGE-404.BUTTON' | translate}}
                 <mat-icon class="not-found__icon">keyboard_double_arrow_right</mat-icon>
             </button>
         </div>
@@ -15,7 +15,6 @@
             <img 
                 class="not-found__illustration" 
                 src="assets/illustrations/screen.svg" 
-                alt="screen"
                 draggable="false"
             >
         </div>

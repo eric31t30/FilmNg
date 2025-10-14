@@ -19,6 +19,8 @@ import { MediaWatch } from '../../components/media-subcomponents/media-watch/med
 import { MediaInfo } from '../../components/media-subcomponents/media-info/media-info';
 import { MediaGallery } from '../../components/media-subcomponents/media-gallery/media-gallery';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-media-detail',
   standalone: true,
@@ -26,7 +28,8 @@ import { MediaGallery } from '../../components/media-subcomponents/media-gallery
     RouterModule, MovieDetailPlaceholder,
     MediaHero, MediaSynopsis, 
     MediaTrailer,MediaSeasons, MediaCast, 
-    MediaWatch, MediaInfo, MediaGallery
+    MediaWatch, MediaInfo, MediaGallery,
+    TranslateModule
   ],
   templateUrl: './media-detail.html',
   styleUrl: './media-detail.scss',
@@ -140,9 +143,7 @@ export class MediaDetail implements OnInit{
 
     // Details
     const adapted = type === 'movie' ? this.adaptMovie(details) : this.adaptTv(details);
-    this.media.set(adapted);
-    console.log(this.media().production_companies);
-    
+    this.media.set(adapted);  
     
     // Trailer
     let trailer = details.videos.results.filter((video: any) => 
@@ -183,9 +184,7 @@ export class MediaDetail implements OnInit{
     this.mediaDirector.set(this.media().director) 
     this.mediaWriter.set(this.media().writer)
 
-    this.creation.set(this.media().creation);
-    console.log(this.creation());
-    
+    this.creation.set(this.media().creation);  
 
     // Idioma original
 

@@ -1,0 +1,374 @@
+{
+  "GENRES": {
+    "ACTION": "アクション",
+    "ADVENTURE": "アドベンチャー",
+    "ANIMATION": "アニメーション",
+    "COMEDY": "コメディ",
+    "DRAMA": "ドラマ",
+    "FANTASY": "ファンタジー",
+    "SCI_FI_FANTASY": "SF・ファンタジー",
+    "ACTION_ADVENTURE": "アクション・アドベンチャー",
+    "KIDS": "キッズ",
+    "NEWS": "ニュース",
+    "TALK": "トークショー",
+    "REALITY": "リアリティ番組",
+    "WAR_POLITICS": "戦争・政治",
+    "SOAP": "ソープオペラ"
+  },
+  "CREW": {
+    "ACTING": "演技",
+    "DIRECTING": "監督",
+    "WRITING": "脚本",
+    "PRODUCTION": "制作",
+    "EDITING": "編集",
+    "SOUND": "サウンド",
+    "CAMERA": "カメラ",
+    "ART": "美術",
+    "COSTUME_MAKEUP": "衣装・メイク",
+    "CREW": "スタッフ",
+    "VISUAL_EFFECTS": "視覚効果",
+    "LIGHTING": "照明"
+  },
+  "LANGUAGES": {
+    "en": "英語",
+    "es": "スペイン語",
+    "it": "イタリア語",
+    "fr": "フランス語",
+    "de": "ドイツ語",
+    "pt": "ポルトガル語",
+    "ja": "日本語"
+  },
+  "ABOUT_PROJECT": {
+    "DESCRIPTION": "<strong>Filmng</strong> は、Web開発スキルを練習・向上させるために作られた個人プロジェクトです。<strong>TMDB</strong> のリアルタイムデータを使用して、映画を探索し、トレンドを発見することができます。視覚的に魅力的で使いやすいデザインを目指しています。",
+
+    "SECTION_KNOW": {
+      "TITLE": "特徴",
+      "ITEMS": {
+        "POPULAR": "⚬ 人気・公開予定・トレンドの映画とシリーズのカタログ（TMDBのデータに基づく）",
+        "TOP10": "⚬ 週間トップ10。",
+        "DETAILS": "⚬ 公開日、あらすじ、キャストなどの詳細ページ。",
+        "TRAILERS": "⚬ トレーラーの視聴。",
+        "SEARCH": "⚬ フィルターによる映画・シリーズ検索。",
+        "TRANSLATION": "⚬ 多言語対応翻訳。"
+      }
+    },
+
+    "SECTION_TECH": {
+      "TITLE": "使用技術",
+      "ITEMS": {
+        "FRONTEND": "<strong>フロントエンド:</strong> Angular, TypeScript, SCSS, Swiper.js。",
+        "API": "<strong>API:</strong> The Movie Database (TMDB)。",
+        "DESIGN": "<strong>デザイン:</strong> Figma、最適化されたSVG。",
+        "TRANSLATION": "<strong>翻訳:</strong> ngx-translate。"
+      }
+    },
+
+    "SECTION_API": {
+      "TITLE": "API",
+      "DESCRIPTION": "このプロジェクトは、<strong>The Movie Database (TMDB)</strong> のAPIを利用して、映画の最新情報、トレンド、トレーラーなどを取得しています。商用目的ではなく、学習目的のプロジェクトです。"
+    }
+  },
+  "BANNER": {
+    "NO_TITLE": "タイトルなし",
+    "MORE_INFO": "詳細を見る",
+    "BACKDROP_ALT": "{{title}} のバックドロップ",
+    "BANNER.ALT": "メディア画像"
+  },
+  "FOOTER": {
+    "SLOGAN": "映画の世界を発見し、探検し、楽しもう。",
+    "MENU": {
+      "HOME": "ホーム",
+      "ABOUT_PROJECT": "プロジェクトについて",
+      "TMDB": "TMDB"
+    },
+    "COPYRIGHT": "© 2025 filmng. 映画ファンのために {{icon}} で作成。",
+    "CREDITS": "データ提供: TMDB"
+  },
+  "HEADER": {
+    "SEARCH": "映画またはシリーズを検索",
+    "CATEGORIES": {
+      "MOVIES": {
+        "TITLE": "映画",
+        "TYPES": {
+          "UPCOMING": "近日公開",
+          "POPULAR": "人気作品",
+          "TOP_RATED": "高評価",
+          "NOW_PLAYING": "上映中"
+        }
+      },
+      "TV": {
+        "TITLE": "シリーズ",
+        "TYPES": {
+          "AIRING_TODAY": "本日放送",
+          "ON_THE_AIR": "放送中",
+          "POPULAR": "人気作品",
+          "TOP_RATED": "高評価"
+        }
+      }
+    }
+  },
+  "MEDIA_LIST": {
+    "SEASONS": "シーズン",
+    "SEASON": "シーズン"
+  },
+  "MEDIA_CAST": {
+    "TITLE": "キャスト",
+    "MORE_INFO": "もっと見る",
+    "IMAGE_ALT": "{{name}} の写真"
+  },
+  "MEDIA_GALLERY": {
+    "TITLE": "ギャラリー",
+    "MORE_INFO": "もっと見る",
+    "POSTERS": "ポスター",
+    "BACKDROPS": "バックドロップ",
+    "POSTER_ALT": "{{title}} のポスター",
+    "BACKDROP_ALT": "{{title}} のバックドロップ"
+  },
+  "MEDIA_HERO": {
+    "MEDIA_ALT": "{{title}} のポスター",
+    "PLACEHOLDER_MESSAGE": "ポスターなし",
+    "SEASONS": "シーズン",
+    "SEASON": "シーズン"
+  },
+  "MEDIA_INFO": {
+    "TITLE": "詳細",
+    "NO_DATA": "情報がありません。",
+    "GENERAL": {
+      "TITLE": "基本情報",
+      "RELEASE_YEAR": "公開日",
+      "RUNTIME": "上映時間",
+      "STATUS": "ステータス",
+      "ORIGINAL_LANGUAGE": "原語",
+      "WEBSITE": "公式サイト"
+    },
+    "FINANCES": {
+      "TITLE": "財務情報",
+      "BUDGET": "予算",
+      "REVENUE": "興行収入",
+      "EARNS": "利益"
+    },
+    "ABOUT": {
+      "TITLE": "番組について",
+      "SEASONS": "シーズン数",
+      "EPISODES": "エピソード数",
+      "TYPE": "タイプ"
+    },
+    "RATING": {
+      "TITLE": "評価",
+      "VOTES": "投票数",
+      "NO_DATA": "評価なし"
+    },
+    "PRODUCTION": {
+      "TITLE": "制作会社"
+    }
+  },
+  "MEDIA_SEASONS": {
+    "TITLE": "シーズン",
+    "EPISODES": "エピソード",
+    "EPISODE": "エピソード"
+  },
+  "MEDIA_SYNOPSIS": {
+    "TITLE": "あらすじ",
+    "NO_DESCRIPTION": "あらすじなし",
+    "DIRECTOR": "監督:",
+    "WRITER": "脚本:"
+  },
+  "MEDIA_TRAILER": {
+    "TITLE": "トレーラー",
+    "NO_TRAILER": "トレーラーがありません"
+  },
+  "MEDIA_WATCH": {
+    "TITLE": "今すぐ観る",
+    "NO_TRAILER": "トレーラーがありません",
+    "TAB_OPTIONS": {
+      "FLATRATE": "ストリーミング",
+      "BUY": "購入",
+      "RENT": "レンタル"
+    },
+    "PROVIDER_LOGO": "配信サービスのロゴ"
+  },
+  "CAST_MODEL": {
+    "CAST": "キャスト",
+    "CREW": "スタッフ",
+    "IMAGE_ALT": "メンバーの写真"
+  },
+  "IMAGES_MODEL": {
+    "SHOW_MORE": "もっと見る",
+    "IMAGE_ALT": "メディア画像"
+  },
+  "SEASONS_MODEL": {
+    "EPISODES": "エピソード",
+    "EPISODE": "エピソード",
+    "RATING": "評価:",
+    "RELEASE_DATE": "公開日:",
+    "FINALE": "シーズン最終回",
+    "NO_AVAILABLE": "まだ利用できません",
+    "NO_DATA": "情報がありません",
+    "SHOW_MORE": "もっと見る",
+    "SEASONS": "シーズン",
+    "POSTER_PLACEHOLDER": "ポスターなし"
+  },
+  "MOVIE_SHOWCASE": {
+    "IMAGE_ALT": "メディアポスター",
+    "PLACEHOLDER_MESSAGE": "ポスターなし",
+    "MORE_INFO": "詳細情報"
+  },
+  "PAGINATED_LIST": {
+    "IMAGE_ALT": "メディアポスター",
+    "PLACEHOLDER_MESSAGE": "ポスターなし"
+  },
+  "RECOMMENDATIONS": {
+    "TITLE": "何を観るか迷っていますか？",
+    "TRY": "こちらのおすすめをチェック",
+    "OPTIONS": {
+      "FILTERS": "フィルター検索",
+      "POPULAR": "人気作品",
+      "UPCOMING": "近日公開",
+      "TOP_RATED": "週間トップ10",
+      "ACTION_GENRE": "アクションジャンル",
+      "ADVENTURE_GENRE": "アドベンチャージャンル"
+    }
+  },
+  "TOP_LIST": {
+    "TITLE": "週間トップ10",
+    "POSTER_ALT": "ポスターなし",
+    "PLACEHOLDER_MESSAGE": "ポスターなし"
+  },
+  "DISCOVER": {
+    "TITLE_1": "自分の方法で",
+    "TITLE_2": "発見しよう",
+    "MOVIE": "映画",
+    "TV": "シリーズ",
+    "MOVIE_CATEGORIES": {
+      "popular": "人気映画",
+      "top_rated": "高評価映画",
+      "upcoming": "公開予定映画",
+      "now_playing": "上映中の映画",
+      "default": "利用不可"
+    },
+    "TV_CATEGORIES": {
+      "popular": "人気シリーズ",
+      "top_rated": "高評価シリーズ",
+      "on_the_air": "放送中シリーズ",
+      "airing_today": "本日放送のシリーズ",
+      "default": "利用不可"
+    },
+    "SELECTED_GENRES": "選択されたジャンル:",
+    "FILTER_SEARCH": "フィルター検索",
+    "FILTERS": "フィルター",
+    "FILTER": "絞り込み",
+    "SORT_SECTION": {
+      "TITLE": "並び替え",
+      "SORT": "並び替え",
+      "OPTIONS": {
+        "POPULAR_DESC": "人気順",
+        "POPULAR_ASC": "非人気順",
+        "RELEASE_DESC": "新しい順",
+        "RELEASE_ASC": "古い順",
+        "RATING_DESC": "評価が高い順",
+        "RATING_ASC": "評価が低い順",
+        "TITLE_ASC": "タイトル A-Z",
+        "TITLE_DESC": "タイトル Z-A",
+        "NAME_ASC": "名前 A-Z",
+        "NAME_DESC": "名前 Z-A"
+      }
+    },
+    "GENRES_SECTION": {
+      "TITLE": "ジャンル",
+      "SELECT_ALL": "すべて選択"
+    },
+    "YEARS_SECTION": {
+      "TITLE": "公開年",
+      "FROM": "から",
+      "TO": "まで",
+      "YEAR": "年"
+    },
+    "SCORE": "スコア",
+    "RUNTIME": "上映時間",
+    "VOTES": "投票数",
+    "INCLUDE_ADULT": "成人向けを含む",
+    "RESET": "リセット",
+    "NO_RESULTS": "検索に一致する映画が見つかりませんでした。"
+  },
+  "GALLERY": {
+    "BACK": "戻る",
+    "IMAGES": {
+      "DECO": "画",
+      "REST": "像"
+    },
+    "CAST": {
+      "DECO": "キャスト",
+      "REST": "・スタッフ"
+    },
+    "SEASON": {
+      "DECO": "シーズン",
+      "REST": "・エピソード"
+    },
+    "POSTERS": "ポスター",
+    "BACKDROPS": "バックドロップ",
+    "NO_RESULTS": {
+      "IMAGES": "画像が見つかりません",
+      "CAST": "俳優が見つかりません",
+      "SEASON": "シーズンが見つかりません"
+    }
+  },
+  "HOME": {
+    "CATEGORIES": {
+      "WEEK": "今週のトレンド",
+      "UPCOMING": "近日公開",
+      "POPULAR_TV": "人気シリーズ"
+    },
+    "TOP_MOVIES": "今週の映画トップ10",
+    "ALT": "メディア画像"
+  },
+  "MEDIA_DETAIL": {
+    "SIMILAR": "類似作品",
+    "RECOMMENDATIONS": "おすすめ"
+  },
+  "PAGE-404": {
+    "SORRY": "申し訳ありません",
+    "TEXT": "お探しのページは存在しません。",
+    "BUTTON": "ホームに戻る"
+  },
+  "PERSON_DETAILS": {
+    "PLACEHOLDER_MESSAGE": "画像なし",
+    "AGE": "年齢",
+    "DECEASED": "死去",
+    "UNKNOWN": "不明",
+    "PERSONAL_INFO": {
+      "TITLE": "個人情報",
+      "PROFESSION": "職業",
+      "GENDER": "性別",
+      "BIRTHDAY": "誕生日",
+      "DEATHDAY": "死亡日",
+      "BIRTHPLACE": "出生地"
+    },
+    "BIOGRAPHY": {
+      "TITLE": "経歴",
+      "NO_BIO": "経歴情報なし",
+      "EXPAND": "もっと見る",
+      "COLLAPSE": "閉じる",
+      "UNKNOWN": "不明"
+    },
+    "LAST_WORKS": "{{name}} の最近の作品",
+    "NO_AVAILABLE": "利用不可",
+    "PLACEHOLDER_ALT": "プレースホルダー画像",
+    "MOVIE": "映画",
+    "TV": "シリーズ",
+    "ROLE": "役:",
+    "SELF": "本人役",
+    "SHOW_MORE": "もっと見る",
+    "NO_RESULTS": "{{name}} の作品が見つかりませんでした",
+    "POPULAR_MOVIES": "{{name}} の人気作品"
+  },
+  "SEARCH_RESULTS": {
+    "SEARCH": "映画またはシリーズを検索",
+    "MOVIES": "映画",
+    "TV": "シリーズ",
+    "RESULTS": "の検索結果",
+    "NO_RESULTS": "検索に一致する映画が見つかりませんでした。"
+  },
+  "PLACEHOLDER_NO_CONTENT": {
+    "TRY": "別の検索をお試しください！"
+  }
+}
