@@ -280,11 +280,12 @@
     &__language-options{
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        align-items: center;
+        align-items: start;
+        justify-items: start;
 
         position: absolute;
         top: 50px;
-        gap: 15px;
+        gap: 10px 15px;
         list-style: none;
         border: 1px solid rgba(255, 255, 255, .2);
         border-radius: 10px;
@@ -295,6 +296,19 @@
 
     &__language-options--active{
         opacity: 1;
+    }
+
+    &__idiom-container{
+        @include flexbox(
+            $direction: row
+        );
+
+        cursor: pointer;
+        gap: 10px;
+    }
+
+    &__idiom-flag{
+        width: var(--font-size-regular);
     }
 
     &__language-option{
@@ -644,6 +658,10 @@
             gap: 30px;
         }
 
+        &__idiom-flag {
+            width: calc(var(--font-size-regular) + .2rem);
+        }
+
         &__language-option {
             @include text-style(
                 $size: calc(var(--font-size-regular) + .4rem),
@@ -814,7 +832,8 @@
             display: grid;
             grid-template-columns: 1fr;
             grid-auto-rows: 1fr;
-            align-items: center;
+            justify-items: start;
+            align-items: start;
         
             gap: 10px 20px;
             position: absolute;
@@ -837,6 +856,19 @@
 
         &__language-options--active{
             opacity: 1;
+        }
+
+        &__idiom-container {
+            @include flexbox(
+                $direction: row
+            );
+
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        &__idiom-flag {
+            width: var(--font-size-regular);
         }
 
         &__language-option{
