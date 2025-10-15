@@ -79,13 +79,14 @@ export class SearchResults implements OnInit{
     return array.length.toString();
   }
 
-  onSearch(){
+  onSearch(input: HTMLInputElement){
     const query = this.searchControl.value?.trim();
     console.log(query);
     
     if(query){
       this.router.navigate(['/search/page/', this.mediaType(), '1'], { queryParams: { q: query } });
-      this.searchControl.setValue('')
+      this.searchControl.setValue(''),
+      input.blur();
     }
   }
 }
