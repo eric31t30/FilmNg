@@ -8,6 +8,8 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 import { TmdbService } from '../../core/services/tmdb';
 import { MatIcon } from '@angular/material/icon';
 
+import { ClickOutside } from '../../core/directives/click-outside';
+
 import { TranslateService } from '@ngx-translate/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { LanguageService } from '../../core/services/language-service';
@@ -15,7 +17,7 @@ import { LanguageService } from '../../core/services/language-service';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule, TranslateModule],
+  imports: [CommonModule, RouterModule, MatIcon, ReactiveFormsModule, TranslateModule, ClickOutside],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
@@ -64,6 +66,7 @@ export class Header implements OnInit{
 
   switchLanguage(lang: string) {
 
+    
     location.reload();
     
     this.openLanguage = false;
@@ -73,6 +76,7 @@ export class Header implements OnInit{
     localStorage.setItem('lang', lang);
 
     this.langService.setLanguage(lang);
+    this.openNavBar = false;
 
     console.log(`🌐 Idioma cambiado a: ${lang}`);
   }
@@ -82,17 +86,6 @@ export class Header implements OnInit{
       return ['upcoming', 'popular', 'top_rated', 'now_playing'];
     } else {
       return ['airing_today', 'on_the_air', 'popular', 'top_rated'];
-    }
-  }
-
-  @HostListener('document:click', ['$event'])
-  handleClickOutside(event: Event) {
-    if (this.openGenres && !this.eRef.nativeElement.contains(event.target)) {
-      this.openGenres = false;
-    }
-
-    if (this.openCategories && !this.eRef.nativeElement.contains(event.target)) {
-      this.openCategories = false;
     }
   }
 
@@ -115,7 +108,7 @@ export class Header implements OnInit{
     
   }
 
-  onSearch(){
+  onSearch(input: HTMLInputElement){
     const query = this.searchControl.value?.trim();
     console.log(query);
     
@@ -123,6 +116,7 @@ export class Header implements OnInit{
       this.router.navigate(['/search/page/movie/1'], { queryParams: { q: query } });
       this.openNavBar = false;
       this.searchControl.setValue('')
+      input.blur();
     }
   }
 }

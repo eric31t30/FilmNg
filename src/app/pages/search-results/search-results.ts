@@ -50,6 +50,8 @@ export class SearchResults implements OnInit{
       this.totalPages = res.total_pages;
       this.currentPage = Number(this.route.snapshot.paramMap.get('page')) || 1;
       this.search = this.route.snapshot.queryParamMap.get('q') || '';
+      console.log(this.search);
+      
       this.loading.set(false)
     });
 
@@ -73,19 +75,23 @@ export class SearchResults implements OnInit{
   }
 
   getRange(n: number) {
-    const array = Array.from({ length: n });
-    console.log(array.length.toString());
-    
+    const array = Array.from({ length: n });  
     return array.length.toString();
   }
 
-  onSearch(){
-    const query = this.searchControl.value?.trim();
-    console.log(query);
-    
-    if(query){
-      this.router.navigate(['/search/page/', this.mediaType(), '1'], { queryParams: { q: query } });
-      this.searchControl.setValue('')
-    }
+  onSearch(input: HTMLInputElement) {
+    const query = input.value.trim();
+
+    if (!query) return;
+
+    input.blur();
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { q: query, page: 1 },
+      queryParamsHandling: 'merge'
+    });
+
+    this.search = query;
   }
 }

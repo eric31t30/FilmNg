@@ -20,7 +20,13 @@
 
                 <!-- aparecen en 1280 -->
 
-                <div class="header__dropdown header__dropdown--category">
+                <div 
+                    class="header__dropdown header__dropdown--category"
+                    appClickOutside
+                    [appClickOutsideActive]="openMovie"
+                    (clickOutside)="openMovie = false"
+                >
+
                     <h2 
                         class="header__title-dropdown" 
                         [class.header__title-dropdown--active]="openMovie" 
@@ -45,7 +51,12 @@
                     </div>
                 </div>
 
-                <div class="header__dropdown header__dropdown--category">
+                <div 
+                    class="header__dropdown header__dropdown--category"
+                    appClickOutside
+                    [appClickOutsideActive]="openTv"
+                    (clickOutside)="openTv = false"
+                >
                     <h2 
                         class="header__title-dropdown" 
                         [class.header__title-dropdown--active]="openTv"
@@ -80,7 +91,12 @@
             <!-- aparecen cuando se llega a 1280px -->
 
             <div class="header__options">
-                <div class="header__language-container">
+                <div 
+                    class="header__language-container"
+                    appClickOutside
+                    [appClickOutsideActive]="openLanguage"
+                    (clickOutside)="openLanguage = false"
+                >
                     <div 
                         class="header__language" 
                         (click)="openLanguage = !openLanguage; openMovie = false; openTv = false"
@@ -88,7 +104,10 @@
                         <img src="/icons/language.svg" alt="language">
                     </div>
                 
-                    <div class="header__language-options" [class.header__language-options--active]="openLanguage">
+                    <div 
+                        class="header__language-options" 
+                        [class.header__language-options--active]="openLanguage"
+                    >
                         @for(language of languages; track $index) {
                             <div 
                                 class="header__idiom-container" 
@@ -113,11 +132,12 @@
                     </div>
                 
                     <input
+                        #input
                         class="header__search-input"
                         type="text"
                         [formControl]="searchControl"
                         [placeholder]="'HEADER.SEARCH' | translate"
-                        (keyup.enter)="onSearch()"
+                        (keyup.enter)="onSearch(input)"
                     />
                 </div>
             </div>
@@ -125,7 +145,13 @@
         </div>
     </section>
 
-    <nav class="nav" [class.nav__nav-active]="openNavBar">
+    <nav 
+        class="nav" 
+        [class.nav__nav-active]="openNavBar"
+        appClickOutside
+        [appClickOutsideActive]="openNavBar"
+        (clickOutside)="openNavBar = false"
+    >
         <mat-icon class="nav__close-icon" (click)="openNavBar = !openNavBar">close</mat-icon>
         
         <div class="nav__logo-container">
@@ -146,11 +172,12 @@
             </div>
             
             <input
+                #searchInput
                 class="nav__search-input"
                 type="text"
                 [formControl]="searchControl"
                 [placeholder]="'HEADER.SEARCH' | translate"
-                (keyup.enter)="onSearch()"
+                (keyup.enter)="onSearch(searchInput)"
             />
 
         </div>
@@ -187,14 +214,22 @@
             </div>
         </div>
 
-        <div class="nav__language-container">
+        <div 
+            class="nav__language-container" 
+            appClickOutside
+            [appClickOutsideActive]="openLanguage"
+            (clickOutside)="openLanguage = false"
+        >
             <div class="nav__language" (click)="openLanguage = !openLanguage">
                 <img src="/icons/language.svg" alt="language">
                 <span class="nav__language-separator">|</span>
                 <p class="nav__selected-language">{{this.selectedLanguage.toUpperCase()}}</p>
             </div>
         
-            <div class="nav__language-options" [class.nav__language-options--active]="openLanguage">
+            <div 
+                class="nav__language-options" 
+                [class.nav__language-options--active]="openLanguage"
+            >
                 @for(language of languages; track $index) {
                     <div 
                         class="nav__idiom-container" 

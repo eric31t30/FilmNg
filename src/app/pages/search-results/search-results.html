@@ -4,11 +4,12 @@
 
         <div class="results__search-container">      
             <input
+                #searchInput
                 class="results__search-input"
                 type="text"
                 [formControl]="searchControl"
-                [placeholder]=" 'SEARCH_RESULTS.SEARCH' | translate"
-                (keyup.enter)="onSearch()"
+                [placeholder]="'SEARCH_RESULTS.SEARCH' | translate"
+                (keyup.enter)="onSearch(searchInput)"
             />
 
             <div class="results__media">
