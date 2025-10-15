@@ -90,14 +90,18 @@
                 
                     <div class="header__language-options" [class.header__language-options--active]="openLanguage">
                         @for(language of languages; track $index) {
-                            <div class="header__idiom-container" (click)="switchLanguage(language.code)">
+                            <div 
+                                class="header__idiom-container" 
+                                (click)="switchLanguage(language.code)" 
+                                [class.language-selected]="language.code === selectedLanguage"
+                            >
                                 <img class="header__idiom-flag" src="/icons/flags/{{language.code}}.svg" alt="flag">
-                                <a  
+                                <p  
                                     class="header__language-option" 
-                                    (click)="switchLanguage(language.code)"
-                                    [class.language-selected]="language.code === selectedLanguage">
+                                    [class.language-selected]="language.code === selectedLanguage"
+                                >
                                     {{ 'LANGUAGES.' + language.code | translate }}
-                                </a>
+                                </p>
                             </div>
                         }
                     </div>
@@ -192,14 +196,18 @@
         
             <div class="nav__language-options" [class.nav__language-options--active]="openLanguage">
                 @for(language of languages; track $index) {
-                    <div class="nav__idiom-container" (click)="switchLanguage(language.code)">
+                    <div 
+                        class="nav__idiom-container" 
+                        (click)="switchLanguage(language.code)" 
+                        [class.language-selected]="language.code === selectedLanguage"
+                    >
                         <img class="nav__idiom-flag" src="/icons/flags/{{language.code}}.svg" alt="flag">
-                        <a
+                        <p
                             class="nav__language-option"
                             [class.language-selected]="language.code === selectedLanguage"
                         >
                             {{ 'LANGUAGES.' + language.code | translate }}
-                        </a>
+                        </p>
                     </div>
                 }
             </div>
