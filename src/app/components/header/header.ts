@@ -77,8 +77,6 @@ export class Header implements OnInit{
 
     this.langService.setLanguage(lang);
     this.openNavBar = false;
-
-    console.log(`🌐 Idioma cambiado a: ${lang}`);
   }
 
   category(type: 'movie' | 'tv') {
@@ -110,7 +108,6 @@ export class Header implements OnInit{
 
   onSearch(input: HTMLInputElement){
     const query = this.searchControl.value?.trim();
-    console.log(query);
     
     if(query){
       this.router.navigate(['/search/page/movie/1'], { queryParams: { q: query } });

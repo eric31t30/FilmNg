@@ -128,7 +128,6 @@ export class DiscoverSearch implements OnInit{
       if(category){
         this.isCategory = true;
         this.categoryTitle.set(category)
-        console.log(this.categoryTitle());  
       }else{
         this.isCategory = false;
       }

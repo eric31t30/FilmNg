@@ -56,7 +56,6 @@ export class Home implements OnInit{
       
         const bannerMovies = shuffleArray(banner);
         this.moviesDataBanner.set(bannerMovies);
-        console.log(this.moviesDataBanner());
         
         if (this.moviesDataBanner().length > 0) this.pass.set(true);
       

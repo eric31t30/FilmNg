@@ -45,8 +45,7 @@ export class PersonDetails {
     this.person.set(this.route.snapshot.data['personData']);  
 
     this.route.data.subscribe((data:any) => {
-
-      console.log(data);
+      
       this.isActor.set(data['personData'].isActor);
 
       const personInfo = data['personData'].person
@@ -73,8 +72,6 @@ export class PersonDetails {
         
         this.allMedia.set(data['personData'].combinedMedia)    
         this.groupedMedia.set(this.groupMediaByYear(this.allMedia()));
-        console.log(this.allMedia());
-        console.log(this.groupedMedia());
         
         this.personAge = this.getAge(this.person().birthday, this.person().deathday);
 
