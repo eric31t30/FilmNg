@@ -82,11 +82,7 @@
           <app-placeholder-no-content [message]=" 'GALLERY.NO_RESULTS.CAST' | translate"></app-placeholder-no-content>
         }
       }@else if (mode() === 'season'){
-        @if(season().episodes.length > 0){
-          <app-season-model [media]="media()" [season]="season()"></app-season-model>
-        }@else {
-          <app-placeholder-no-content [message]=" 'GALLERY.NO_RESULTS.SEASON' | translate"></app-placeholder-no-content>
-        }
+        <app-season-model [media]="media()" [season]="season()"></app-season-model>
       }
     </div>
     

@@ -141,7 +141,7 @@
                         </p>
                         <p class="season__slide-episodes">
                             {{season.episode_count}} 
-                            @if (season.episode_count > 1) {
+                            @if (season.episode_count > 1 || season.episode_count == 0) {
                                 {{ "SEASONS_MODEL.EPISODES" | translate}}
                             }   @else{
                                 {{ "SEASONS_MODEL.EPISODE" | translate}}
