@@ -29,8 +29,6 @@ export const personSearchResolver: ResolveFn<PersonData> = (route, state) => {
       
       const sortedTopMovies = res.topMovies[type]
         .filter((m:any) => m.release_date && m.status == "Released");
-
-      console.log(res.topMovies);
         
       const sortedAllMovies = res.movies[type]
         .filter((m:any) => 
@@ -45,8 +43,6 @@ export const personSearchResolver: ResolveFn<PersonData> = (route, state) => {
         .filter((m:any) => m.first_air_date)
         .map((s:any) => ({ ...s, media_type: 'tv' }))
         .sort( (a: any, b: any) => new Date(b.first_air_date).getTime() - new Date(a.first_air_date).getTime());
-
-        console.log(sortedAllSeries);
 
       return {
         person: res.person,

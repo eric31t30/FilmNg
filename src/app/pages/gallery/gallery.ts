@@ -61,9 +61,6 @@ export class Gallery implements OnInit {
       this.collection.set(res.images);
       this.season.set(res.season);
 
-      console.log(this.season());
-      console.log(this.media());
-
       this.cast.set(res.details.credits.cast);
       this.organizedCrew.set(this.groupCrewByDepartment(res.details.credits.crew));
       this.crewLength.set(res.details.credits.crew.length);

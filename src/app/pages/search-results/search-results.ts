@@ -50,7 +50,6 @@ export class SearchResults implements OnInit{
       this.totalPages = res.total_pages;
       this.currentPage = Number(this.route.snapshot.paramMap.get('page')) || 1;
       this.search = this.route.snapshot.queryParamMap.get('q') || '';
-      console.log(this.search);
       
       this.loading.set(false)
     });
