@@ -25,13 +25,17 @@
                     </p>
                     
                     <div class="seasons__season-data">
-                        <p class="seasons__season-release">
-                            {{season.air_date | date:'yyyy'}}
-                        </p>
-                        •
+                        @if(season.air_date) {
+                            <p class="seasons__season-release">
+                                {{season.air_date | date:'yyyy'}}
+                            </p>
+                        }
+                        @if(season.air_date && season.episode_count) {
+                            •
+                        }                       
                         <p class="seasons__season-episodes">
                             {{season.episode_count}} 
-                            @if (season.episode_count > 1) {
+                            @if (season.episode_count > 1 || season.episode_count == 0) {
                                 {{ "MEDIA_SEASONS.EPISODES" | translate}}
                             }@else{
                                 {{ "MEDIA_SEASONS.EPISODE" | translate}}
