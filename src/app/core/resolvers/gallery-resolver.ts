@@ -8,7 +8,6 @@ export const galleryResolver: ResolveFn<any> = (route, state) => {
   const tmdb = inject(TmdbService);
   const id = Number(route.paramMap.get('id'));
   const media = route.paramMap.get('media') as 'movie' | 'tv';
-  const type = route.paramMap.get('type'); // images, cast, seasons, etc.
   const seasonParam = route.paramMap.get('season');
 
   const requests: any = {

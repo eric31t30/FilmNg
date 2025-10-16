@@ -284,14 +284,19 @@ export class TmdbService {
 
 
   getMediaImages(type: 'movie' | 'tv', id: number) {
-    const url = `${this.baseUrl}/${type}/${id}/images?api_key=${this.apiKey}&include_image_language=es,null`;
+    const url = `${this.baseUrl}/${type}/${id}/images?api_key=${this.apiKey}&include_image_language=null,en`;
 
     return this.http.get<any>(url).pipe(
+      map((res) => ({
+        ...res,
+        backdrops: res.backdrops.filter((img: any) => !img.iso_639_1),
+        posters: res.posters.filter((img: any) => !img.iso_639_1),
+      })),
       catchError(err => {
         console.warn(`❌ Error en getMediaImages(${id}):`, err);
         return of(null);
       })
-    );;
+    );
   }
 
   getDiscover(type: 'movie' | 'tv', filters: Record<string, any>): Observable<any> {

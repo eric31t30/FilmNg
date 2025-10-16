@@ -215,7 +215,7 @@ export class MediaDetail implements OnInit{
 
     let posters = images.posters.filter((p: any) => p.iso_639_1 === null || p.iso_639_1 === 'xx');
     if (posters.length === 0) {
-      posters = images.posters; // fallback a todos
+      posters = images.posters;
     }
     this.posters.set(posters.slice(0, 9));
     
