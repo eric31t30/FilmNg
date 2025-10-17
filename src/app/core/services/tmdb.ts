@@ -55,20 +55,6 @@ export class TmdbService {
 
   //para usar el trending el usetrending deber ser true y list deber ser week o day 
 
-  getMoviesDetails(id: number, appendToResponse?: string) {
-    let url = `${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=${this.langService.tmdbLang}`;
-    
-    if (appendToResponse) {
-      url += `&append_to_response=${appendToResponse}`;
-    }
-    return this.http.get<any>(url).pipe(
-      catchError((err) => {
-        console.warn(`❌ Error en getMoviesDetails(${id}):`, err);
-        return of({});
-      })
-    );
-  }
-
   getMediaDetails(
     mediaType: 'movie' | 'tv', 
     id: number, 
@@ -115,6 +101,42 @@ export class TmdbService {
           total_pages: data.total_pages,
           total_results: data.total_results
         };
+      })
+    );
+  }
+
+  getHeroMovies() {
+
+    const trending1$ = this.getMediaList('movie', 'week', 1, [], true);
+    const trending2$ = this.getMediaList('movie', 'week', 2, [], true);
+    const topRated$ = this.getMediaList('movie', 'top_rated', 1);
+    const popular$ = this.getMediaList('movie', 'popular', 1, []);
+
+    return forkJoin([trending1$, trending2$, topRated$, popular$]).pipe(
+      map(([trending1, trending2, topRated, popular]) => {
+        const combined = [...trending1, ...trending2, ...topRated, ...popular];
+
+        const unique = combined.filter(
+          (item, index, self) => index === self.findIndex(m => m.id === item.id)
+        );
+
+        const filtered = unique.filter((m: any) => {
+          const releaseYear = m.release_date ? parseInt(m.release_date.split('-')[0], 10) : 0;
+          return (
+            m.vote_average >= 6 &&
+            m.backdrop_path &&
+            m.vote_count >= 100 &&
+            releaseYear >= 2010
+          );
+        });
+
+        const shuffled = filtered.sort(() => Math.random() - 0.5);
+
+        return shuffled;
+      }),
+      catchError(err => {
+        console.warn('❌ Error en getHeroMovies:', err);
+        return of([]);
       })
     );
   }
