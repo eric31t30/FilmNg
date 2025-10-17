@@ -46,7 +46,7 @@ export class Home implements OnInit{
     }
   
     forkJoin({
-      banner: this.tmdb.getMediaList('movie', 'popular', undefined, ['backdrop_path']),
+      banner: this.tmdb.getMediaList('movie', 'day', undefined, ['backdrop_path'], true),
       popular: this.tmdb.getMediaList('movie', 'popular', undefined, ['title', 'poster_path']),
       upcoming: this.tmdb.getMediaList('movie', 'upcoming', undefined, ['title', 'poster_path']),
       thisWeek: this.tmdb.getMediaList('movie', 'week', undefined, ['title', 'poster_path'], true),
