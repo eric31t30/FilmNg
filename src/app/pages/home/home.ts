@@ -1,5 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { Banner } from '../../components/banner/banner';
+import { Hero } from '../../components/hero/hero';
 import { inject } from '@angular/core';
 import { TmdbService } from '../../core/services/tmdb';
 import { CommonModule } from '@angular/common';
@@ -17,7 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Banner, MediaList, MovieShowcase, TopList, Recommendations, RootSkeleton, TranslateModule],
+  imports: [CommonModule, Hero, MediaList, MovieShowcase, TopList, Recommendations, RootSkeleton, TranslateModule],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -27,7 +27,7 @@ export class Home implements OnInit{
 
   loading = signal(true);
 
-  moviesDataBanner = signal<any[]>([]);
+  moviesDataHero = signal<any[]>([]);
   pass = signal<boolean>(false);
 
   popularMovies = signal<any[]>([]);
@@ -46,18 +46,18 @@ export class Home implements OnInit{
     }
   
     forkJoin({
-      banner: this.tmdb.getMediaList('movie', 'day', undefined, ['backdrop_path'], true),
+      hero: this.tmdb.getMediaList('movie', 'day', undefined, ['backdrop_path'], true),
       popular: this.tmdb.getMediaList('movie', 'popular', undefined, ['title', 'poster_path']),
       upcoming: this.tmdb.getMediaList('movie', 'upcoming', undefined, ['title', 'poster_path']),
       thisWeek: this.tmdb.getMediaList('movie', 'week', undefined, ['title', 'poster_path'], true),
       popularTv: this.tmdb.getMediaList('tv', 'popular', undefined, ['name', 'poster_path']),
     }).subscribe({
-      next: ({ banner, popular, upcoming, thisWeek, popularTv }) => {
+      next: ({ hero, popular, upcoming, thisWeek, popularTv }) => {
       
-        const bannerMovies = shuffleArray(banner);
-        this.moviesDataBanner.set(bannerMovies);
+        const heroMovies = shuffleArray(hero);
+        this.moviesDataHero.set(heroMovies);
         
-        if (this.moviesDataBanner().length > 0) this.pass.set(true);
+        if (this.moviesDataHero().length > 0) this.pass.set(true);
       
         this.popularMovies.set(popular.filter((m: any) => m.backdrop_path));
         this.upcomingMovies.set(upcoming);

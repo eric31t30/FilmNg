@@ -10,18 +10,18 @@ import Swiper from 'swiper';
 
 register();
 
+
 @Component({
-  selector: 'app-banner',
+  selector: 'app-hero',
   standalone: true,
   imports: [CommonModule, RouterModule, RuntimeFormatPipe, MatIconModule, TranslateModule],
-  templateUrl: './banner.html',
-  styleUrls: ['./banner.scss'],
+  templateUrl: './hero.html',
+  styleUrl: './hero.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class Banner{
-
+export class Hero {
   swiperInstance: Swiper | undefined;
-  @Input() moviesDataBanner:any[] = [];
+  @Input() moviesDataHero:any[] = [];
 
   currentIndex: number = 0;
   isFading = false;
@@ -41,7 +41,4 @@ export class Banner{
     
     }, 600);
   }
-
 }
-
-
