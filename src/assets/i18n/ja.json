@@ -83,11 +83,11 @@
       "DESCRIPTION": "このプロジェクトは、<strong>The Movie Database (TMDB)</strong> のAPIを利用して、映画の最新情報、トレンド、トレーラーなどを取得しています。商用目的ではなく、学習目的のプロジェクトです。"
     }
   },
-  "BANNER": {
+  "HERO": {
     "NO_TITLE": "タイトルなし",
     "MORE_INFO": "詳細を見る",
     "BACKDROP_ALT": "{{title}} のバックドロップ",
-    "BANNER.ALT": "メディア画像"
+    "HERO.ALT": "メディア画像"
   },
   "FOOTER": {
     "SLOGAN": "映画の世界を発見し、探検し、楽しもう。",

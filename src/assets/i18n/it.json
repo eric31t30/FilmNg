@@ -80,11 +80,11 @@
       "DESCRIPTION": "Questo progetto utilizza l’<strong>API di The Movie Database (TMDB)</strong> per ottenere informazioni aggiornate su film, uscite, tendenze e trailer. Non è un prodotto commerciale, ma un progetto di apprendimento."
     }
   },
-  "BANNER": {
+  "HERO": {
     "NO_TITLE": "Titolo non disponibile",
     "MORE_INFO": "Vedi di più",
     "BACKDROP_ALT": "Sfondo di {{title}}",
-    "BANNER.ALT": "immagine del media"
+    "HERO.ALT": "immagine del media"
   },
   "FOOTER": {
     "SLOGAN": "Scopri, esplora e goditi il mondo del cinema.",
