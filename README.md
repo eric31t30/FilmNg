@@ -1,8 +1,8 @@
-# Filmng
+# FilmNg
 
 ## Este proyecto es una aplicación SPA
 
-- **Filmng** es un proyecto personal creado para practicar y mejorar habilidades en desarrollo web.  
+- **FilmNg** es un proyecto personal creado para practicar y mejorar habilidades en desarrollo web.  
 - Permite explorar películas y series populares, próximas y en tendencia usando datos en tiempo real de la API de **The Movie Database (TMDB)**.  
 - Implementada como una **Single Page Application (SPA)** con **Angular**.  
 - Presenta una interfaz moderna, fluida y fácil de usar, con soporte para varios idiomas y diseño responsive.
@@ -27,8 +27,8 @@
 
 Este proyecto utiliza la API de **The Movie Database (TMDB)** para obtener información actualizada sobre películas y series, incluyendo estrenos, tendencias, reparto y tráilers.  
 
-Puedes ver la demostración con **[Netlify](https://movie-test-eric.netlify.app/)**.
+Puedes ver la demostración con **[Netlify](https://filmng.netlify.app/)**.
 
 <div id="header" align="center">
-    <img src="/public/filmng.png" alt="Captura de pantalla del sitio Filmng">
+    <img src="/public/filmng.png" alt="Captura de pantalla del sitio FilmNg">
 </div>
