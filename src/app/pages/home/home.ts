@@ -37,25 +37,17 @@ export class Home implements OnInit{
   popularTv = signal<any[]>([]);
   
   ngOnInit(): void {
-    function shuffleArray(array: any[]) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
-    }
   
     forkJoin({
-      hero: this.tmdb.getMediaList('movie', 'day', undefined, ['backdrop_path'], true),
+      hero: this.tmdb.getHeroMovies(),
       popular: this.tmdb.getMediaList('movie', 'popular', undefined, ['title', 'poster_path']),
       upcoming: this.tmdb.getMediaList('movie', 'upcoming', undefined, ['title', 'poster_path']),
       thisWeek: this.tmdb.getMediaList('movie', 'week', undefined, ['title', 'poster_path'], true),
       popularTv: this.tmdb.getMediaList('tv', 'popular', undefined, ['name', 'poster_path']),
     }).subscribe({
       next: ({ hero, popular, upcoming, thisWeek, popularTv }) => {
-      
-        const heroMovies = shuffleArray(hero);
-        this.moviesDataHero.set(heroMovies);
+
+        this.moviesDataHero.set(hero);
         
         if (this.moviesDataHero().length > 0) this.pass.set(true);
       
